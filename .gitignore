@@ -1,0 +1,15 @@
+node_modules
+.next
+.DS_Store
+*.tsbuildinfo
+
+.env
+.env.*
+
+# Comptes et sessions — ne pas versionner
+data/auth/users.json
+data/auth/sessions.json
+
+# Fichiers de travail locaux
+tmp-*
+package-lock copie.json

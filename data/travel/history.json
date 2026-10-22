@@ -1,0 +1,38 @@
+{
+  "rows": [
+    {
+      "rowIndex": 9,
+      "date": "2026-08-17",
+      "ref": "PPCB-DOC-HR-ZA/001/08/2026",
+      "employee": "MUAKASA NSONI SERGE (70000008)",
+      "department": "Human Resources — Estate Officer",
+      "travelDates": "17/08/2026 → 17/08/2026",
+      "tripDays": 1,
+      "totalBudget": 110,
+      "recordId": "cr-1786955455990"
+    },
+    {
+      "rowIndex": 10,
+      "date": "2026-09-25",
+      "ref": "PPCB-DOC-HR-ZA/043/09/2026",
+      "employee": "KINKINIA DIAVEZUKA PELAGIE (70000295)",
+      "department": "Human Resources — Plant HR Manager",
+      "travelDates": "25/09/2026 → 25/09/2026",
+      "tripDays": 1,
+      "totalBudget": 1970,
+      "recordId": "cr-1790334459817"
+    },
+    {
+      "rowIndex": 11,
+      "date": "2026-09-30",
+      "ref": "PPCB-DOC-HR-ZA/044/09/2026",
+      "employee": "MASSADI GEDEON GEDEON (70000308)",
+      "department": "Human Resources — HR Administrator",
+      "travelDates": "02/10/2026 → 02/10/2026",
+      "tripDays": 1,
+      "totalBudget": 100,
+      "recordId": "cr-1790772206177"
+    }
+  ],
+  "nextRowIndex": 12
+}

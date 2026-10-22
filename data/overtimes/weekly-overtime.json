@@ -1,0 +1,6134 @@
+{
+  "periods": {
+    "2026-8": {
+      "weeks": {
+        "Supply chain::0": {
+          "weekIndex": 0,
+          "department": "Supply chain",
+          "weekFromTo": "du 13/07/2026 au 20/07/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.012,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T08:31:16.860Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::0": {
+          "weekIndex": 0,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 13/07/2026 au 20/07/2026",
+          "locked": false,
+          "entries": {
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.192,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 12.32,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T08:31:16.860Z",
+          "updatedBy": "admin"
+        },
+        "Supply chain::1": {
+          "weekIndex": 1,
+          "department": "Supply chain",
+          "weekFromTo": "du 20/07/2026 au 27/07/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 12.454,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T08:36:32.531Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::1": {
+          "weekIndex": 1,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 20/07/2026 au 27/07/2026",
+          "locked": false,
+          "entries": {
+            "70000083": {
+              "matricule": "70000083",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.933,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T08:36:32.532Z",
+          "updatedBy": "admin"
+        },
+        "Packaging & Logistics::1": {
+          "weekIndex": 1,
+          "department": "Packaging & Logistics",
+          "weekFromTo": "du 20/07/2026 au 27/07/2026",
+          "locked": false,
+          "entries": {
+            "70000059": {
+              "matricule": "70000059",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 4,
+              "ot16": 4,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T08:36:32.532Z",
+          "updatedBy": "admin"
+        },
+        "Supply chain::2": {
+          "weekIndex": 2,
+          "department": "Supply chain",
+          "weekFromTo": "du 27/07/2026 au 03/08/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 17.172,
+              "night": 0
+            },
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0.663
+            }
+          },
+          "updatedAt": "2026-08-17T08:53:56.053Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::2": {
+          "weekIndex": 2,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 27/07/2026 au 03/08/2026",
+          "locked": false,
+          "entries": {
+            "70000077": {
+              "matricule": "70000077",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.351,
+              "night": 8.054
+            },
+            "70000080": {
+              "matricule": "70000080",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.498,
+              "night": 0
+            },
+            "70000082": {
+              "matricule": "70000082",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.232,
+              "night": 0
+            },
+            "70000083": {
+              "matricule": "70000083",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.275,
+              "night": 0
+            },
+            "70000084": {
+              "matricule": "70000084",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.476,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 16.779,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T08:53:56.053Z",
+          "updatedBy": "admin"
+        },
+        "Packaging & Logistics::2": {
+          "weekIndex": 2,
+          "department": "Packaging & Logistics",
+          "weekFromTo": "du 27/07/2026 au 03/08/2026",
+          "locked": false,
+          "entries": {
+            "70000214": {
+              "matricule": "70000214",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 0,
+              "night": 6
+            }
+          },
+          "updatedAt": "2026-08-17T08:53:56.053Z",
+          "updatedBy": "admin"
+        },
+        "Mining::2": {
+          "weekIndex": 2,
+          "department": "Mining",
+          "weekFromTo": "du 27/07/2026 au 03/08/2026",
+          "locked": false,
+          "entries": {
+            "70000013": {
+              "matricule": "70000013",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000042": {
+              "matricule": "70000042",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000043": {
+              "matricule": "70000043",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000097": {
+              "matricule": "70000097",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000102": {
+              "matricule": "70000102",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000124": {
+              "matricule": "70000124",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000129": {
+              "matricule": "70000129",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000204": {
+              "matricule": "70000204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000233": {
+              "matricule": "70000233",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000266": {
+              "matricule": "70000266",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-18T15:22:04.103Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::3": {
+          "weekIndex": 3,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 03/08/2026 au 10/08/2026",
+          "locked": false,
+          "entries": {
+            "70000080": {
+              "matricule": "70000080",
+              "ot13": 2,
+              "ot16": 5.204,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000081": {
+              "matricule": "70000081",
+              "ot13": 2,
+              "ot16": 7.106,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000083": {
+              "matricule": "70000083",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.775,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 2,
+              "ot16": 6.854,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T09:05:02.771Z",
+          "updatedBy": "admin"
+        },
+        "Packaging & Logistics::3": {
+          "weekIndex": 3,
+          "department": "Packaging & Logistics",
+          "weekFromTo": "du 03/08/2026 au 10/08/2026",
+          "locked": false,
+          "entries": {
+            "70000057": {
+              "matricule": "70000057",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-17T09:05:02.771Z",
+          "updatedBy": "admin"
+        },
+        "Production::0": {
+          "weekIndex": 0,
+          "department": "Production",
+          "weekFromTo": "du 13/07/2026 au 20/07/2026",
+          "locked": false,
+          "entries": {
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 2,
+              "ot16": 0.296,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.67,
+              "night": 0
+            },
+            "70000242": {
+              "matricule": "70000242",
+              "ot13": 2,
+              "ot16": 10.079,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000243": {
+              "matricule": "70000243",
+              "ot13": 2,
+              "ot16": 6.998,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000264": {
+              "matricule": "70000264",
+              "ot13": 4,
+              "ot16": 7.024,
+              "ot2": 0,
+              "night": 4.778
+            }
+          },
+          "updatedAt": "2026-08-17T10:21:11.533Z",
+          "updatedBy": "admin"
+        },
+        "Production::1": {
+          "weekIndex": 1,
+          "department": "Production",
+          "weekFromTo": "du 20/07/2026 au 27/07/2026",
+          "locked": false,
+          "entries": {
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 2,
+              "ot16": 3,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 2,
+              "ot16": 2,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 0.118,
+              "ot16": 0,
+              "ot2": 8.073,
+              "night": 0
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 2,
+              "ot16": 10,
+              "ot2": 0,
+              "night": 4.32
+            }
+          },
+          "updatedAt": "2026-08-17T10:21:43.655Z",
+          "updatedBy": "admin"
+        },
+        "Production::2": {
+          "weekIndex": 2,
+          "department": "Production",
+          "weekFromTo": "du 27/07/2026 au 03/08/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 2.622,
+              "ot2": 0,
+              "night": 4.622
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 2,
+              "ot16": 2.11,
+              "ot2": 15.792,
+              "night": 4.947
+            },
+            "70000056": {
+              "matricule": "70000056",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000063": {
+              "matricule": "70000063",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.013,
+              "night": 0
+            },
+            "70000068": {
+              "matricule": "70000068",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.058,
+              "night": 4.95
+            },
+            "70000069": {
+              "matricule": "70000069",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.028,
+              "night": 4.945
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 2,
+              "ot16": 2.198,
+              "ot2": 17.151,
+              "night": 4.948
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 4,
+              "ot16": 2.671,
+              "ot2": 4.818,
+              "night": 6.273
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.879,
+              "night": 0
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 4,
+              "ot16": 9.064,
+              "ot2": 4.425,
+              "night": 5.605
+            }
+          },
+          "updatedAt": "2026-08-17T10:22:16.472Z",
+          "updatedBy": "admin"
+        },
+        "Production::3": {
+          "weekIndex": 3,
+          "department": "Production",
+          "weekFromTo": "du 03/08/2026 au 10/08/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 20.283,
+              "ot2": 0,
+              "night": 5.836
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 2,
+              "ot16": 2.541,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000063": {
+              "matricule": "70000063",
+              "ot13": 2,
+              "ot16": 10.04,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000068": {
+              "matricule": "70000068",
+              "ot13": 4,
+              "ot16": 6.799,
+              "ot2": 4.009,
+              "night": 0
+            },
+            "70000069": {
+              "matricule": "70000069",
+              "ot13": 2,
+              "ot16": 6.131,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000070": {
+              "matricule": "70000070",
+              "ot13": 2,
+              "ot16": 6.044,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 4,
+              "ot16": 6.029,
+              "ot2": 9.214,
+              "night": 5.082
+            },
+            "70000096": {
+              "matricule": "70000096",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7,
+              "night": 0
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 2,
+              "ot16": 20.967,
+              "ot2": 9.048,
+              "night": 6.016
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 2,
+              "ot16": 8.389,
+              "ot2": 14.675,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000242": {
+              "matricule": "70000242",
+              "ot13": 2,
+              "ot16": 17.082,
+              "ot2": 4.958,
+              "night": 0
+            },
+            "70000243": {
+              "matricule": "70000243",
+              "ot13": 4,
+              "ot16": 9.444,
+              "ot2": 12.696,
+              "night": 8.558
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 4,
+              "ot16": 11.275,
+              "ot2": 0,
+              "night": 4.083
+            }
+          },
+          "updatedAt": "2026-08-17T10:22:54.607Z",
+          "updatedBy": "admin"
+        },
+        "Mining::4": {
+          "weekIndex": 4,
+          "department": "Mining",
+          "weekFromTo": "du 10/08/2026 au 17/08/2026",
+          "locked": false,
+          "entries": {
+            "70000013": {
+              "matricule": "70000013",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000042": {
+              "matricule": "70000042",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000043": {
+              "matricule": "70000043",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000097": {
+              "matricule": "70000097",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000102": {
+              "matricule": "70000102",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000124": {
+              "matricule": "70000124",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000129": {
+              "matricule": "70000129",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000204": {
+              "matricule": "70000204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000233": {
+              "matricule": "70000233",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000266": {
+              "matricule": "70000266",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-18T08:59:04.444Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::0": {
+          "weekIndex": 0,
+          "department": "Engineering",
+          "weekFromTo": "du 13/07/2026 au 20/07/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 2,
+              "ot16": 7,
+              "ot2": 16,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.424,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.985,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 1.493,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.866,
+              "night": 2.866
+            }
+          },
+          "updatedAt": "2026-08-19T11:21:02.203Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::1": {
+          "weekIndex": 1,
+          "department": "Engineering",
+          "weekFromTo": "du 20/07/2026 au 27/07/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 17.236,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 2,
+              "ot16": 2.854,
+              "ot2": 11.278,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 1.563,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.789,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 19.681,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 2,
+              "ot16": 5.978,
+              "ot2": 0,
+              "night": 3.678
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 16.6,
+              "ot2": 0,
+              "night": 8
+            }
+          },
+          "updatedAt": "2026-08-19T13:37:11.432Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::2": {
+          "weekIndex": 2,
+          "department": "Engineering",
+          "weekFromTo": "du 27/07/2026 au 03/08/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.378,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 2,
+              "ot16": 3.01,
+              "ot2": 7.21,
+              "night": 6.019
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.028,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.551,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 2,
+              "ot16": 10,
+              "ot2": 7.194,
+              "night": 10
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 12,
+              "ot2": 0,
+              "night": 5
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 12,
+              "ot2": 0,
+              "night": 10
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 7.709,
+              "ot2": 4.63,
+              "night": 7.937
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.621,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 2,
+              "ot16": 2.099,
+              "ot2": 14.278,
+              "night": 4.33
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.063,
+              "night": 4.952
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-08-19T13:28:34.464Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::3": {
+          "weekIndex": 3,
+          "department": "Engineering",
+          "weekFromTo": "du 03/08/2026 au 10/08/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 2,
+              "ot16": 8.986,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 3.576,
+              "ot2": 5.958,
+              "night": 0
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.354,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 2,
+              "ot16": 2.388,
+              "ot2": 0,
+              "night": 4.388
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 11.697,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 2,
+              "ot16": 19.695,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 14.696,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 15.525,
+              "ot2": 13.444,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 25.196,
+              "ot2": 0,
+              "night": 2.337
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 2,
+              "ot16": 19.307,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2,
+              "night": 2
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 25.3,
+              "ot2": 0,
+              "night": 12.6
+            }
+          },
+          "updatedAt": "2026-08-19T13:34:07.902Z",
+          "updatedBy": "admin"
+        }
+      }
+    },
+    "2026-9": {
+      "weeks": {
+        "Supply Chain::0": {
+          "weekIndex": 0,
+          "department": "Supply Chain",
+          "weekFromTo": "du 10/08/2026 au 17/08/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 14.204,
+              "night": 0.247
+            }
+          },
+          "updatedAt": "2026-09-09T08:33:20.311Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::4": {
+          "weekIndex": 4,
+          "department": "Supply Chain",
+          "weekFromTo": "du 07/09/2026 au 14/09/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.411,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-14T14:01:13.114Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::1": {
+          "weekIndex": 1,
+          "department": "Supply Chain",
+          "weekFromTo": "du 17/08/2026 au 24/08/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 13.862,
+              "night": 0
+            },
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0.313
+            }
+          },
+          "updatedAt": "2026-09-16T11:17:43.322Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::1": {
+          "weekIndex": 1,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 17/08/2026 au 24/08/2026",
+          "locked": false,
+          "entries": {
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 16.086,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:21:24.417Z",
+          "updatedBy": "admin"
+        },
+        "Production::1": {
+          "weekIndex": 1,
+          "department": "Production",
+          "weekFromTo": "du 17/08/2026 au 24/08/2026",
+          "locked": false,
+          "entries": {
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.047,
+              "night": 0
+            },
+            "70000056": {
+              "matricule": "70000056",
+              "ot13": 2,
+              "ot16": 0.623,
+              "ot2": 8.983,
+              "night": 0
+            },
+            "70000057": {
+              "matricule": "70000057",
+              "ot13": 4,
+              "ot16": 8,
+              "ot2": 8,
+              "night": 0
+            },
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 2,
+              "ot16": 0,
+              "ot2": 4,
+              "night": 0
+            },
+            "70000068": {
+              "matricule": "70000068",
+              "ot13": 2,
+              "ot16": 12.114,
+              "ot2": 4.009,
+              "night": 0
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 2,
+              "ot16": 8.474,
+              "ot2": 4.005,
+              "night": 0
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 4,
+              "ot16": 5.9,
+              "ot2": 8.688,
+              "night": 1.796
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.066,
+              "night": 0
+            },
+            "70000242": {
+              "matricule": "70000242",
+              "ot13": 4,
+              "ot16": 6.757,
+              "ot2": 8.018,
+              "night": 1.543
+            },
+            "70000243": {
+              "matricule": "70000243",
+              "ot13": 4,
+              "ot16": 4.083,
+              "ot2": 4.006,
+              "night": 5.555
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 2,
+              "ot16": 8.873,
+              "ot2": 8.388,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-17T12:31:23.555Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::1": {
+          "weekIndex": 1,
+          "department": "Engineering",
+          "weekFromTo": "du 17/08/2026 au 24/08/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 2,
+              "ot16": 7.134,
+              "ot2": 14.335,
+              "night": 6.679
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.696,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.004,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 0.3,
+              "ot2": 7,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T14:38:11.068Z",
+          "updatedBy": "admin"
+        },
+        "Mining::2": {
+          "weekIndex": 2,
+          "department": "Mining",
+          "weekFromTo": "du 24/08/2026 au 31/08/2026",
+          "locked": false,
+          "entries": {
+            "70000233": {
+              "matricule": "70000233",
+              "ot13": 2,
+              "ot16": 0.168,
+              "ot2": 3.81,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:24:47.500Z",
+          "updatedBy": "admin"
+        },
+        "Production::2": {
+          "weekIndex": 2,
+          "department": "Production",
+          "weekFromTo": "du 24/08/2026 au 31/08/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.026,
+              "night": 0
+            },
+            "70000056": {
+              "matricule": "70000056",
+              "ot13": 2,
+              "ot16": 2.131,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000057": {
+              "matricule": "70000057",
+              "ot13": 2,
+              "ot16": 8,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 2,
+              "ot16": 12,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000063": {
+              "matricule": "70000063",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.94,
+              "night": 5.439
+            },
+            "70000068": {
+              "matricule": "70000068",
+              "ot13": 2,
+              "ot16": 10.711,
+              "ot2": 8.466,
+              "night": 4.422
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 4,
+              "ot16": 9.362,
+              "ot2": 4.081,
+              "night": 0
+            },
+            "70000171": {
+              "matricule": "70000171",
+              "ot13": 2,
+              "ot16": 3.01,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 2,
+              "ot16": 7.069,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.749,
+              "night": 0
+            },
+            "70000242": {
+              "matricule": "70000242",
+              "ot13": 4,
+              "ot16": 5.773,
+              "ot2": 16.098,
+              "night": 9.021
+            },
+            "70000243": {
+              "matricule": "70000243",
+              "ot13": 4,
+              "ot16": 16.098,
+              "ot2": 0,
+              "night": 6.573
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 4,
+              "ot16": 7.433,
+              "ot2": 8.929,
+              "night": 8.783
+            }
+          },
+          "updatedAt": "2026-09-17T12:32:50.561Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::2": {
+          "weekIndex": 2,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 24/08/2026 au 31/08/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.619,
+              "night": 0
+            },
+            "70000083": {
+              "matricule": "70000083",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.704,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:25:47.517Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::2": {
+          "weekIndex": 2,
+          "department": "Supply Chain",
+          "weekFromTo": "du 24/08/2026 au 31/08/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.431,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:26:14.151Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::3": {
+          "weekIndex": 3,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 31/08/2026 au 07/09/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 2,
+              "ot16": 11.803,
+              "ot2": 18.144,
+              "night": 0
+            },
+            "70000080": {
+              "matricule": "70000080",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.139,
+              "night": 0
+            },
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.111,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:27:47.123Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::3": {
+          "weekIndex": 3,
+          "department": "Supply Chain",
+          "weekFromTo": "du 31/08/2026 au 07/09/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 14.361,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:29:53.297Z",
+          "updatedBy": "admin"
+        },
+        "Mining::4": {
+          "weekIndex": 4,
+          "department": "Mining",
+          "weekFromTo": "du 07/09/2026 au 14/09/2026",
+          "locked": false,
+          "entries": {
+            "70000013": {
+              "matricule": "70000013",
+              "ot13": 2,
+              "ot16": 16,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000042": {
+              "matricule": "70000042",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000043": {
+              "matricule": "70000043",
+              "ot13": 2,
+              "ot16": 18,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000097": {
+              "matricule": "70000097",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 0,
+              "night": 3
+            },
+            "70000102": {
+              "matricule": "70000102",
+              "ot13": 2,
+              "ot16": 14,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000124": {
+              "matricule": "70000124",
+              "ot13": 2,
+              "ot16": 17,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000129": {
+              "matricule": "70000129",
+              "ot13": 2,
+              "ot16": 16.3,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000204": {
+              "matricule": "70000204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000233": {
+              "matricule": "70000233",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000266": {
+              "matricule": "70000266",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T13:29:25.134Z",
+          "updatedBy": "admin"
+        },
+        "Production::4": {
+          "weekIndex": 4,
+          "department": "Production",
+          "weekFromTo": "du 07/09/2026 au 14/09/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 2.016,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 2,
+              "ot16": 2.004,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4,
+              "night": 0
+            },
+            "70000063": {
+              "matricule": "70000063",
+              "ot13": 1.334,
+              "ot16": 0,
+              "ot2": 14.946,
+              "night": 0
+            },
+            "70000171": {
+              "matricule": "70000171",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.022,
+              "night": 9.027
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 4,
+              "ot16": 4.228,
+              "ot2": 22.131,
+              "night": 0
+            },
+            "70000214": {
+              "matricule": "70000214",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-17T12:34:11.311Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::4": {
+          "weekIndex": 4,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 07/09/2026 au 14/09/2026",
+          "locked": false,
+          "entries": {
+            "70000081": {
+              "matricule": "70000081",
+              "ot13": 2,
+              "ot16": 3.464,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 14.91,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-16T11:33:35.157Z",
+          "updatedBy": "admin"
+        },
+        "Production::0": {
+          "weekIndex": 0,
+          "department": "Production",
+          "weekFromTo": "du 10/08/2026 au 17/08/2026",
+          "locked": false,
+          "entries": {
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.051,
+              "night": 4.051
+            },
+            "70000068": {
+              "matricule": "70000068",
+              "ot13": 4,
+              "ot16": 10.783,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 4,
+              "ot16": 8.825,
+              "ot2": 4.136,
+              "night": 0
+            },
+            "70000171": {
+              "matricule": "70000171",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.004,
+              "night": 0
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 4,
+              "ot16": 5.091,
+              "ot2": 1.245,
+              "night": 4.905
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.433,
+              "night": 0
+            },
+            "70000242": {
+              "matricule": "70000242",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000243": {
+              "matricule": "70000243",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 2,
+              "ot16": 12.767,
+              "ot2": 4.22,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-17T12:30:32.409Z",
+          "updatedBy": "admin"
+        },
+        "Production::3": {
+          "weekIndex": 3,
+          "department": "Production",
+          "weekFromTo": "du 31/08/2026 au 07/09/2026",
+          "locked": false,
+          "entries": {
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 2,
+              "ot16": 2.02,
+              "ot2": 0,
+              "night": 4.02
+            },
+            "70000068": {
+              "matricule": "70000068",
+              "ot13": 2,
+              "ot16": 2.092,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 2,
+              "ot16": 2.621,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000211": {
+              "matricule": "70000211",
+              "ot13": 2,
+              "ot16": 2.029,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 2,
+              "ot16": 0.278,
+              "ot2": 9.837,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 2,
+              "ot16": 13.82,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000243": {
+              "matricule": "70000243",
+              "ot13": 2,
+              "ot16": 6.037,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 2,
+              "ot16": 2.327,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-17T12:33:37.627Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::0": {
+          "weekIndex": 0,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 10/08/2026 au 17/08/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 14.84,
+              "night": 0
+            },
+            "70000083": {
+              "matricule": "70000083",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.97,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-18T10:29:57.081Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::2": {
+          "weekIndex": 2,
+          "department": "Engineering",
+          "weekFromTo": "du 24/08/2026 au 31/08/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 16.481,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.664,
+              "night": 0
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 2,
+              "ot16": 6.846,
+              "ot2": 0,
+              "night": 5.742
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.314,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.639,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 2.003,
+              "ot2": 0,
+              "night": 4.003
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 17.857,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 2,
+              "ot16": 4.546,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 21,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T14:08:19.653Z",
+          "updatedBy": "admin"
+        },
+        "Mining::1": {
+          "weekIndex": 1,
+          "department": "Mining",
+          "weekFromTo": "du 17/08/2026 au 24/08/2026",
+          "locked": false,
+          "entries": {
+            "70000233": {
+              "matricule": "70000233",
+              "ot13": 2,
+              "ot16": 4.028,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T12:27:36.825Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::4": {
+          "weekIndex": 4,
+          "department": "Engineering",
+          "weekFromTo": "du 07/09/2026 au 14/09/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.17,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 5,
+              "ot2": 15,
+              "night": 0.02
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 2,
+              "ot16": 3.599,
+              "ot2": 10.004,
+              "night": 2.399
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.866,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 8,
+              "ot16": 21.251,
+              "ot2": 29.586,
+              "night": 15.781
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.286,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 2,
+              "ot16": 6,
+              "ot2": 9.998,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 7.721,
+              "ot2": 0,
+              "night": 5.584
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 2.229,
+              "ot2": 15.375,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 4,
+              "ot2": 16,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 2,
+              "ot16": 3,
+              "ot2": 9.929,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 18.214,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.978,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T14:16:58.489Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::3": {
+          "weekIndex": 3,
+          "department": "Engineering",
+          "weekFromTo": "du 31/08/2026 au 07/09/2026",
+          "locked": false,
+          "entries": {
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 17.676,
+              "night": 0
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 0.686,
+              "ot16": 0,
+              "ot2": 22.529,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 24.015,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 1.357,
+              "ot2": 15.912,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 5.15,
+              "ot2": 0,
+              "night": 7.15
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 0.695,
+              "ot2": 5.553,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T13:55:51.441Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::0": {
+          "weekIndex": 0,
+          "department": "Engineering",
+          "weekFromTo": "du 10/08/2026 au 17/08/2026",
+          "locked": false,
+          "entries": {
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 3.63,
+              "ot2": 0,
+              "night": 5.63
+            },
+            "70000058": {
+              "matricule": "70000058",
+              "ot13": 2,
+              "ot16": 7.359,
+              "ot2": 0,
+              "night": 7.065
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 20.5,
+              "night": 1.746
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 2,
+              "ot16": 7.42,
+              "ot2": 10.994,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 9.319,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.035,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-09-22T14:19:58.904Z",
+          "updatedBy": "admin"
+        }
+      }
+    },
+    "2026-10": {
+      "weeks": {
+        "Mining::3": {
+          "weekIndex": 3,
+          "department": "Mining",
+          "weekFromTo": "du 05/10/2026 au 12/10/2026",
+          "locked": false,
+          "entries": {
+            "70000097": {
+              "matricule": "70000097",
+              "ot13": 2,
+              "ot16": 8,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000102": {
+              "matricule": "70000102",
+              "ot13": 2,
+              "ot16": 4,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T18:57:27.427Z",
+          "updatedBy": "admin"
+        },
+        "Production::3": {
+          "weekIndex": 3,
+          "department": "Production",
+          "weekFromTo": "du 05/10/2026 au 12/10/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.014,
+              "night": 8.014
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.059,
+              "night": 0
+            },
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 2,
+              "ot16": 1,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 2,
+              "ot16": 0.507,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.383,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T18:58:18.815Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::3": {
+          "weekIndex": 3,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 05/10/2026 au 12/10/2026",
+          "locked": false,
+          "entries": {
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.161,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T18:59:18.733Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::3": {
+          "weekIndex": 3,
+          "department": "Supply Chain",
+          "weekFromTo": "du 05/10/2026 au 12/10/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.879,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T19:13:41.584Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::2": {
+          "weekIndex": 2,
+          "department": "Supply Chain",
+          "weekFromTo": "du 28/09/2026 au 05/10/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 2,
+              "ot16": 0.587,
+              "ot2": 17.832,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T19:21:27.645Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::1": {
+          "weekIndex": 1,
+          "department": "Supply Chain",
+          "weekFromTo": "du 21/09/2026 au 28/09/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.623,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T19:22:55.378Z",
+          "updatedBy": "admin"
+        },
+        "Production::1": {
+          "weekIndex": 1,
+          "department": "Production",
+          "weekFromTo": "du 21/09/2026 au 28/09/2026",
+          "locked": false,
+          "entries": {
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 2,
+              "ot16": 1.831,
+              "ot2": 20.011,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T19:23:45.768Z",
+          "updatedBy": "admin"
+        },
+        "Production::2": {
+          "weekIndex": 2,
+          "department": "Production",
+          "weekFromTo": "du 28/09/2026 au 05/10/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4,
+              "night": 4
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.042,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 4,
+              "ot16": 4.667,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T19:26:19.060Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::0": {
+          "weekIndex": 0,
+          "department": "Supply Chain",
+          "weekFromTo": "du 14/09/2026 au 21/09/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 2,
+              "ot16": 0.373,
+              "ot2": 13.746,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T20:19:11.733Z",
+          "updatedBy": "admin"
+        },
+        "Production::0": {
+          "weekIndex": 0,
+          "department": "Production",
+          "weekFromTo": "du 14/09/2026 au 21/09/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 2,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 2,
+              "ot16": 6.009,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 4,
+              "ot16": 12.791,
+              "ot2": 16.222,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T20:19:45.104Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::2": {
+          "weekIndex": 2,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 28/09/2026 au 05/10/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 12,
+              "night": 0
+            },
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 1.236,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 2,
+              "ot16": 2.29,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T20:30:07.566Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::1": {
+          "weekIndex": 1,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 21/09/2026 au 28/09/2026",
+          "locked": false,
+          "entries": {
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 16.061,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T20:31:01.610Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::0": {
+          "weekIndex": 0,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 14/09/2026 au 21/09/2026",
+          "locked": false,
+          "entries": {
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.872,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-21T20:32:32.518Z",
+          "updatedBy": "admin"
+        },
+        "Finance::1": {
+          "weekIndex": 1,
+          "department": "Finance",
+          "weekFromTo": "du 21/09/2026 au 28/09/2026",
+          "locked": false,
+          "entries": {
+            "70000101": {
+              "matricule": "70000101",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000240": {
+              "matricule": "70000240",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000259": {
+              "matricule": "70000259",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 12,
+              "night": 0
+            },
+            "70000270": {
+              "matricule": "70000270",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-51": {
+              "matricule": "CTR-2-51",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-9-646": {
+              "matricule": "CTR-9-646",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-80": {
+              "matricule": "CTR-2-80",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T07:16:50.436Z",
+          "updatedBy": "admin"
+        },
+        "Finance::2": {
+          "weekIndex": 2,
+          "department": "Finance",
+          "weekFromTo": "du 28/09/2026 au 05/10/2026",
+          "locked": false,
+          "entries": {
+            "70000101": {
+              "matricule": "70000101",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000240": {
+              "matricule": "70000240",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000259": {
+              "matricule": "70000259",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2,
+              "night": 0
+            },
+            "70000270": {
+              "matricule": "70000270",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-51": {
+              "matricule": "CTR-2-51",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-9-646": {
+              "matricule": "CTR-9-646",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-80": {
+              "matricule": "CTR-2-80",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T07:17:37.453Z",
+          "updatedBy": "admin"
+        },
+        "SHE::3": {
+          "weekIndex": 3,
+          "department": "SHE",
+          "weekFromTo": "du 05/10/2026 au 12/10/2026",
+          "locked": false,
+          "entries": {
+            "70000112": {
+              "matricule": "70000112",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000247": {
+              "matricule": "70000247",
+              "ot13": 2,
+              "ot16": 2.3,
+              "ot2": 0,
+              "night": 1
+            },
+            "70000290": {
+              "matricule": "70000290",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-118": {
+              "matricule": "CTR-2-118",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-117": {
+              "matricule": "CTR-2-117",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-116": {
+              "matricule": "CTR-2-116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T10:48:29.525Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::0": {
+          "weekIndex": 0,
+          "department": "Engineering",
+          "weekFromTo": "du 14/09/2026 au 21/09/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 7.767,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 2,
+              "ot16": 10.821,
+              "ot2": 0,
+              "night": 10.229
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 2,
+              "ot16": 7.245,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 2,
+              "ot16": 2.616,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 2,
+              "ot16": 10,
+              "ot2": 12,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 8.087,
+              "ot2": 5.628,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 5.104,
+              "ot2": 16,
+              "night": 5.186
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 11.606,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 17.053,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 0.011,
+              "ot16": 0,
+              "ot2": 26.869,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-46": {
+              "matricule": "CTR-2-46",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-185": {
+              "matricule": "CTR-4-185",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-186": {
+              "matricule": "CTR-4-186",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-24": {
+              "matricule": "CTR-2-24",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-49": {
+              "matricule": "CTR-2-49",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-28": {
+              "matricule": "CTR-2-28",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-48": {
+              "matricule": "CTR-2-48",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-222": {
+              "matricule": "CTR-4-222",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-188": {
+              "matricule": "CTR-4-188",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-189": {
+              "matricule": "CTR-4-189",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-190": {
+              "matricule": "CTR-4-190",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-191": {
+              "matricule": "CTR-4-191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-32": {
+              "matricule": "CTR-2-32",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-218": {
+              "matricule": "CTR-4-218",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-193": {
+              "matricule": "CTR-4-193",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-194": {
+              "matricule": "CTR-4-194",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-195": {
+              "matricule": "CTR-4-195",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-196": {
+              "matricule": "CTR-4-196",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-200": {
+              "matricule": "CTR-4-200",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-201": {
+              "matricule": "CTR-4-201",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-202": {
+              "matricule": "CTR-4-202",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-203": {
+              "matricule": "CTR-4-203",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-204": {
+              "matricule": "CTR-4-204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-205": {
+              "matricule": "CTR-4-205",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-206": {
+              "matricule": "CTR-4-206",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-71": {
+              "matricule": "CTR-2-71",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-207": {
+              "matricule": "CTR-4-207",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-224": {
+              "matricule": "CTR-4-224",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-78": {
+              "matricule": "CTR-2-78",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-29": {
+              "matricule": "CTR-2-29",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-75": {
+              "matricule": "CTR-2-75",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-42": {
+              "matricule": "CTR-2-42",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-50": {
+              "matricule": "CTR-2-50",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-72": {
+              "matricule": "CTR-2-72",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-47": {
+              "matricule": "CTR-2-47",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-33": {
+              "matricule": "CTR-2-33",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-43": {
+              "matricule": "CTR-2-43",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-35": {
+              "matricule": "CTR-2-35",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-208": {
+              "matricule": "CTR-4-208",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-45": {
+              "matricule": "CTR-2-45",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-30": {
+              "matricule": "CTR-2-30",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-220": {
+              "matricule": "CTR-4-220",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-79": {
+              "matricule": "CTR-2-79",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-25": {
+              "matricule": "CTR-2-25",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-37": {
+              "matricule": "CTR-2-37",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-209": {
+              "matricule": "CTR-4-209",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-44": {
+              "matricule": "CTR-2-44",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-39": {
+              "matricule": "CTR-2-39",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-41": {
+              "matricule": "CTR-2-41",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-74": {
+              "matricule": "CTR-2-74",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-38": {
+              "matricule": "CTR-2-38",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-81": {
+              "matricule": "CTR-2-81",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-27": {
+              "matricule": "CTR-2-27",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-223": {
+              "matricule": "CTR-4-223",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-31": {
+              "matricule": "CTR-2-31",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-225": {
+              "matricule": "CTR-4-225",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-773": {
+              "matricule": "CTR-2-773",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-73": {
+              "matricule": "CTR-2-73",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-40": {
+              "matricule": "CTR-2-40",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-34": {
+              "matricule": "CTR-2-34",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-26": {
+              "matricule": "CTR-2-26",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-776": {
+              "matricule": "CTR-2-776",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-77": {
+              "matricule": "CTR-2-77",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-221": {
+              "matricule": "CTR-4-221",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-212": {
+              "matricule": "CTR-4-212",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-219": {
+              "matricule": "CTR-4-219",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-213": {
+              "matricule": "CTR-4-213",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-76": {
+              "matricule": "CTR-2-76",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-777": {
+              "matricule": "CTR-2-777",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-215": {
+              "matricule": "CTR-4-215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-216": {
+              "matricule": "CTR-4-216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-217": {
+              "matricule": "CTR-4-217",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-36": {
+              "matricule": "CTR-2-36",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T12:18:24.488Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::1": {
+          "weekIndex": 1,
+          "department": "Engineering",
+          "weekFromTo": "du 21/09/2026 au 28/09/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 20.517,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.731,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 1.949,
+              "night": 1.949
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 5.284,
+              "ot2": 0,
+              "night": 7.284
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.068,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 4,
+              "ot16": 18.773,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.107,
+              "night": 0
+            },
+            "CTR-2-46": {
+              "matricule": "CTR-2-46",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-185": {
+              "matricule": "CTR-4-185",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-186": {
+              "matricule": "CTR-4-186",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-24": {
+              "matricule": "CTR-2-24",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-49": {
+              "matricule": "CTR-2-49",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-28": {
+              "matricule": "CTR-2-28",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-48": {
+              "matricule": "CTR-2-48",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-222": {
+              "matricule": "CTR-4-222",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-188": {
+              "matricule": "CTR-4-188",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-189": {
+              "matricule": "CTR-4-189",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-190": {
+              "matricule": "CTR-4-190",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-191": {
+              "matricule": "CTR-4-191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-32": {
+              "matricule": "CTR-2-32",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-218": {
+              "matricule": "CTR-4-218",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-193": {
+              "matricule": "CTR-4-193",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-194": {
+              "matricule": "CTR-4-194",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-195": {
+              "matricule": "CTR-4-195",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-196": {
+              "matricule": "CTR-4-196",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-200": {
+              "matricule": "CTR-4-200",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-201": {
+              "matricule": "CTR-4-201",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-202": {
+              "matricule": "CTR-4-202",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-203": {
+              "matricule": "CTR-4-203",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-204": {
+              "matricule": "CTR-4-204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-205": {
+              "matricule": "CTR-4-205",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-206": {
+              "matricule": "CTR-4-206",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-71": {
+              "matricule": "CTR-2-71",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-207": {
+              "matricule": "CTR-4-207",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-224": {
+              "matricule": "CTR-4-224",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-78": {
+              "matricule": "CTR-2-78",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-29": {
+              "matricule": "CTR-2-29",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-75": {
+              "matricule": "CTR-2-75",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-42": {
+              "matricule": "CTR-2-42",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-50": {
+              "matricule": "CTR-2-50",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-72": {
+              "matricule": "CTR-2-72",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-47": {
+              "matricule": "CTR-2-47",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-33": {
+              "matricule": "CTR-2-33",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-43": {
+              "matricule": "CTR-2-43",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-35": {
+              "matricule": "CTR-2-35",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-208": {
+              "matricule": "CTR-4-208",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-45": {
+              "matricule": "CTR-2-45",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-30": {
+              "matricule": "CTR-2-30",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-220": {
+              "matricule": "CTR-4-220",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-79": {
+              "matricule": "CTR-2-79",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-25": {
+              "matricule": "CTR-2-25",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-37": {
+              "matricule": "CTR-2-37",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-209": {
+              "matricule": "CTR-4-209",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-44": {
+              "matricule": "CTR-2-44",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-39": {
+              "matricule": "CTR-2-39",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-41": {
+              "matricule": "CTR-2-41",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-74": {
+              "matricule": "CTR-2-74",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-38": {
+              "matricule": "CTR-2-38",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-81": {
+              "matricule": "CTR-2-81",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-27": {
+              "matricule": "CTR-2-27",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-223": {
+              "matricule": "CTR-4-223",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-31": {
+              "matricule": "CTR-2-31",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-225": {
+              "matricule": "CTR-4-225",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-773": {
+              "matricule": "CTR-2-773",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-73": {
+              "matricule": "CTR-2-73",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-40": {
+              "matricule": "CTR-2-40",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-34": {
+              "matricule": "CTR-2-34",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-26": {
+              "matricule": "CTR-2-26",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-776": {
+              "matricule": "CTR-2-776",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-77": {
+              "matricule": "CTR-2-77",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-221": {
+              "matricule": "CTR-4-221",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-212": {
+              "matricule": "CTR-4-212",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-219": {
+              "matricule": "CTR-4-219",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-213": {
+              "matricule": "CTR-4-213",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-76": {
+              "matricule": "CTR-2-76",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-777": {
+              "matricule": "CTR-2-777",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-215": {
+              "matricule": "CTR-4-215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-216": {
+              "matricule": "CTR-4-216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-217": {
+              "matricule": "CTR-4-217",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-36": {
+              "matricule": "CTR-2-36",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T12:22:58.637Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::2": {
+          "weekIndex": 2,
+          "department": "Engineering",
+          "weekFromTo": "du 28/09/2026 au 05/10/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 4.914,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 0.411,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.269,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.533,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 12.967,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 2.362,
+              "night": 2.362
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 2,
+              "ot16": 19.304,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.283,
+              "night": 0
+            },
+            "CTR-2-46": {
+              "matricule": "CTR-2-46",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-185": {
+              "matricule": "CTR-4-185",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-186": {
+              "matricule": "CTR-4-186",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-24": {
+              "matricule": "CTR-2-24",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-49": {
+              "matricule": "CTR-2-49",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-28": {
+              "matricule": "CTR-2-28",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-48": {
+              "matricule": "CTR-2-48",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-222": {
+              "matricule": "CTR-4-222",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-188": {
+              "matricule": "CTR-4-188",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-189": {
+              "matricule": "CTR-4-189",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-190": {
+              "matricule": "CTR-4-190",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-191": {
+              "matricule": "CTR-4-191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-32": {
+              "matricule": "CTR-2-32",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-218": {
+              "matricule": "CTR-4-218",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-193": {
+              "matricule": "CTR-4-193",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-194": {
+              "matricule": "CTR-4-194",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-195": {
+              "matricule": "CTR-4-195",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-196": {
+              "matricule": "CTR-4-196",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-200": {
+              "matricule": "CTR-4-200",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-201": {
+              "matricule": "CTR-4-201",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-202": {
+              "matricule": "CTR-4-202",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-203": {
+              "matricule": "CTR-4-203",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-204": {
+              "matricule": "CTR-4-204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-205": {
+              "matricule": "CTR-4-205",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-206": {
+              "matricule": "CTR-4-206",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-71": {
+              "matricule": "CTR-2-71",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-207": {
+              "matricule": "CTR-4-207",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-224": {
+              "matricule": "CTR-4-224",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-78": {
+              "matricule": "CTR-2-78",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-29": {
+              "matricule": "CTR-2-29",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-75": {
+              "matricule": "CTR-2-75",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-42": {
+              "matricule": "CTR-2-42",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-50": {
+              "matricule": "CTR-2-50",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-72": {
+              "matricule": "CTR-2-72",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-47": {
+              "matricule": "CTR-2-47",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-33": {
+              "matricule": "CTR-2-33",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-43": {
+              "matricule": "CTR-2-43",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-35": {
+              "matricule": "CTR-2-35",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-208": {
+              "matricule": "CTR-4-208",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-45": {
+              "matricule": "CTR-2-45",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-30": {
+              "matricule": "CTR-2-30",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-220": {
+              "matricule": "CTR-4-220",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-79": {
+              "matricule": "CTR-2-79",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-25": {
+              "matricule": "CTR-2-25",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-37": {
+              "matricule": "CTR-2-37",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-209": {
+              "matricule": "CTR-4-209",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-44": {
+              "matricule": "CTR-2-44",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-39": {
+              "matricule": "CTR-2-39",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-41": {
+              "matricule": "CTR-2-41",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-74": {
+              "matricule": "CTR-2-74",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-38": {
+              "matricule": "CTR-2-38",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-81": {
+              "matricule": "CTR-2-81",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-27": {
+              "matricule": "CTR-2-27",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-223": {
+              "matricule": "CTR-4-223",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-31": {
+              "matricule": "CTR-2-31",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-225": {
+              "matricule": "CTR-4-225",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-773": {
+              "matricule": "CTR-2-773",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-73": {
+              "matricule": "CTR-2-73",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-40": {
+              "matricule": "CTR-2-40",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-34": {
+              "matricule": "CTR-2-34",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-26": {
+              "matricule": "CTR-2-26",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-776": {
+              "matricule": "CTR-2-776",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-77": {
+              "matricule": "CTR-2-77",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-221": {
+              "matricule": "CTR-4-221",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-212": {
+              "matricule": "CTR-4-212",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-219": {
+              "matricule": "CTR-4-219",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-213": {
+              "matricule": "CTR-4-213",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-76": {
+              "matricule": "CTR-2-76",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-777": {
+              "matricule": "CTR-2-777",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-215": {
+              "matricule": "CTR-4-215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-216": {
+              "matricule": "CTR-4-216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-217": {
+              "matricule": "CTR-4-217",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-36": {
+              "matricule": "CTR-2-36",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T12:26:30.977Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::3": {
+          "weekIndex": 3,
+          "department": "Engineering",
+          "weekFromTo": "du 05/10/2026 au 12/10/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000038": {
+              "matricule": "70000038",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000040": {
+              "matricule": "70000040",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000046": {
+              "matricule": "70000046",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.054,
+              "night": 0
+            },
+            "70000087": {
+              "matricule": "70000087",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 25.513,
+              "night": 7.401
+            },
+            "70000091": {
+              "matricule": "70000091",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000093": {
+              "matricule": "70000093",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.961,
+              "night": 0
+            },
+            "70000109": {
+              "matricule": "70000109",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 0.538,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000191": {
+              "matricule": "70000191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 0.54,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000280": {
+              "matricule": "70000280",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000281": {
+              "matricule": "70000281",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000283": {
+              "matricule": "70000283",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 2,
+              "ot16": 24.917,
+              "ot2": 0,
+              "night": 9.839
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 2,
+              "ot16": 0.779,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.245,
+              "night": 0
+            },
+            "CTR-2-46": {
+              "matricule": "CTR-2-46",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-185": {
+              "matricule": "CTR-4-185",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-186": {
+              "matricule": "CTR-4-186",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-24": {
+              "matricule": "CTR-2-24",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-49": {
+              "matricule": "CTR-2-49",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-28": {
+              "matricule": "CTR-2-28",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-48": {
+              "matricule": "CTR-2-48",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-222": {
+              "matricule": "CTR-4-222",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-188": {
+              "matricule": "CTR-4-188",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-189": {
+              "matricule": "CTR-4-189",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-190": {
+              "matricule": "CTR-4-190",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-191": {
+              "matricule": "CTR-4-191",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-32": {
+              "matricule": "CTR-2-32",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-218": {
+              "matricule": "CTR-4-218",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-193": {
+              "matricule": "CTR-4-193",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-194": {
+              "matricule": "CTR-4-194",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-195": {
+              "matricule": "CTR-4-195",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-196": {
+              "matricule": "CTR-4-196",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-200": {
+              "matricule": "CTR-4-200",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-201": {
+              "matricule": "CTR-4-201",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-202": {
+              "matricule": "CTR-4-202",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-203": {
+              "matricule": "CTR-4-203",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-204": {
+              "matricule": "CTR-4-204",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-205": {
+              "matricule": "CTR-4-205",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-206": {
+              "matricule": "CTR-4-206",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-71": {
+              "matricule": "CTR-2-71",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-207": {
+              "matricule": "CTR-4-207",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-224": {
+              "matricule": "CTR-4-224",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-78": {
+              "matricule": "CTR-2-78",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-29": {
+              "matricule": "CTR-2-29",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-75": {
+              "matricule": "CTR-2-75",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-42": {
+              "matricule": "CTR-2-42",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-50": {
+              "matricule": "CTR-2-50",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-72": {
+              "matricule": "CTR-2-72",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-47": {
+              "matricule": "CTR-2-47",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-33": {
+              "matricule": "CTR-2-33",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-43": {
+              "matricule": "CTR-2-43",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-35": {
+              "matricule": "CTR-2-35",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-208": {
+              "matricule": "CTR-4-208",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-45": {
+              "matricule": "CTR-2-45",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-30": {
+              "matricule": "CTR-2-30",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-220": {
+              "matricule": "CTR-4-220",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-79": {
+              "matricule": "CTR-2-79",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-25": {
+              "matricule": "CTR-2-25",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-37": {
+              "matricule": "CTR-2-37",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-209": {
+              "matricule": "CTR-4-209",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-44": {
+              "matricule": "CTR-2-44",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-39": {
+              "matricule": "CTR-2-39",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-41": {
+              "matricule": "CTR-2-41",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-74": {
+              "matricule": "CTR-2-74",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-38": {
+              "matricule": "CTR-2-38",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-81": {
+              "matricule": "CTR-2-81",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-27": {
+              "matricule": "CTR-2-27",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-223": {
+              "matricule": "CTR-4-223",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-31": {
+              "matricule": "CTR-2-31",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-225": {
+              "matricule": "CTR-4-225",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-773": {
+              "matricule": "CTR-2-773",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-73": {
+              "matricule": "CTR-2-73",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-40": {
+              "matricule": "CTR-2-40",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-34": {
+              "matricule": "CTR-2-34",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-26": {
+              "matricule": "CTR-2-26",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-776": {
+              "matricule": "CTR-2-776",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-77": {
+              "matricule": "CTR-2-77",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-221": {
+              "matricule": "CTR-4-221",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-212": {
+              "matricule": "CTR-4-212",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-219": {
+              "matricule": "CTR-4-219",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-213": {
+              "matricule": "CTR-4-213",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-76": {
+              "matricule": "CTR-2-76",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-777": {
+              "matricule": "CTR-2-777",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-215": {
+              "matricule": "CTR-4-215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-216": {
+              "matricule": "CTR-4-216",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-4-217": {
+              "matricule": "CTR-4-217",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "CTR-2-36": {
+              "matricule": "CTR-2-36",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-10-22T12:31:08.414Z",
+          "updatedBy": "admin"
+        }
+      }
+    }
+  }
+}

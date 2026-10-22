@@ -1,0 +1,322 @@
+[
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785917627812-ew3pns",
+    "createdAt": "2026-08-05T08:13:47.812Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785917628323-8icogv",
+    "createdAt": "2026-08-05T08:13:48.323Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785917628804-nsw5cb",
+    "createdAt": "2026-08-05T08:13:48.804Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785917629268-jl73fh",
+    "createdAt": "2026-08-05T08:13:49.268Z"
+  },
+  {
+    "matricule": "70000279",
+    "employeeName": "NKEMBI MABELUANGA GRASSINDA",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - NKEMBI MABELUANGA GRASSINDA.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785927155766-q6fwkg",
+    "createdAt": "2026-08-05T10:52:35.766Z"
+  },
+  {
+    "matricule": "70000279",
+    "employeeName": "NKEMBI MABELUANGA GRASSINDA",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - NKEMBI MABELUANGA GRASSINDA.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785927156616-1w8owy",
+    "createdAt": "2026-08-05T10:52:36.616Z"
+  },
+  {
+    "matricule": "70000279",
+    "employeeName": "NKEMBI MABELUANGA GRASSINDA",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - NKEMBI MABELUANGA GRASSINDA.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785927157366-p5wy08",
+    "createdAt": "2026-08-05T10:52:37.366Z"
+  },
+  {
+    "matricule": "70000279",
+    "employeeName": "NKEMBI MABELUANGA GRASSINDA",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - NKEMBI MABELUANGA GRASSINDA.docx",
+    "issuedBy": "Gedeon Massadi",
+    "id": "exit-1785927158198-440ohn",
+    "createdAt": "2026-08-05T10:52:38.198Z"
+  },
+  {
+    "matricule": "70000235",
+    "employeeName": "MASOKA HAPPY IYANYA",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - MASOKA HAPPY IYANYA.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1786435335801-6b5dl4",
+    "createdAt": "2026-08-11T08:02:15.801Z"
+  },
+  {
+    "matricule": "70000235",
+    "employeeName": "MASOKA HAPPY IYANYA",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - MASOKA HAPPY IYANYA.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1786435340673-54ksef",
+    "createdAt": "2026-08-11T08:02:20.673Z"
+  },
+  {
+    "matricule": "70000235",
+    "employeeName": "MASOKA HAPPY IYANYA",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - MASOKA HAPPY IYANYA.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1786435345180-6r071v",
+    "createdAt": "2026-08-11T08:02:25.180Z"
+  },
+  {
+    "matricule": "70000235",
+    "employeeName": "MASOKA HAPPY IYANYA",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - MASOKA HAPPY IYANYA.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1786435350283-ovzaep",
+    "createdAt": "2026-08-11T08:02:30.283Z"
+  },
+  {
+    "matricule": "70000278",
+    "employeeName": "ASIKANDAMBU SIMBA GRÂCE",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - ASIKANDAMBU SIMBA GRÂCE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1787563955646-firyqe",
+    "createdAt": "2026-08-24T09:32:35.646Z"
+  },
+  {
+    "matricule": "70000278",
+    "employeeName": "ASIKANDAMBU SIMBA GRÂCE",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - ASIKANDAMBU SIMBA GRÂCE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1787563965995-3z96lz",
+    "createdAt": "2026-08-24T09:32:45.995Z"
+  },
+  {
+    "matricule": "70000278",
+    "employeeName": "ASIKANDAMBU SIMBA GRÂCE",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - ASIKANDAMBU SIMBA GRÂCE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1787563974453-uo9x2y",
+    "createdAt": "2026-08-24T09:32:54.453Z"
+  },
+  {
+    "matricule": "70000278",
+    "employeeName": "ASIKANDAMBU SIMBA GRÂCE",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - ASIKANDAMBU SIMBA GRÂCE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1787563982608-yr8f7a",
+    "createdAt": "2026-08-24T09:33:02.608Z"
+  },
+  {
+    "matricule": "70000294",
+    "employeeName": "MATA MATOMBA ALEXANDRE",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - MATA MATOMBA ALEXANDRE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1788160841029-oekij5",
+    "createdAt": "2026-08-31T07:20:41.029Z"
+  },
+  {
+    "matricule": "70000294",
+    "employeeName": "MATA MATOMBA ALEXANDRE",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - MATA MATOMBA ALEXANDRE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1788160850254-o3kocm",
+    "createdAt": "2026-08-31T07:20:50.254Z"
+  },
+  {
+    "matricule": "70000294",
+    "employeeName": "MATA MATOMBA ALEXANDRE",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - MATA MATOMBA ALEXANDRE.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1788160858685-dbcgxy",
+    "createdAt": "2026-08-31T07:20:58.685Z"
+  },
+  {
+    "matricule": "70000311",
+    "employeeName": "KADIMA MPINGA MINOU Fleur ",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - KADIMA MPINGA MINOU Fleur .docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790172797179-1b0hy2",
+    "createdAt": "2026-09-23T14:13:17.179Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333708474-sejwx4",
+    "createdAt": "2026-09-25T10:55:08.474Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333725031-tij11l",
+    "createdAt": "2026-09-25T10:55:25.031Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333735097-h3svet",
+    "createdAt": "2026-09-25T10:55:35.097Z"
+  },
+  {
+    "matricule": "70000049",
+    "employeeName": "PONGO PONGO LIWANDA LUTE CHARLES",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - PONGO PONGO LIWANDA LUTE CHARLES.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333746756-cw61oe",
+    "createdAt": "2026-09-25T10:55:46.756Z"
+  },
+  {
+    "matricule": "70000137",
+    "employeeName": "LISANGOLA ITOFELE L EMMANUEL",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - LISANGOLA ITOFELE L EMMANUEL.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333884667-jon7um",
+    "createdAt": "2026-09-25T10:58:04.667Z"
+  },
+  {
+    "matricule": "70000137",
+    "employeeName": "LISANGOLA ITOFELE L EMMANUEL",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - LISANGOLA ITOFELE L EMMANUEL.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333896866-w47ppq",
+    "createdAt": "2026-09-25T10:58:16.866Z"
+  },
+  {
+    "matricule": "70000137",
+    "employeeName": "LISANGOLA ITOFELE L EMMANUEL",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - LISANGOLA ITOFELE L EMMANUEL.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333906904-1hp717",
+    "createdAt": "2026-09-25T10:58:26.904Z"
+  },
+  {
+    "matricule": "70000137",
+    "employeeName": "LISANGOLA ITOFELE L EMMANUEL",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - LISANGOLA ITOFELE L EMMANUEL.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790333917097-2s0n73",
+    "createdAt": "2026-09-25T10:58:37.097Z"
+  },
+  {
+    "matricule": "70000058",
+    "employeeName": "TULENGI KASIAMA REAGAN",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - TULENGI KASIAMA REAGAN.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790604870052-khh4t2",
+    "createdAt": "2026-09-28T14:14:30.052Z"
+  },
+  {
+    "matricule": "70000058",
+    "employeeName": "TULENGI KASIAMA REAGAN",
+    "doc": "interview",
+    "docLabel": "Exit interview form",
+    "fileName": "Exit interview form - TULENGI KASIAMA REAGAN.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790604883079-hmwrfo",
+    "createdAt": "2026-09-28T14:14:43.079Z"
+  },
+  {
+    "matricule": "70000058",
+    "employeeName": "TULENGI KASIAMA REAGAN",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - TULENGI KASIAMA REAGAN.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790604894519-k8ze93",
+    "createdAt": "2026-09-28T14:14:54.519Z"
+  },
+  {
+    "matricule": "70000058",
+    "employeeName": "TULENGI KASIAMA REAGAN",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - TULENGI KASIAMA REAGAN.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1790604906208-7tsvgz",
+    "createdAt": "2026-09-28T14:15:06.208Z"
+  }
+]
