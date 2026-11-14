@@ -2,11 +2,14 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import OrgSiteMark from '@/components/organigramme/OrgSiteMark';
 import OrganigrammeTeamDialog from '@/components/organigramme/OrganigrammeTeamDialog';
 import {
+  contractantTone,
   countPosteDescendants,
   groupOrgNodesByPoste,
   isCapitalHrCompany,
+  orgLocationZone,
   orgPersonShortName,
   orgSearchText,
   VACANT_POST_LABEL,
@@ -22,6 +25,7 @@ export type OrgPersonTarget = {
   departement: string;
   service: string;
   isContractant?: boolean;
+  isVacant?: boolean;
   contractantId?: string;
   contractantEmployeeId?: string;
 };
@@ -96,6 +100,7 @@ function toTarget(member: OrgPosteMember, jobTitle: string): OrgPersonTarget {
     departement: member.departement,
     service: member.service,
     isContractant: member.isContractant,
+    isVacant: member.isVacant,
     contractantId: member.contractantId,
     contractantEmployeeId: member.contractantEmployeeId,
   };
@@ -180,6 +185,11 @@ function PosteCard({
   const capitalHr = contractant && group.members.length > 0 && group.members.every((member) => (
     isCapitalHrCompany(member.contractantName || member.nom)
   ));
+  const companyNames = [...new Set(
+    group.members.map((member) => (member.contractantName || '').trim()).filter(Boolean),
+  )];
+  const cardTone = contractant && companyNames.length === 1 ? contractantTone(companyNames[0]) : null;
+  const vacantLocation = group.members.find((member) => member.localisation.trim())?.localisation || '';
   const canOpenMember = (member: OrgPosteMember) => (
     canEditMember(member)
     || (!member.isContractant && !member.isExternal && hasFiche(member.matricule))
@@ -198,6 +208,18 @@ function PosteCard({
   };
 
   const openCardMenu = (event: React.MouseEvent, member?: OrgPosteMember) => {
+    if (group.isVacant) {
+      const title = group.jobTitle || VACANT_POST_LABEL;
+      onOpenMenu(event, {
+        matricule: '',
+        nom: title,
+        jobTitle: title,
+        departement: group.members[0]?.departement || '',
+        service: group.members[0]?.service || '',
+        isVacant: true,
+      }, [], card);
+      return;
+    }
     let personMember: OrgPosteMember | undefined;
     if (member && canOpenMember(member)) {
       personMember = member;
@@ -230,6 +252,7 @@ function PosteCard({
         ]
           .filter(Boolean)
           .join(' ')}
+        style={cardTone ? { background: cardTone.background, borderColor: cardTone.border } : undefined}
         title={multi ? 'Voir les agents' : undefined}
         onClick={(event) => {
           if (!multi) return;
@@ -250,6 +273,7 @@ function PosteCard({
             <span
               key={m.id}
               className={`org-chart-avatar${m.isExternal ? ' is-vacant' : ''}${m.isContractant ? ' is-contractant' : ''}${m.isContractant && isCapitalHrCompany(m.contractantName || m.nom) ? ' is-capital-hr' : ''}`}
+              style={m.isContractant ? { background: contractantTone(m.contractantName || m.nom).avatar } : undefined}
               title={m.nom}
             >
               {m.isExternal ? '·' : initials(m.nom)}
@@ -260,22 +284,29 @@ function PosteCard({
           ) : null}
         </div>
 
-        <div className="org-chart-card-title">{group.jobTitle || '—'}</div>
+        <div className="org-chart-card-title" style={cardTone ? { color: cardTone.ink } : undefined}>{group.jobTitle || '—'}</div>
 
         <div className="org-chart-card-people">
           {vacant ? (
             <div className="org-chart-person">
-              <span className="org-chart-person-name">{VACANT_POST_LABEL}</span>
+              <span className="org-chart-person-name">
+                {vacantLocation ? <OrgSiteMark zone={orgLocationZone(vacantLocation)} /> : null}
+                <span>{VACANT_POST_LABEL}</span>
+              </span>
             </div>
           ) : group.members.map((m) => {
             const short = orgPersonShortName(m.nom);
+            const tone = m.isContractant ? contractantTone(m.contractantName || m.nom) : null;
             return (
               <div
                 key={m.id}
                 data-org-person={m.id}
                 className={`org-chart-person${q && memberMatches(m, q) ? ' is-hit' : ''}`}
               >
-                <span className="org-chart-person-name" title={m.nom}>{short || m.nom}</span>
+                <span className="org-chart-person-name" style={tone ? { color: tone.ink } : undefined} title={m.nom}>
+                  <OrgSiteMark zone={orgLocationZone(m.localisation)} />
+                  <span>{short || m.nom}</span>
+                </span>
               </div>
             );
           })}
@@ -464,9 +495,11 @@ export default function OrganigrammeTree({
   const openMenu = (event: React.MouseEvent, person: OrgPersonTarget | null, people: OrgPersonTarget[], card: HiddenCard) => {
     const showFiche = Boolean(person && !person.isContractant && hasFiche(person.matricule));
     const showPerson = Boolean(person && (
-      person.isContractant
-        ? canEditContractant && person.contractantEmployeeId
-        : canEdit && hasFiche(person.matricule)
+      person.isVacant
+        ? canEdit
+        : person.isContractant
+          ? canEditContractant && person.contractantEmployeeId
+          : canEdit && hasFiche(person.matricule)
     ));
     const showGroup = people.length > 1;
     const showRole = Boolean(person && !person.isContractant && canEdit && hasFiche(person.matricule));
@@ -565,9 +598,11 @@ export default function OrganigrammeTree({
     menu?.person && !menu.person.isContractant && hasFiche(menu.person.matricule),
   );
   const editPersonOk = Boolean(menu?.person && (
-    menu.person.isContractant
-      ? canEditContractant && menu.person.contractantId && menu.person.contractantEmployeeId
-      : canEdit && hasFiche(menu.person.matricule)
+    menu.person.isVacant
+      ? canEdit
+      : menu.person.isContractant
+        ? canEditContractant && menu.person.contractantId && menu.person.contractantEmployeeId
+        : canEdit && hasFiche(menu.person.matricule)
   ));
   const editGroupOk = Boolean(menu && menu.people.length > 1);
   const editRoleOk = Boolean(
@@ -668,9 +703,11 @@ export default function OrganigrammeTree({
                   if (person) onEditManager(person);
                 }}
               >
-                {menu.people.length > 1
-                  ? `Modifier le N+1 de ${orgPersonShortName(menu.person.nom)}`
-                  : 'Modifier N+1'}
+                {menu.person?.isVacant
+                  ? 'Modifier le N+1'
+                  : menu.people.length > 1
+                    ? `Modifier le N+1 de ${orgPersonShortName(menu.person.nom)}`
+                    : 'Modifier N+1'}
               </button>
             ) : null}
             {editGroupOk ? (

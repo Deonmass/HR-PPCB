@@ -5,6 +5,7 @@ import OrganigrammeDepartmentDialog from '@/components/organigramme/Organigramme
 import OrganigrammeManagerDialog from '@/components/organigramme/OrganigrammeManagerDialog';
 import OrganigrammePersonDialog from '@/components/organigramme/OrganigrammePersonDialog';
 import OrganigrammeTree, { type OrgPersonTarget } from '@/components/organigramme/OrganigrammeTree';
+import OrgSiteMark from '@/components/organigramme/OrgSiteMark';
 import EmployeeViewModal from '@/components/EmployeeViewModal';
 import PermissionGate from '@/components/PermissionGate';
 import RefreshButton from '@/components/RefreshButton';
@@ -17,14 +18,17 @@ import {
   isCapitalHrCompany,
   listOrganigrammeDepartments,
   listOrganigrammeServices,
-  countContractantPopulations,
   moveContractantsUnderInternalManagers,
+  ORG_LOCATION_ZONES,
   orgPersonShortName,
   reportingDepartment,
   resolveLineManagerMatricule,
+  summarizeOrganigramme,
   type OrganigrammeScope,
 } from '@/lib/organigramme';
+import type { ClassificationPoste } from '@/lib/classification-types';
 import { compareExcoDepartments, EXCO_CANONICAL_DEPARTMENTS } from '@/lib/exco-department-map';
+import { matchClassificationPoste } from '@/lib/postes-effectifs';
 import { confirmAction, showError, showSuccess } from '@/lib/swal';
 import type { VacantPoste } from '@/lib/postes-types';
 import type { Employee } from '@/lib/types';
@@ -54,6 +58,14 @@ function foldLabel(value: string): string {
 function isActiveEmployee(employee: Employee): boolean {
   const statut = String(employee.statut || 'Active').trim().toLowerCase();
   return !statut || statut === 'active';
+}
+
+/** « Optimization Manager ( Responsable optimisation ) » → titre court + traduction. */
+function classificationChoiceTitle(title: string): { nom: string; extra: string } {
+  const raw = String(title || '').trim();
+  const match = raw.match(/^(.*?)\s*\(\s*([^()]+)\s*\)\s*$/);
+  if (match?.[1] && match[2]) return { nom: match[1].trim(), extra: match[2].trim() };
+  return { nom: raw, extra: '' };
 }
 
 function IconDownload() {
@@ -91,6 +103,7 @@ export default function OrganigrammePage() {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [contractants, setContractants] = useState<Contractant[]>([]);
   const [vacantPostes, setVacantPostes] = useState<VacantPoste[]>([]);
+  const [classificationPostes, setClassificationPostes] = useState<ClassificationPoste[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -115,10 +128,11 @@ export default function OrganigrammePage() {
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
     try {
-      const [resEmp, resCtr, resVacants] = await Promise.all([
+      const [resEmp, resCtr, resVacants, resClass] = await Promise.all([
         fetch('/api/employees?excludeExits=1', { cache: 'no-store' }),
         fetch('/api/employes/contractants', { cache: 'no-store' }),
         fetch('/api/employes/postes?vacants=1', { cache: 'no-store' }),
+        fetch('/api/employes/classification', { cache: 'no-store' }),
       ]);
       const empJson = (await resEmp.json()) as Employee[] | { error?: string };
       if (!resEmp.ok) {
@@ -140,10 +154,17 @@ export default function OrganigrammePage() {
       } else {
         setVacantPostes([]);
       }
+      if (resClass.ok) {
+        const classJson = (await resClass.json()) as { postes?: ClassificationPoste[] };
+        setClassificationPostes(Array.isArray(classJson.postes) ? classJson.postes : []);
+      } else {
+        setClassificationPostes([]);
+      }
     } catch (err) {
       setEmployees([]);
       setContractants([]);
       setVacantPostes([]);
+      setClassificationPostes([]);
       await showError(err instanceof Error ? err.message : 'Chargement impossible');
     } finally {
       setLoading(false);
@@ -190,6 +211,9 @@ export default function OrganigrammePage() {
       departement: departement || undefined,
       service: service || undefined,
       contractants,
+      vacantReports: vacantPostes
+        .filter((poste) => poste.reportsTo.trim())
+        .map((poste) => ({ title: poste.title, reportsTo: poste.reportsTo })),
     });
     const ctr = buildContractantOrganigramme(contractants, {
       scope,
@@ -202,15 +226,11 @@ export default function OrganigrammePage() {
       ? ctr.roots
       : ctr.roots.filter((node) => !isCapitalHrCompany(node.contractantName || node.nom));
     adoptContractantManagers(ppc.roots, ctrVisible, contractants, employees);
-    const populations = countContractantPopulations([...ppc.roots, ...ctr.roots]);
     return {
       roots: [...ppc.roots, ...ctrVisible],
-      internes: ppc.employeeCount,
-      externes: ctr.employeeCount,
-      capitalHr: populations.capitalHr,
-      autres: populations.autres,
+      legend: summarizeOrganigramme([...ppc.roots, ...ctr.roots]),
     };
-  }, [employees, contractants, scope, departement, service, showContractants, search]);
+  }, [employees, contractants, vacantPostes, scope, departement, service, showContractants, search]);
 
   const title = useMemo(() => {
     if (service) return `Organigramme — ${service}`;
@@ -302,9 +322,16 @@ export default function OrganigrammePage() {
       }
     }
     const nextCtr = new Map(externes.map((item) => [item.id, item.managerEmployeeId]));
+    const reportMats = new Set(
+      active
+        .filter((item) => targetNames.has(foldLabel(item.lineManagerName || '')))
+        .map((item) => item.matricule),
+    );
     const internes = active
       .filter((item) => !targetMats.has(item.matricule))
       .filter((item) => !targetMats.size || !chainHits(item.matricule, targetMats, nextEmp))
+      .filter((item) => !reportMats.has(item.matricule))
+      .filter((item) => !reportMats.size || !chainHits(item.matricule, reportMats, nextEmp))
       .filter((item) => !targetNames.has(foldLabel(item.lineManagerName || '')))
       .map((item) => ({
         id: `i:${item.matricule}`,
@@ -316,6 +343,11 @@ export default function OrganigrammePage() {
       .filter((item) => !targetCtr.has(item.id))
       .filter((item) => !targetCtr.size || !chainHits(item.id, targetCtr, nextCtr))
       .filter((item) => !item.managerMatricule || !targetMats.has(item.managerMatricule))
+      .filter((item) => {
+        const matricule = item.managerMatricule.trim();
+        if (!matricule.toLowerCase().startsWith('vacant:')) return true;
+        return !targetNames.has(foldLabel(matricule.slice('vacant:'.length)));
+      })
       .map((item) => ({
         id: `e:${item.id}`,
         kind: 'externe' as const,
@@ -357,12 +389,36 @@ export default function OrganigrammePage() {
         detail: [poste.department, poste.location].filter(Boolean).join(' · ') || 'Poste vacant',
       });
     }
+    const occupiedClassIds = new Set<string>();
+    const markOccupied = (title: string) => {
+      const matched = matchClassificationPoste(title, classificationPostes);
+      if (matched) occupiedClassIds.add(matched.id);
+    };
+    for (const item of active) markOccupied(item.jobTitle || item.position || '');
+    for (const item of managerEdit) markOccupied(item.jobTitle || '');
+    for (const company of contractants) {
+      for (const employee of company.employees || []) {
+        if (!String(employee.nom || '').trim() || String(employee.dateSortie || '').trim()) continue;
+        markOccupied(employee.fonction || '');
+      }
+    }
+    for (const poste of classificationPostes) {
+      if (occupiedClassIds.has(poste.id)) continue;
+      const choice = classificationChoiceTitle(poste.title);
+      const key = foldLabel(choice.nom);
+      if (!key || ownTitles.has(key) || occupiedTitles.has(key)) continue;
+      vacantByKey.set(key, {
+        id: `v:cls:${poste.id}`,
+        nom: choice.nom,
+        detail: [choice.extra, poste.department, poste.location, 'Classification'].filter(Boolean).join(' · '),
+      });
+    }
     const vacants = [...vacantByKey.values()].map((item) => ({
       ...item,
       kind: 'vacant' as const,
     }));
     return [...internes, ...labeled, ...vacants].sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }));
-  }, [managerEdit, contractants, employees, vacantPostes]);
+  }, [managerEdit, contractants, employees, vacantPostes, classificationPostes]);
 
   const saveManagers = async (choiceId: string) => {
     if (!managerEdit?.length) return;
@@ -390,8 +446,9 @@ export default function OrganigrammePage() {
       return;
     }
     const summaryLabel = vacantTitle || orgPersonShortName(managerName) || managerName;
+    const vacantPeople = managerEdit.filter((item) => item.isVacant);
     const contractantPeople = managerEdit.filter((item) => item.isContractant);
-    const internalPeople = managerEdit.filter((item) => !item.isContractant);
+    const internalPeople = managerEdit.filter((item) => !item.isContractant && !item.isVacant);
     const link = kind === 'vacant'
       ? { employeeId: '', matricule: `vacant:${vacantTitle}` }
       : kind === 'interne'
@@ -413,7 +470,13 @@ export default function OrganigrammePage() {
         departement: employee.departement,
         dateSortie: employee.dateSortie,
       }))),
-      vacantDepartments: vacantPostes.map((poste) => ({ title: poste.title, department: poste.department })),
+      vacantDepartments: [
+        ...vacantPostes.map((poste) => ({ title: poste.title, department: poste.department })),
+        ...classificationPostes.map((poste) => ({
+          title: classificationChoiceTitle(poste.title).nom,
+          department: poste.department,
+        })),
+      ],
     });
     const summary = managerEdit.length > 1
       ? `${managerEdit.length} agents → ${summaryLabel}${nextDepartment ? ` · ${nextDepartment}` : ''}`
@@ -442,7 +505,20 @@ export default function OrganigrammePage() {
         managerMatricule: link.matricule,
       }];
     });
-    if (employeeUpdates.length === 0 && contractantUpdates.length === 0) {
+    const vacantUpdates = vacantPeople.map((person) => {
+      const title = person.jobTitle || person.nom;
+      const classified = classificationPostes.find((poste) => {
+        const choice = classificationChoiceTitle(poste.title);
+        return foldLabel(choice.nom) === foldLabel(title) || foldLabel(poste.title) === foldLabel(title);
+      });
+      return {
+        title,
+        reportsTo: lineName,
+        department: classified?.department || person.departement || '',
+        location: classified?.location || '',
+      };
+    });
+    if (employeeUpdates.length === 0 && contractantUpdates.length === 0 && vacantUpdates.length === 0) {
       await showError('N+1 introuvable.');
       return;
     }
@@ -454,6 +530,7 @@ export default function OrganigrammePage() {
         body: JSON.stringify({
           employees: employeeUpdates,
           contractants: contractantUpdates,
+          vacants: vacantUpdates,
         }),
       });
       const json = (await res.json()) as {
@@ -473,6 +550,7 @@ export default function OrganigrammePage() {
           departement: string;
           service: string;
         }>;
+        vacants?: VacantPoste[];
       };
       if (!res.ok) throw new Error(json.error || 'Enregistrement impossible');
       const savedEmployees = json.employees || [];
@@ -505,6 +583,18 @@ export default function OrganigrammePage() {
               service: update.service,
             }
             : current;
+        });
+      }
+      const savedVacants = json.vacants || [];
+      if (savedVacants.length > 0) {
+        setVacantPostes((prev) => {
+          const next = [...prev];
+          for (const saved of savedVacants) {
+            const index = next.findIndex((item) => item.id === saved.id);
+            if (index >= 0) next[index] = saved;
+            else next.push(saved);
+          }
+          return next;
         });
       }
       if (savedContractants.length > 0) {
@@ -625,7 +715,7 @@ export default function OrganigrammePage() {
   };
 
   const managerWho = managerEdit?.length === 1
-    ? orgPersonShortName(managerEdit[0]!.nom)
+    ? (managerEdit[0]!.isVacant ? managerEdit[0]!.nom : orgPersonShortName(managerEdit[0]!.nom))
     : managerEdit && managerEdit.length > 1
       ? `${managerEdit.length} agents${managerEdit[0]?.jobTitle ? ` · ${managerEdit[0].jobTitle}` : ''}`
       : '';
@@ -714,6 +804,25 @@ export default function OrganigrammePage() {
                 <IconChevrons up />
                 Tout replier
               </button>
+              <div className="org-zoom" aria-label="Zoom">
+                <button
+                  type="button"
+                  onClick={() => setZoom((value) => Math.max(ZOOM_MIN, Math.round((value - 0.1) * 10) / 10))}
+                  disabled={zoom <= ZOOM_MIN}
+                  aria-label="Zoom arrière"
+                >
+                  −
+                </button>
+                <span>{Math.round(zoom * 100)}%</span>
+                <button
+                  type="button"
+                  onClick={() => setZoom((value) => Math.min(ZOOM_MAX, Math.round((value + 0.1) * 10) / 10))}
+                  disabled={zoom >= ZOOM_MAX}
+                  aria-label="Zoom avant"
+                >
+                  +
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -742,74 +851,69 @@ export default function OrganigrammePage() {
           )}
         </section>
 
-        <footer className="org-footer">
-          <ul className="org-footer-legend">
-            <li>
-              <i className="org-legend-swatch is-ppc" aria-hidden />
-              <span>Internes</span>
-              <strong>{loading ? '…' : built.internes}</strong>
-            </li>
-            <li>
-              <button
-                type="button"
-                className={`org-footer-toggle${showContractants ? ' is-on' : ''}`}
-                aria-pressed={showContractants}
-                onClick={() => setShowContractants((value) => !value)}
-              >
-                <i className="org-legend-swatch is-contractant" aria-hidden />
-                <span>Externes</span>
-                <strong>{loading ? '…' : built.externes}</strong>
-                <span className="org-footer-toggle-state">
-                  {showContractants ? 'affichés' : 'masqués'}
-                </span>
-              </button>
-            </li>
-            <li className="org-footer-total">
-              <span>Total</span>
-              <strong>{loading ? '…' : built.internes + built.externes}</strong>
-            </li>
-          </ul>
-          <div className="org-footer-key" aria-label="Légende">
-            <span className="org-legend-item">
-              <i className="org-legend-swatch is-ppc" aria-hidden />
-              PPC
-              <strong>{loading ? '…' : built.internes}</strong>
-            </span>
-            <span className="org-legend-item">
-              <i className="org-legend-swatch is-capital-hr" aria-hidden />
-              Capital HR
-              <strong>{loading ? '…' : built.capitalHr}</strong>
-            </span>
-            <span className="org-legend-item">
-              <i className="org-legend-swatch is-other" aria-hidden />
-              Autres
-              <strong>{loading ? '…' : built.autres}</strong>
-            </span>
-            <span className="org-legend-item">
-              <i className="org-legend-swatch is-vacant" aria-hidden />
-              Poste vacant
-            </span>
-          </div>
-          <div className="org-zoom" aria-label="Zoom">
-            <button
-              type="button"
-              onClick={() => setZoom((value) => Math.max(ZOOM_MIN, Math.round((value - 0.1) * 10) / 10))}
-              disabled={zoom <= ZOOM_MIN}
-              aria-label="Zoom arrière"
-            >
-              −
-            </button>
-            <span>{Math.round(zoom * 100)}%</span>
-            <button
-              type="button"
-              onClick={() => setZoom((value) => Math.min(ZOOM_MAX, Math.round((value + 0.1) * 10) / 10))}
-              disabled={zoom >= ZOOM_MAX}
-              aria-label="Zoom avant"
-            >
-              +
-            </button>
-          </div>
-        </footer>
+        <aside className="org-float-legend is-left" aria-label="Contractants">
+          <table className="org-float-table">
+            <tbody>
+              {(loading ? [] : built.legend.companies).map((company) => {
+                const capitalHr = isCapitalHrCompany(company.name);
+                return (
+                  <tr key={company.name}>
+                    <td>
+                      {capitalHr ? (
+                        <button
+                          type="button"
+                          className={`org-float-company${showContractants ? ' is-on' : ''}`}
+                          aria-pressed={showContractants}
+                          onClick={() => setShowContractants((value) => !value)}
+                        >
+                          <i className="org-float-swatch" style={{ background: company.tone.background, borderColor: company.tone.border }} aria-hidden />
+                          <span>{company.name}</span>
+                          <span className="org-float-state">{showContractants ? 'affichés' : 'masqués'}</span>
+                        </button>
+                      ) : (
+                        <span className="org-float-company">
+                          <i className="org-float-swatch" style={{ background: company.tone.background, borderColor: company.tone.border }} aria-hidden />
+                          <span>{company.name}</span>
+                        </span>
+                      )}
+                    </td>
+                    <td>{loading ? '…' : company.count}</td>
+                  </tr>
+                );
+              })}
+              <tr>
+                <td>
+                  <span className="org-float-company">
+                    <i className="org-float-swatch is-vacant" aria-hidden />
+                    <span>Poste vacant</span>
+                  </span>
+                </td>
+                <td>{loading ? '…' : built.legend.vacant}</td>
+              </tr>
+              <tr className="is-total">
+                <td>Total</td>
+                <td>{loading ? '…' : built.legend.total}</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+        <aside className="org-float-legend is-right" aria-label="Localisations">
+          <table className="org-float-table">
+            <tbody>
+              {ORG_LOCATION_ZONES.map((zone) => (
+                <tr key={zone.id}>
+                  <td>
+                    <span className="org-float-company">
+                      <OrgSiteMark zone={zone.id} />
+                      <span>{zone.label}</span>
+                    </span>
+                  </td>
+                  <td>{loading ? '…' : built.legend.locations[zone.id]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </aside>
       </div>
 
       {fiche ? (
