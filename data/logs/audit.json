@@ -1,6 +1,51 @@
 {
   "entries": [
     {
+      "id": "log-002407",
+      "at": "2026-11-17T07:34:46.755Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "documents.appraisal",
+      "moduleLabel": "Documents",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Interim appraisal — MASSADI GEDEON GEDEON (70000308)",
+      "details": "Interim appraisal — MASSADI GEDEON GEDEON (70000308)",
+      "undoable": false,
+      "undone": false
+    },
+    {
+      "id": "log-002406",
+      "at": "2026-11-17T07:34:12.185Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "documents.confirmation-letter",
+      "moduleLabel": "Documents",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Lettre de confirmation — MASSADI GEDEON GEDEON (70000308)",
+      "details": "Lettre de confirmation — MASSADI GEDEON GEDEON (70000308)",
+      "undoable": false,
+      "undone": false
+    },
+    {
+      "id": "log-002405",
+      "at": "2026-11-17T07:33:48.129Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion admin",
+      "details": "Connexion de Administrateur (admin)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002404",
       "at": "2026-11-16T10:20:46.126Z",
       "userId": "admin",
@@ -1258948,5 +1258993,5 @@
       }
     }
   ],
-  "nextSeq": 2405
+  "nextSeq": 2408
 }
