@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002629",
+      "at": "2026-11-30T07:45:00.873Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "documents.exit",
+      "moduleLabel": "Documents",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Document exit « Attestation de fin de service » — MAKABU TSHONDO François (70000314)",
+      "details": "Document exit « Attestation de fin de service » — MAKABU TSHONDO François (70000314)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002628",
       "at": "2026-11-30T07:41:46.680Z",
       "userId": "admin",
@@ -1267364,5 +1267379,5 @@
       }
     }
   ],
-  "nextSeq": 2629
+  "nextSeq": 2630
 }
