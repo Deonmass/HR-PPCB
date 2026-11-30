@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002651",
+      "at": "2026-11-30T13:21:19.887Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "delete",
+      "actionLabel": "Suppression",
+      "entityType": "sante.visit",
+      "entityId": "sante-mx3al78l-466fqq",
+      "summary": "Suppression cas santé — NEMWADJARE",
+      "details": "Suppression cas santé — NEMWADJARE",
+      "before": {
+        "id": "sante-mx3al78l-466fqq",
+        "date": "2026-11-21",
+        "nom": "NEMWADJARE",
+        "postnom": "PERO",
+        "sexe": "M",
+        "age": 5,
+        "typeMalade": "ENFANT",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN ,ANTI PYRETIQUE ET MULTIVIT EN SIROP",
+        "reference": "NON",
+        "year": 2026,
+        "month": 11,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-11-30T13:16:51.045Z",
+        "updatedAt": "2026-11-30T13:16:51.045Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "after": {
+        "id": "sante-mx3al78l-466fqq",
+        "date": "2026-11-21",
+        "nom": "NEMWADJARE",
+        "postnom": "PERO",
+        "sexe": "M",
+        "age": 5,
+        "typeMalade": "ENFANT",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN ,ANTI PYRETIQUE ET MULTIVIT EN SIROP",
+        "reference": "NON",
+        "year": 2026,
+        "month": 11,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-11-30T13:16:51.045Z",
+        "updatedAt": "2026-11-30T13:16:51.045Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002650",
       "at": "2026-11-30T13:20:53.677Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1268108,5 +1268175,5 @@
       }
     }
   ],
-  "nextSeq": 2651
+  "nextSeq": 2652
 }
