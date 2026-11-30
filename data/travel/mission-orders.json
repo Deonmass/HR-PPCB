@@ -6600,6 +6600,29 @@
       "recordId": "cr-1796032256535",
       "source": "app",
       "createdAt": "2026-11-30T09:50:57.148Z"
+    },
+    {
+      "id": "mo-cr-1796038887271",
+      "site": "kinshasa",
+      "sr": "160",
+      "registerDate": "2026-11-30",
+      "missionRef": "PPCB-DOC-HR-KN 160/11/2026",
+      "matricule": "70000256",
+      "employeeName": "KAHASHA MBASHA PATRICK",
+      "category": "",
+      "title": "Managing Director",
+      "purpose": "Visite ESA",
+      "destination": "Angola",
+      "transportMeans": "Avion",
+      "departureDate": "2026-11-30",
+      "returnDate": "2026-12-04",
+      "days": 5,
+      "type": "Exco international",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796038887271",
+      "source": "app",
+      "createdAt": "2026-11-30T11:41:27.793Z"
     }
   ]
 }
