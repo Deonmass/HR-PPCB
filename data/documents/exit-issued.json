@@ -518,5 +518,15 @@
     "issuedBy": "Administrateur",
     "id": "exit-1796024890292-a6t7nd",
     "createdAt": "2026-11-30T07:48:10.292Z"
+  },
+  {
+    "matricule": "70000314",
+    "employeeName": "MAKABU TSHONDO François",
+    "doc": "user-removal",
+    "docLabel": "User removal form",
+    "fileName": "User removal form - MAKABU TSHONDO François.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1796025007756-k3lh58",
+    "createdAt": "2026-11-30T07:50:07.756Z"
   }
 ]
