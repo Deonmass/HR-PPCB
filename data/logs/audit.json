@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002627",
+      "at": "2026-11-30T06:35:02.453Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion karine.mvutu@ppcdrc.cd",
+      "details": "Connexion de Karine Mvutu (karine.mvutu@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002626",
       "at": "2026-11-30T06:33:03.472Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1267334,5 +1267349,5 @@
       }
     }
   ],
-  "nextSeq": 2627
+  "nextSeq": 2628
 }
