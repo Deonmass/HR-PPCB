@@ -1,6 +1,83 @@
 {
   "entries": [
     {
+      "id": "log-002636",
+      "at": "2026-11-30T09:48:10.096Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796032086386",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 158/11/2026",
+      "details": "Documents générés (SSE) pour ADHULE NYADRIA JOEL (PPCB-DOC-HR-KN 158/11/2026)",
+      "after": {
+        "id": "cr-1796032086386",
+        "type": "cash-request",
+        "createdAt": "2026-11-30T09:48:07.292Z",
+        "missionRef": "PPCB-DOC-HR-KN 158/11/2026",
+        "employeeMatricule": "70000112",
+        "employeeName": "ADHULE NYADRIA JOEL",
+        "employeeDepartment": "SHE",
+        "costCenter": "KM5711",
+        "requestorLine": "ADHULE NYADRIA JOEL (70000112)        Department : SHE        Coast center : KM5711",
+        "objet": "Mission de service à KINSHASA : Séance de Travail avec la Direction des carrières/Ministère des Mines.",
+        "requestDate": "2026-11-30",
+        "travel": {
+          "position": "Safety Manager",
+          "department": "SHE",
+          "tripPurpose": "Mission de service à KINSHASA : Séance de Travail avec la Direction des carrières/Ministère des Mines.",
+          "costCenter": "KM5711",
+          "documentDate": "2026-11-30",
+          "departureDate": "2026-11-26",
+          "departurePlace": "",
+          "destinationPlace": "Kinshasa",
+          "returnDate": "2026-11-29",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "Voiture",
+          "paymentOrderSignatory": "ADHULE NYADRIA JOEL",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": ""
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - ADHULE NYADRIA JOEL.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - ADHULE NYADRIA JOEL.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - ADHULE NYADRIA JOEL.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - ADHULE NYADRIA JOEL.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002635",
       "at": "2026-11-30T08:16:36.870Z",
       "userId": "admin",
@@ -1267469,5 +1267546,5 @@
       }
     }
   ],
-  "nextSeq": 2636
+  "nextSeq": 2637
 }
