@@ -142,7 +142,18 @@
       "tripDays": 5,
       "totalBudget": 0,
       "recordId": "cr-1796032256535"
+    },
+    {
+      "rowIndex": 22,
+      "date": "2026-11-30",
+      "ref": "PPCB-DOC-HR-KN 160/11/2026",
+      "employee": "KAHASHA MBASHA PATRICK (70000256)",
+      "department": "MD Office — Managing Director",
+      "travelDates": "30/11/2026 → 04/12/2026",
+      "tripDays": 5,
+      "totalBudget": 0,
+      "recordId": "cr-1796038887271"
     }
   ],
-  "nextRowIndex": 22
+  "nextRowIndex": 23
 }
