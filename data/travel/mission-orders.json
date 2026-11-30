@@ -6554,6 +6554,29 @@
       "recordId": "cr-1795703192172",
       "source": "app",
       "createdAt": "2026-11-26T14:26:32.965Z"
+    },
+    {
+      "id": "mo-cr-1796032086386",
+      "site": "kinshasa",
+      "sr": "158",
+      "registerDate": "2026-11-30",
+      "missionRef": "PPCB-DOC-HR-KN 158/11/2026",
+      "matricule": "70000112",
+      "employeeName": "ADHULE NYADRIA JOEL",
+      "category": "",
+      "title": "Safety Manager",
+      "purpose": "Mission de service à KINSHASA : Séance de Travail avec la Direction des carrières/Ministère des Mines.",
+      "destination": "Kinshasa",
+      "transportMeans": "Voiture",
+      "departureDate": "2026-11-26",
+      "returnDate": "2026-11-29",
+      "days": 4,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796032086386",
+      "source": "app",
+      "createdAt": "2026-11-30T09:48:07.292Z"
     }
   ]
 }
