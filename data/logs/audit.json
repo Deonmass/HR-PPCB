@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002630",
+      "at": "2026-11-30T07:45:16.803Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "documents.exit",
+      "moduleLabel": "Documents",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Document exit « User removal form » — MAKABU TSHONDO François (70000314)",
+      "details": "Document exit « User removal form » — MAKABU TSHONDO François (70000314)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002629",
       "at": "2026-11-30T07:45:00.873Z",
       "userId": "admin",
@@ -1267379,5 +1267394,5 @@
       }
     }
   ],
-  "nextSeq": 2630
+  "nextSeq": 2631
 }
