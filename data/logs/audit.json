@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002626",
+      "at": "2026-11-30T06:33:03.472Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion karine.mvutu@ppcdrc.cd",
+      "details": "Connexion de Karine Mvutu (karine.mvutu@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002625",
       "at": "2026-11-30T06:11:47.012Z",
       "userId": "gd.mwankana@capitalhrsolutions.net",
@@ -1267319,5 +1267334,5 @@
       }
     }
   ],
-  "nextSeq": 2626
+  "nextSeq": 2627
 }
