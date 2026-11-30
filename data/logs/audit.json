@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002655",
+      "at": "2026-11-30T13:26:04.799Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mx3ax0id-h662f4",
+      "summary": "Cas santé — KANAHUNA LUZAYADIO MIRTHA · GRIPPE",
+      "details": "Cas santé — KANAHUNA LUZAYADIO MIRTHA · GRIPPE",
+      "after": {
+        "id": "sante-mx3ax0id-h662f4",
+        "date": "2026-11-30",
+        "nom": "KANAHUNA",
+        "postnom": "LUZAYADIO MIRTHA",
+        "sexe": "F",
+        "age": 44,
+        "typeMalade": "AGENT",
+        "pathologie": "GRIPPE",
+        "traitement": "ANTI GRIPPALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 11,
+        "employeeMatricule": "70000101",
+        "employeeNom": "KANAHUNA LUZAYADIO MIRTHA",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-11-30T13:26:02.197Z",
+        "updatedAt": "2026-11-30T13:26:02.197Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002654",
       "at": "2026-11-30T13:24:39.076Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1268301,5 +1268343,5 @@
       }
     }
   ],
-  "nextSeq": 2655
+  "nextSeq": 2656
 }
