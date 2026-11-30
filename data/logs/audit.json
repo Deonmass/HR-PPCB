@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002635",
+      "at": "2026-11-30T08:16:36.870Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "dependants",
+      "moduleLabel": "Dépendants",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export dépendants (DEPENDANTS_RESUME_2026-11-30.xlsx)",
+      "details": "Export dépendants (DEPENDANTS_RESUME_2026-11-30.xlsx)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002634",
       "at": "2026-11-30T07:50:14.541Z",
       "userId": "admin",
@@ -1267454,5 +1267469,5 @@
       }
     }
   ],
-  "nextSeq": 2635
+  "nextSeq": 2636
 }
