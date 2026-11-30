@@ -508,5 +508,15 @@
     "issuedBy": "Administrateur",
     "id": "exit-1796024871648-j0xlsc",
     "createdAt": "2026-11-30T07:47:51.648Z"
+  },
+  {
+    "matricule": "70000314",
+    "employeeName": "MAKABU TSHONDO François",
+    "doc": "attestation-fin-service",
+    "docLabel": "Attestation de fin de service",
+    "fileName": "Attestation de fin de service - MAKABU TSHONDO François.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1796024890292-a6t7nd",
+    "createdAt": "2026-11-30T07:48:10.292Z"
   }
 ]
