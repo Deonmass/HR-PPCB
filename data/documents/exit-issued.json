@@ -498,5 +498,15 @@
     "issuedBy": "Administrateur",
     "id": "exit-1796024727818-gm7muk",
     "createdAt": "2026-11-30T07:45:27.818Z"
+  },
+  {
+    "matricule": "70000314",
+    "employeeName": "MAKABU TSHONDO François",
+    "doc": "clearance",
+    "docLabel": "Employee exit clearance form",
+    "fileName": "Employee exit clearance form - MAKABU TSHONDO François.docx",
+    "issuedBy": "Administrateur",
+    "id": "exit-1796024871648-j0xlsc",
+    "createdAt": "2026-11-30T07:47:51.648Z"
   }
 ]
