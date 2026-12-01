@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002671",
+      "at": "2026-12-01T11:55:57.663Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mx4n4ywo-25zp3g",
+      "summary": "Cas santé — KANKONDE ILUNGA ALIDOR · GRIPPE",
+      "details": "Cas santé — KANKONDE ILUNGA ALIDOR · GRIPPE",
+      "after": {
+        "id": "sante-mx4n4ywo-25zp3g",
+        "date": "2026-12-01",
+        "nom": "KANKONDE",
+        "postnom": "ILUNGA ALIDOR",
+        "sexe": "M",
+        "age": 33,
+        "typeMalade": "AGENT",
+        "pathologie": "GRIPPE",
+        "traitement": "ANTI  GRIPPALE ET GOUTTE NASALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000226",
+        "employeeNom": "KANKONDE ILUNGA ALIDOR",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-01T11:55:54.936Z",
+        "updatedAt": "2026-12-01T11:55:54.936Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002670",
       "at": "2026-12-01T10:22:27.513Z",
       "userId": "admin",
@@ -1269173,5 +1269215,5 @@
       }
     }
   ],
-  "nextSeq": 2671
+  "nextSeq": 2672
 }
