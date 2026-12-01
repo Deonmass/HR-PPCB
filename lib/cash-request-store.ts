@@ -390,7 +390,8 @@ async function createTravelDocumentsInternal(
   if (wants('mission-order') && !travel.destinationPlace.trim()) {
     throw new Error('Destination requise');
   }
-  if (usesPerPersonBudget(travel.peopleCount)) {
+  const needsBudget = wants('cash-request') || wants('trip-budget') || wants('travel-authorization');
+  if (needsBudget && usesPerPersonBudget(travel.peopleCount)) {
     const people = travel.budgetPeople ?? [];
     if (people.length < travel.peopleCount || people.some((person) => !person.name.trim())) {
       throw new Error('Indiquez le nom de chaque personne');
@@ -398,7 +399,7 @@ async function createTravelDocumentsInternal(
     if (people.some((person) => !person.budgetLines.length)) {
       throw new Error('Chaque personne doit avoir au moins une ligne de budget');
     }
-  } else if (!travel.budgetLines.length) {
+  } else if (needsBudget && !travel.budgetLines.length) {
     throw new Error('Renseignez au moins une description au budget voyage');
   }
 
