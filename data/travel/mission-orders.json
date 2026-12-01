@@ -6623,6 +6623,29 @@
       "recordId": "cr-1796038887271",
       "source": "app",
       "createdAt": "2026-11-30T11:41:27.793Z"
+    },
+    {
+      "id": "mo-cr-1796114139581",
+      "site": "kinshasa",
+      "sr": "161",
+      "registerDate": "2026-12-01",
+      "missionRef": "PPCB-DOC-HR-KN 161/12/2026",
+      "matricule": "70000021",
+      "employeeName": "LISANGOLA YOWALI Marie-Josee ; MASSADI GEDEON GEDEON ; MUAKASA NSONI SERGE",
+      "category": "",
+      "title": "Facilities Officer",
+      "purpose": "Mission de Kimpese a Kinshasa",
+      "destination": "Kinshasa",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-01",
+      "returnDate": "2026-12-05",
+      "days": 5,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796114139581",
+      "source": "app",
+      "createdAt": "2026-12-01T08:35:40.179Z"
     }
   ]
 }
