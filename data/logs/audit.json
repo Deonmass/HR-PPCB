@@ -1,6 +1,40 @@
 {
   "entries": [
     {
+      "id": "log-002678",
+      "at": "2026-12-01T15:17:11.786Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.historique",
+      "moduleLabel": "Voyage",
+      "action": "delete",
+      "actionLabel": "Suppression",
+      "entityType": "travel.history",
+      "entityId": "PPCB-DOC-HR-KN 163/12/2026",
+      "summary": "Suppression historique voyage PPCB-DOC-HR-KN 163/12/2026",
+      "details": "Ligne historique « PPCB-DOC-HR-KN 163/12/2026 » (EWULI SUKA Carine (70000265)) supprimée.",
+      "before": {
+        "rowIndex": 25,
+        "date": "2026-12-01",
+        "ref": "PPCB-DOC-HR-KN 163/12/2026",
+        "employee": "EWULI SUKA Carine (70000265)",
+        "department": "Human Resources — Head of Human Resources",
+        "travelDates": "02/12/2026 → 04/12/2026",
+        "tripDays": 3,
+        "totalBudget": 630,
+        "recordId": "cr-1796137970442"
+      },
+      "after": null,
+      "undoable": true,
+      "undone": false,
+      "meta": {
+        "rowIndex": 25,
+        "missionRef": "PPCB-DOC-HR-KN 163/12/2026",
+        "cashRequestDeleted": false
+      }
+    },
+    {
       "id": "log-002677",
       "at": "2026-12-01T15:13:58.265Z",
       "userId": "Marie.Yowali",
@@ -1269442,5 +1269476,5 @@
       }
     }
   ],
-  "nextSeq": 2678
+  "nextSeq": 2679
 }
