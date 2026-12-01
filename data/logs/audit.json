@@ -2,36 +2,29 @@
   "entries": [
     {
       "id": "log-002678",
-      "at": "2026-12-01T15:17:11.786Z",
+      "at": "2026-12-01T15:17:19.404Z",
       "userId": "Marie.Yowali",
       "userName": "Marie Yowali",
       "userEmail": "Marie.Yowali@ppcdrc.cd",
       "module": "travel.historique",
       "moduleLabel": "Voyage",
-      "action": "delete",
-      "actionLabel": "Suppression",
-      "entityType": "travel.history",
-      "entityId": "PPCB-DOC-HR-KN 163/12/2026",
-      "summary": "Suppression historique voyage PPCB-DOC-HR-KN 163/12/2026",
-      "details": "Ligne historique « PPCB-DOC-HR-KN 163/12/2026 » (EWULI SUKA Carine (70000265)) supprimée.",
-      "before": {
-        "rowIndex": 25,
-        "date": "2026-12-01",
-        "ref": "PPCB-DOC-HR-KN 163/12/2026",
-        "employee": "EWULI SUKA Carine (70000265)",
-        "department": "Human Resources — Head of Human Resources",
-        "travelDates": "02/12/2026 → 04/12/2026",
-        "tripDays": 3,
-        "totalBudget": 630,
-        "recordId": "cr-1796137970442"
-      },
-      "after": null,
-      "undoable": true,
+      "action": "error",
+      "actionLabel": "Erreur",
+      "summary": "Ligne historique introuvable",
+      "details": "Échec de l’action « delete » sur travel.historique: Ligne historique introuvable",
+      "undoable": false,
       "undone": false,
-      "meta": {
-        "rowIndex": 25,
-        "missionRef": "PPCB-DOC-HR-KN 163/12/2026",
-        "cashRequestDeleted": false
+      "error": {
+        "message": "Ligne historique introuvable",
+        "stack": "Error: Ligne historique introuvable\n    at H (/var/task/.next/server/chunks/7980.js:1:34834)\n    at async /var/task/.next/server/app/api/travel/history/route.js:1:3025\n    at async l (/var/task/.next/server/chunks/3003.js:1:1365)\n    at async B (/var/task/.next/server/app/api/travel/history/route.js:1:2362)\n    at async rH.do (/var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:5:21048)\n    at async rH.handle (/var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:5:25866)\n    at async k (/var/task/.next/server/app/api/travel/history/route.js:1:5813)\n    at async rH.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:1:110770)\n    at async g (/var/task/.next/server/app/api/travel/history/route.js:1:6816)\n    at async H (/var/task/.next/server/app/api/travel/history/route.js:1:7938)",
+        "path": "/api/travel/history",
+        "method": "DELETE",
+        "context": {
+          "action": "delete",
+          "entityType": "travel.history",
+          "entityId": "PPCB-DOC-HR-KN 163/12/2026",
+          "summary": "Suppression historique voyage PPCB-DOC-HR-KN 163/12/2026"
+        }
       }
     },
     {
