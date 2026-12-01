@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002674",
+      "at": "2026-12-01T15:13:12.311Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 163/12/2026",
+      "details": "Fichier Cash Request - EWULI SUKA Carine.xlsx (cash-request)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002673",
       "at": "2026-12-01T15:12:53.851Z",
       "userId": "Marie.Yowali",
@@ -1269382,5 +1269397,5 @@
       }
     }
   ],
-  "nextSeq": 2674
+  "nextSeq": 2675
 }
