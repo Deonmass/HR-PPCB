@@ -72,6 +72,7 @@ export async function GET(request: Request, { params }: Params) {
       headers: {
         'Content-Type': travelFileContentType(file.fileName),
         'Content-Disposition': `attachment; filename="${safeName}"`,
+        'Content-Length': String(buffer.length),
       },
     });
   } catch (err) {

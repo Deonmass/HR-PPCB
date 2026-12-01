@@ -27,6 +27,20 @@ export interface TravelAuthorizationFillInput {
   peopleCount: number;
   tripDays: number;
   currency?: string;
+  /** Total déjà calculé comme le cash request et le trip budget. */
+  allowanceTotal?: number;
+}
+
+function recordTotal(
+  budgetLines: TripBudgetLine[],
+  peopleCount: number,
+  tripDays: number,
+  allowanceTotal?: number,
+): number {
+  if (typeof allowanceTotal === 'number' && Number.isFinite(allowanceTotal)) {
+    return Math.round(allowanceTotal * 100) / 100;
+  }
+  return computeBudgetTotal(budgetLines, peopleCount, tripDays);
 }
 
 function formatAllowanceAmount(
@@ -34,8 +48,9 @@ function formatAllowanceAmount(
   peopleCount: number,
   tripDays: number,
   currency: string,
+  allowanceTotal?: number,
 ): string {
-  const total = computeBudgetTotal(budgetLines, peopleCount, tripDays);
+  const total = recordTotal(budgetLines, peopleCount, tripDays, allowanceTotal);
   if (total <= 0) return '';
   const formatted = total.toLocaleString('fr-FR', {
     minimumFractionDigits: 2,
@@ -86,6 +101,7 @@ function fillTravelAuthorizationXml(xml: string, record: TravelAuthorizationFill
       record.peopleCount,
       record.tripDays,
       currency,
+      record.allowanceTotal,
     )}</w:t>`,
   );
 

@@ -37,6 +37,7 @@ export async function POST(request: Request) {
     lines?: CashRequestLine[];
     saveDirectory?: string;
     skipPaymentSignatory?: boolean;
+    missionRef?: string;
     selectedDocuments?: Array<
       | 'cash-request'
       | 'trip-budget'
@@ -92,6 +93,7 @@ export async function POST(request: Request) {
                 saveDirectory: body.saveDirectory,
                 selectedDocuments: body.selectedDocuments,
                 skipPaymentSignatory: body.skipPaymentSignatory,
+                missionRef: body.missionRef,
               },
               (event) => emit(event),
             ),

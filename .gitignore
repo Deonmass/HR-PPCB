@@ -2,10 +2,19 @@ node_modules/
 .next/
 out/
 .node/
+.env
+.env.*
 .env*.local
 *.log
 .DS_Store
+*.tsbuildinfo
 
 data/_backups/
-tsconfig.tsbuildinfo
 
+# Comptes et sessions — ne pas versionner
+data/auth/users.json
+data/auth/sessions.json
+
+# Fichiers de travail locaux
+tmp-*
+package-lock copie.json

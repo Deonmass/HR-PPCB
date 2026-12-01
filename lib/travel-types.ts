@@ -5,6 +5,8 @@ export interface CashRequestLine {
   description: string;
   currency: string;
   amount: number;
+  /** Ligne visuelle entre les budgets de deux personnes. */
+  separator?: boolean;
 }
 
 export type TravelFileType =

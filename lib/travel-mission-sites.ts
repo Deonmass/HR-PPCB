@@ -94,6 +94,21 @@ export function missionSitePrefix(site: MissionSiteConfig): string {
   return `PPCB-DOC-HR-${site.code}`;
 }
 
+/** Lieu imprimé dans « Fait à … » : le site d’émission, pas la destination. */
+export function missionOrderPlaceName(site: MissionSiteId): string {
+  switch (site) {
+    case 'kinshasa':
+      return 'Kinshasa';
+    case 'lubudi':
+      return 'Lubudi';
+    case 'zamba':
+    case 'zamba-consultant':
+      return 'Zamba';
+    default:
+      return 'Zamba';
+  }
+}
+
 /**
  * Site suggéré d’après la localisation / le contrat de l’agent.
  * Consultant à Zamba → onglet Zamba Consultant ; sinon Plant/Zamba → PPC Team.

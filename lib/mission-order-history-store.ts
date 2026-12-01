@@ -10,7 +10,7 @@ import {
 } from './durable-fs';
 import type { MissionOrderHistoryRow, MissionOrderHistoryStoreData } from './mission-order-history-types';
 import { canPersistProjectFiles, getWritableDataRoot } from './runtime-mode';
-import { computeBudgetTotal, computeTripDays, type TravelFormFields } from './travel-form';
+import { computeTravelBudgetTotal, computeTripDays, formatMissionTransport, type TravelFormFields } from './travel-form';
 import {
   buildNextMissionRef,
   inferMissionSiteFromRef,
@@ -152,8 +152,9 @@ export function historyRowFromRecord(
     ? computeTripDays(travel.departureDate, travel.returnDate)
     : 0;
   const amount = travel
-    ? computeBudgetTotal(travel.budgetLines, travel.peopleCount, days)
+    ? computeTravelBudgetTotal(travel, days)
     : num(record.total);
+  const peopleNames = (travel?.missionPeople ?? []).map((person) => person.name.trim()).filter(Boolean);
   return {
     id: `mo-${record.id || Date.now()}`,
     site: resolvedSite,
@@ -161,12 +162,13 @@ export function historyRowFromRecord(
     registerDate: travel?.documentDate || record.requestDate || '',
     missionRef,
     matricule: str(record.employeeMatricule),
-    employeeName: str(record.employeeName),
+    employeeName: peopleNames.length > 1 ? peopleNames.join(' ; ') : str(record.employeeName),
     category: str(travel?.missionCategory),
     title: str(travel?.position),
     purpose: str(travel?.tripPurpose || record.objet),
     destination: str(travel?.destinationPlace),
-    transportMeans: str(travel?.transportMeans),
+    transportMeans: formatMissionTransport(travel?.transportMeans, travel?.transportMeansOther, 'fr')
+      || str(travel?.transportMeans),
     departureDate: str(travel?.departureDate),
     returnDate: str(travel?.returnDate),
     days,

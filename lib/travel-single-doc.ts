@@ -28,8 +28,10 @@ export type SingleTravelDocField =
   | 'transportMeans'
   | 'signatory'
   | 'budget'
-  | 'missionType'
-  | 'missionObservation';
+  | 'missionObservation'
+  | 'documentLanguage'
+  | 'missionOrderKind'
+  | 'missionPeople';
 
 export interface SingleTravelDocConfig {
   id: SingleTravelDocId & TravelFileType;
@@ -81,7 +83,9 @@ export const SINGLE_TRAVEL_DOCS: Record<SingleTravelDocId, SingleTravelDocConfig
       'destinationPlace',
       'transportMeans',
       'signatory',
-      'missionType',
+      'documentLanguage',
+      'missionOrderKind',
+      'missionPeople',
       'missionObservation',
     ],
   },

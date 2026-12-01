@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { computeBudgetLineTotal, computeTripDays } from '@/lib/travel-form';
+import { computeBudgetLineTotal, computeTripDays, formatMissionTransport } from '@/lib/travel-form';
 import type { TravelHistoryRow } from '@/lib/travel-history-types';
 import type { CashRequestRecord } from '@/lib/travel-types';
 
@@ -161,9 +161,20 @@ export default function TravelHistoryDetailModal({ row, onClose }: Props) {
                 <DetailField label="Destination place" value={travel?.destinationPlace || ''} />
                 <DetailField label="Department to work with" value={travel?.departmentToWorkWith || ''} />
                 <DetailField label="Contact person" value={travel?.contactPerson || ''} />
-                <DetailField label="Moyen de transport" value={travel?.transportMeans || ''} />
                 <DetailField
-                  label="Signataire ordre de paiement"
+                  label="Moyen de transport"
+                  value={formatMissionTransport(travel?.transportMeans, travel?.transportMeansOther, 'fr') || travel?.transportMeans || ''}
+                />
+                <DetailField
+                  label="Langue du document"
+                  value={travel?.documentLanguage === 'en' ? 'English' : travel?.documentLanguage === 'fr' ? 'Français' : ''}
+                />
+                <DetailField
+                  label="Type d’OM"
+                  value={travel?.missionOrderKind === 'collectif' ? 'Collectif' : travel?.missionOrderKind === 'individuel' ? 'Individuel' : ''}
+                />
+                <DetailField
+                  label="Signataire de l'ordre de mission"
                   value={travel?.paymentOrderSignatory || ''}
                 />
               </DetailGroup>

@@ -10,7 +10,7 @@ import {
 } from './durable-fs';
 import { canPersistProjectFiles, getWritableDataRoot } from './runtime-mode';
 import { formatDisplayDate } from './xlsx-populate-utils';
-import { computeBudgetTotal, computeTripDays } from './travel-form';
+import { computeTravelBudgetTotal, computeTripDays, formatMissionTransport } from './travel-form';
 import { resolveTravelHistoryPath } from './travel-template-paths';
 import { extractTravelDepartmentName } from './travel-history-utils';
 import type {
@@ -299,7 +299,7 @@ export function buildHistoryRowValues(record: CashRequestRecord): AoaRow {
     ? computeTripDays(travel.departureDate, travel.returnDate)
     : 0;
   const totalBudget = travel
-    ? computeBudgetTotal(travel.budgetLines, travel.peopleCount, tripDays)
+    ? computeTravelBudgetTotal(travel, tripDays)
     : record.total;
   const createdAt = new Date(record.createdAt);
   const dateValue = Number.isNaN(createdAt.getTime())
@@ -324,7 +324,9 @@ export function buildHistoryRowValues(record: CashRequestRecord): AoaRow {
     travel?.destinationPlace || '',
     travel?.departmentToWorkWith || '',
     travel?.contactPerson || '',
-    travel?.transportMeans || '',
+    formatMissionTransport(travel?.transportMeans, travel?.transportMeansOther, 'fr')
+      || travel?.transportMeans
+      || '',
     travel?.paymentOrderSignatory || '',
     totalBudget,
   ];
