@@ -1,6 +1,158 @@
 {
   "entries": [
     {
+      "id": "log-002673",
+      "at": "2026-12-01T15:12:53.851Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796137970442",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 163/12/2026",
+      "details": "Documents générés (SSE) pour EWULI SUKA Carine (PPCB-DOC-HR-KN 163/12/2026)",
+      "after": {
+        "id": "cr-1796137970442",
+        "type": "cash-request",
+        "createdAt": "2026-12-01T15:12:51.454Z",
+        "missionRef": "PPCB-DOC-HR-KN 163/12/2026",
+        "employeeMatricule": "70000265",
+        "employeeName": "EWULI SUKA Carine",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8712",
+        "requestorLine": "EWULI SUKA Carine (70000265)        Department : Human Resources        Coast center : KC8712",
+        "objet": "Reunion mensuelle",
+        "requestDate": "2026-12-01",
+        "travel": {
+          "position": "Head of Human Resources",
+          "department": "Human Resources",
+          "tripPurpose": "Reunion mensuelle",
+          "costCenter": "KC8712",
+          "documentDate": "2026-12-01",
+          "departureDate": "2026-12-02",
+          "departurePlace": "KINSHASA",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-04",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "KAHASHA MBASHA PATRICK",
+          "budgetLines": [
+            {
+              "label": "Accommodation ( Required)",
+              "amount": 100
+            },
+            {
+              "label": "Food allowance",
+              "amount": 50
+            },
+            {
+              "label": "Trip allowance",
+              "amount": 50
+            },
+            {
+              "label": "Transport (if required)",
+              "amount": 10
+            },
+            {
+              "label": "Airport Tax ( If required)",
+              "amount": 0
+            },
+            {
+              "label": "Toll ( if required)",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "EWULI SUKA Carine",
+              "matricule": "70000265",
+              "position": "Head of Human Resources"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 300
+          },
+          {
+            "ref": "2",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 150
+          },
+          {
+            "ref": "3",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 150
+          },
+          {
+            "ref": "4",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 30
+          },
+          {
+            "ref": "5",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "6",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 630,
+        "fileName": "Cash Request - EWULI SUKA Carine.xlsx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - EWULI SUKA Carine.xlsx",
+        "files": [
+          {
+            "type": "cash-request",
+            "fileName": "Cash Request - EWULI SUKA Carine.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - EWULI SUKA Carine.xlsx"
+          },
+          {
+            "type": "trip-budget",
+            "fileName": "TRIP BUDGET FORM - EWULI SUKA Carine.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/TRIP BUDGET FORM - EWULI SUKA Carine.xlsx"
+          },
+          {
+            "type": "travel-authorization",
+            "fileName": "Formulaire d'autorisation de voyage - EWULI SUKA Carine.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Formulaire d'autorisation de voyage - EWULI SUKA Carine.docx"
+          },
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - EWULI SUKA Carine.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - EWULI SUKA Carine.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002672",
       "at": "2026-12-01T14:40:11.172Z",
       "userId": "Marie.Yowali",
@@ -1269230,5 +1269382,5 @@
       }
     }
   ],
-  "nextSeq": 2673
+  "nextSeq": 2674
 }
