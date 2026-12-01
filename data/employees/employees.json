@@ -7821,12 +7821,12 @@
       "dureeContratMois": 3,
       "periodeEssaiMois": 3,
       "dateFinPeriodeEssai": "29/11/2026",
-      "dateFinContrat": "29/11/2026",
+      "dateFinContrat": "28/11/2026",
       "raisonExit": "NA",
       "essaiActions": "",
       "essaiResponsable": "",
       "essaiEcheanceEval": "21/12/2026",
-      "essaiStatutEval": "On time",
+      "essaiStatutEval": "Overdue",
       "essaiCommentaire": "",
       "cddHistoriqueDebut": "",
       "cddHistoriqueFin": "",
@@ -7836,7 +7836,7 @@
       "nif": "",
       "telephone": "",
       "createdAt": "2026-10-27T07:14:12.536Z",
-      "updatedAt": "2026-11-12T09:30:59.793Z"
+      "updatedAt": "2026-12-01T10:21:50.902Z"
     }
   ]
 }
