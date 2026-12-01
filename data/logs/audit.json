@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002658",
+      "at": "2026-12-01T07:52:46.994Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion admin",
+      "details": "Connexion de Administrateur (admin)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002657",
       "at": "2026-12-01T07:45:06.197Z",
       "userId": "admin",
@@ -1268373,5 +1268388,5 @@
       }
     }
   ],
-  "nextSeq": 2658
+  "nextSeq": 2659
 }
