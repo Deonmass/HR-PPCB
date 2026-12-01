@@ -14,12 +14,19 @@ import { resolveAllowanceCategory } from '@/lib/travel-allowance-rates';
 import {
   TRAVEL_COMPANY_OPTIONS,
   computeBudgetLineTotal,
+  computeTravelBudgetTotal,
   computeTripDays,
   createDefaultBudgetLines,
   emptyBudgetLine,
   emptyFlightBookingFields,
+  formatMissionTransport,
   MAX_BUDGET_LINES,
+  missionTransportMode,
+  syncBudgetPeople,
   todayInputDate,
+  usesPerPersonBudget,
+  type MissionOrderKind,
+  type MissionOrderPerson,
   type TravelFormFields,
   type TripBudgetLine,
 } from '@/lib/travel-form';
@@ -37,7 +44,6 @@ import {
 } from '@/lib/travel-single-doc';
 import {
   MISSION_SITES,
-  MISSION_TARIFF_TYPES,
   suggestMissionSite,
   type MissionSiteId,
 } from '@/lib/travel-mission-sites';
@@ -58,25 +64,91 @@ function triggerBrowserDownload(blob: Blob, fileName: string): void {
   URL.revokeObjectURL(url);
 }
 
-async function downloadGeneratedTravelFiles(record: CashRequestRecord): Promise<void> {
+async function readDownloadBlob(
+  response: Response,
+  onFileProgress: (ratio: number) => void,
+): Promise<Blob> {
+  const total = Number(response.headers.get('Content-Length') || 0);
+  const reader = response.body?.getReader();
+  if (!reader) {
+    onFileProgress(1);
+    return response.blob();
+  }
+
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  let unknown = 8;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      received += value.byteLength;
+    }
+    if (total > 0) {
+      onFileProgress(Math.min(received / total, 0.98));
+    } else {
+      unknown = Math.min(unknown + 6, 90);
+      onFileProgress(unknown / 100);
+    }
+  }
+  onFileProgress(1);
+  const type = response.headers.get('Content-Type') || 'application/octet-stream';
+  const parts = chunks.map((chunk) => {
+    const copy = new Uint8Array(chunk.byteLength);
+    copy.set(chunk);
+    return copy.buffer;
+  });
+  return new Blob(parts, { type });
+}
+
+function pulseUntil(onProgress: (percent: number) => void, from: number, to: number): () => void {
+  let value = from;
+  const timer = setInterval(() => {
+    value = Math.min(value + Math.max(1, (to - value) * 0.12), to);
+    onProgress(Math.round(value));
+  }, 180);
+  return () => clearInterval(timer);
+}
+
+async function downloadGeneratedTravelFiles(
+  record: CashRequestRecord,
+  onProgress?: (percent: number) => void,
+): Promise<void> {
   const files = record.files?.length
     ? record.files
     : record.fileName
       ? [{ type: 'cash-request' as const, fileName: record.fileName }]
       : [];
+  if (!files.length) return;
 
-  for (const file of files) {
-    const res = await fetch(
-      `/api/travel/cash-requests/${encodeURIComponent(record.id)}/download?type=${encodeURIComponent(file.type)}`,
+  for (let index = 0; index < files.length; index += 1) {
+    const file = files[index];
+    const span = 100 / files.length;
+    const start = index * span;
+    const stopPulse = pulseUntil(
+      (percent) => onProgress?.(percent),
+      start + 4,
+      start + span * 0.85,
     );
-    if (!res.ok) {
-      const json = (await res.json().catch(() => ({}))) as { error?: string };
-      throw new Error(json.error || `Impossible de télécharger ${file.fileName}`);
+    try {
+      const res = await fetch(
+        `/api/travel/cash-requests/${encodeURIComponent(record.id)}/download?type=${encodeURIComponent(file.type)}`,
+      );
+      if (!res.ok) {
+        const json = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(json.error || `Impossible de télécharger ${file.fileName}`);
+      }
+      const blob = await readDownloadBlob(res, (ratio) => {
+        onProgress?.(Math.round(start + ratio * span));
+      });
+      const header = res.headers.get('Content-Disposition');
+      const match = header?.match(/filename="([^"]+)"/);
+      triggerBrowserDownload(blob, match?.[1] || file.fileName);
+      onProgress?.(Math.round(start + span));
+    } finally {
+      stopPulse();
     }
-    const blob = await res.blob();
-    const header = res.headers.get('Content-Disposition');
-    const match = header?.match(/filename="([^"]+)"/);
-    triggerBrowserDownload(blob, match?.[1] || file.fileName);
     await new Promise((resolve) => setTimeout(resolve, 350));
   }
 }
@@ -118,6 +190,15 @@ function resolveCostCenterValue(
   return forDepartment[0]?.code || '';
 }
 
+function withPrimaryPerson(
+  people: MissionOrderPerson[] | undefined,
+  person: MissionOrderPerson,
+  kind: MissionOrderKind | undefined,
+): MissionOrderPerson[] {
+  if (kind === 'collectif') return [person, ...(people ?? []).slice(1)];
+  return [person];
+}
+
 function createInitialTravelForm(): TravelFormFields {
   return {
     position: '',
@@ -142,6 +223,10 @@ function createInitialTravelForm(): TravelFormFields {
     missionCategory: '',
     missionType: '',
     missionObservation: '',
+    documentLanguage: 'fr',
+    missionOrderKind: 'individuel',
+    missionPeople: [],
+    transportMeansOther: '',
   };
 }
 
@@ -206,6 +291,7 @@ export default function EtablirTravelForm({
 
   const [employee, setEmployee] = useState<EmployeeSelection | null>(null);
   const [travel, setTravel] = useState<TravelFormFields>(createInitialTravelForm);
+  const [budgetPersonIndex, setBudgetPersonIndex] = useState(0);
 
   const siteMenuId = MISSION_SITES.find((item) => item.id === travel.missionSite)?.menuId;
   const canSubmit = Boolean(
@@ -217,6 +303,8 @@ export default function EtablirTravelForm({
 
   const [genOpen, setGenOpen] = useState(false);
   const [genComplete, setGenComplete] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(0);
   const [genError, setGenError] = useState<string | null>(null);
   const [genProgress, setGenProgress] = useState<number[]>([]);
   const [genActiveStep, setGenActiveStep] = useState(0);
@@ -224,6 +312,7 @@ export default function EtablirTravelForm({
   const [selectedDocIds, setSelectedDocIds] = useState<string[]>([]);
   const [allowanceModalOpen, setAllowanceModalOpen] = useState(false);
   const [missionRef, setMissionRef] = useState('');
+  const missionRefEditedRef = useRef(false);
   const [settingsDepartments, setSettingsDepartments] = useState<DepartmentSetting[]>([]);
   const [costCenters, setCostCenters] = useState<CostCenterSetting[]>([]);
   const stepTimersRef = useRef<Map<number, ReturnType<typeof setInterval>>>(new Map());
@@ -264,14 +353,39 @@ export default function EtablirTravelForm({
     () => computeTripDays(travel.departureDate, travel.returnDate),
     [travel.departureDate, travel.returnDate],
   );
-  const budgetTotal = useMemo(
-    () =>
-      travel.budgetLines.reduce((sum, line) => {
-        const lineTotal = computeBudgetLineTotal(line.amount, travel.peopleCount, tripDays);
-        return sum + (lineTotal || 0);
-      }, 0),
-    [travel.budgetLines, travel.peopleCount, tripDays],
+  const perPersonBudget = !cashMode
+    && showField('peopleCount')
+    && showField('budget')
+    && usesPerPersonBudget(travel.peopleCount);
+  const budgetPeople = useMemo(
+    () => (perPersonBudget
+      ? syncBudgetPeople(travel.budgetPeople, travel.peopleCount, travel.budgetLines, {
+          name: employee?.nom ?? '',
+          matricule: employee?.matricule ?? '',
+        })
+      : []),
+    [employee?.matricule, employee?.nom, perPersonBudget, travel.budgetLines, travel.budgetPeople, travel.peopleCount],
   );
+  const activeBudgetIndex = Math.min(
+    budgetPersonIndex,
+    Math.max(0, budgetPeople.length - 1),
+  );
+  const shownBudgetLines = perPersonBudget
+    ? (budgetPeople[activeBudgetIndex]?.budgetLines ?? [])
+    : travel.budgetLines;
+  const shownPeopleCount = perPersonBudget ? 1 : travel.peopleCount;
+  const budgetTotal = useMemo(() => {
+    if (perPersonBudget) {
+      return budgetPeople.reduce(
+        (sum, person) => sum + person.budgetLines.reduce(
+          (lineSum, line) => lineSum + computeBudgetLineTotal(line.amount, 1, tripDays),
+          0,
+        ),
+        0,
+      );
+    }
+    return computeTravelBudgetTotal(travel, tripDays);
+  }, [budgetPeople, perPersonBudget, travel, tripDays]);
   /** Total en montants directs (mode Cash Request seul). */
   const cashTotal = useMemo(
     () => travel.budgetLines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0),
@@ -323,6 +437,7 @@ export default function EtablirTravelForm({
         ...prev,
         department: '',
         position: '',
+        missionPeople: prev.missionOrderKind === 'collectif' ? (prev.missionPeople ?? []).slice(1) : [],
       }));
       return;
     }
@@ -333,6 +448,11 @@ export default function EtablirTravelForm({
         ...prev,
         department: selection.departement || prev.department,
         position: prev.position,
+        missionPeople: withPrimaryPerson(
+          prev.missionPeople,
+          { name: selection.nom, matricule: '', position: prev.position },
+          prev.missionOrderKind,
+        ),
       }));
       return;
     }
@@ -359,6 +479,15 @@ export default function EtablirTravelForm({
       ...prev,
       department: selection.departement,
       position: position || prev.position,
+      missionPeople: withPrimaryPerson(
+        prev.missionPeople,
+        {
+          name: selection.nom,
+          matricule: selection.matricule,
+          position: position || prev.position,
+        },
+        prev.missionOrderKind,
+      ),
       costCenter: costCenter || prev.costCenter,
       missionSite: prev.missionSite || nextSite,
       budgetLines: createDefaultBudgetLines(category),
@@ -379,10 +508,11 @@ export default function EtablirTravelForm({
       if (date) params.set('date', date);
       const res = await fetch(`/api/travel/mission-ref?${params.toString()}`);
       const json = (await res.json()) as { ref?: string };
-      if (res.ok && json.ref) setMissionRef(json.ref);
-      else setMissionRef('');
+      if (!missionRefEditedRef.current) {
+        setMissionRef(res.ok && json.ref ? json.ref : '');
+      }
     } catch {
-      setMissionRef('');
+      if (!missionRefEditedRef.current) setMissionRef('');
     }
   }, []);
 
@@ -521,7 +651,10 @@ export default function EtablirTravelForm({
           });
         }
 
-        if (json.missionRef) setMissionRef(json.missionRef);
+        if (json.missionRef) {
+          missionRefEditedRef.current = true;
+          setMissionRef(json.missionRef);
+        }
       } catch {
         await showError('Impossible de charger la mission');
       }
@@ -574,27 +707,80 @@ export default function EtablirTravelForm({
   const findStepIndex = (stepId: string, steps: GenerationStep[]) =>
     steps.findIndex((step) => step.id === stepId);
 
-  const updateBudgetLine = (index: number, patch: Partial<TripBudgetLine>) => {
-    setTravel((prev) => ({
-      ...prev,
-      budgetLines: prev.budgetLines.map((line, i) => (i === index ? { ...line, ...patch } : line)),
+  const updateBudgetPeople = (
+    prev: TravelFormFields,
+    recipe: (people: ReturnType<typeof syncBudgetPeople>) => ReturnType<typeof syncBudgetPeople>,
+  ): TravelFormFields => {
+    const people = recipe(syncBudgetPeople(prev.budgetPeople, prev.peopleCount, prev.budgetLines, {
+      name: employee?.nom ?? '',
+      matricule: employee?.matricule ?? '',
     }));
+    return {
+      ...prev,
+      budgetPeople: people,
+      budgetLines: people[0]?.budgetLines ?? prev.budgetLines,
+    };
+  };
+
+  const updateBudgetLine = (index: number, patch: Partial<TripBudgetLine>) => {
+    setTravel((prev) => {
+      if (!usesPerPersonBudget(prev.peopleCount) || cashMode) {
+        return {
+          ...prev,
+          budgetLines: prev.budgetLines.map((line, i) => (i === index ? { ...line, ...patch } : line)),
+        };
+      }
+      return updateBudgetPeople(prev, (people) => people.map((person, personIndex) => (
+        personIndex === activeBudgetIndex
+          ? {
+              ...person,
+              budgetLines: person.budgetLines.map((line, lineIndex) => (
+                lineIndex === index ? { ...line, ...patch } : line
+              )),
+            }
+          : person
+      )));
+    });
   };
 
   const addBudgetLine = () => {
-    if (travel.budgetLines.length >= MAX_BUDGET_LINES) return;
-    setTravel((prev) => ({
-      ...prev,
-      budgetLines: [...prev.budgetLines, emptyBudgetLine()],
-    }));
+    const currentLength = perPersonBudget
+      ? (budgetPeople[activeBudgetIndex]?.budgetLines.length ?? 0)
+      : travel.budgetLines.length;
+    if (currentLength >= MAX_BUDGET_LINES) return;
+    setTravel((prev) => {
+      if (!usesPerPersonBudget(prev.peopleCount) || cashMode) {
+        return { ...prev, budgetLines: [...prev.budgetLines, emptyBudgetLine()] };
+      }
+      return updateBudgetPeople(prev, (people) => people.map((person, personIndex) => (
+        personIndex === activeBudgetIndex
+          ? { ...person, budgetLines: [...person.budgetLines, emptyBudgetLine()] }
+          : person
+      )));
+    });
   };
 
   const removeBudgetLine = (index: number) => {
-    if (travel.budgetLines.length <= 1) return;
-    setTravel((prev) => ({
-      ...prev,
-      budgetLines: prev.budgetLines.filter((_, i) => i !== index),
-    }));
+    const currentLength = perPersonBudget
+      ? (budgetPeople[activeBudgetIndex]?.budgetLines.length ?? 0)
+      : travel.budgetLines.length;
+    if (currentLength <= 1) return;
+    setTravel((prev) => {
+      if (!usesPerPersonBudget(prev.peopleCount) || cashMode) {
+        return { ...prev, budgetLines: prev.budgetLines.filter((_, i) => i !== index) };
+      }
+      return updateBudgetPeople(prev, (people) => people.map((person, personIndex) => (
+        personIndex === activeBudgetIndex
+          ? { ...person, budgetLines: person.budgetLines.filter((_, lineIndex) => lineIndex !== index) }
+          : person
+      )));
+    });
+  };
+
+  const updateBudgetPerson = (index: number, patch: { name?: string; matricule?: string }) => {
+    setTravel((prev) => updateBudgetPeople(prev, (people) => people.map((person, personIndex) => (
+      personIndex === index ? { ...person, ...patch } : person
+    ))));
   };
 
   const stopProgressAnimation = () => {
@@ -644,7 +830,11 @@ export default function EtablirTravelForm({
     }
 
     if (showField('signatory') && !skipPaymentSignatory && !travel.paymentOrderSignatory.trim()) {
-      await showError('Renseignez le signataire de l’ordre de paiement');
+      await showError(
+        docConfig?.id === 'mission-order'
+          ? 'Renseignez le signataire de l’ordre de mission'
+          : 'Renseignez le signataire de l’ordre de paiement',
+      );
       return;
     }
 
@@ -653,9 +843,34 @@ export default function EtablirTravelForm({
       return;
     }
 
-    if (showField('transportMeans') && !travel.transportMeans.trim()) {
-      await showError('Renseignez le moyen de transport');
+    if (showField('transportMeans') && !formatMissionTransport(travel.transportMeans, travel.transportMeansOther, 'fr')) {
+      await showError(
+        missionTransportMode(travel.transportMeans) === 'other'
+          ? 'Précisez le moyen de transport'
+          : 'Renseignez le moyen de transport',
+      );
       return;
+    }
+
+    if (showField('missionPeople') && !missionRef.trim()) {
+      await showError('Renseignez le numéro d’ordre de mission');
+      return;
+    }
+
+    if (perPersonBudget) {
+      const missing = budgetPeople.findIndex((person) => !person.name.trim());
+      if (missing >= 0) {
+        await showError(`Indiquez le nom de la personne ${missing + 1}`);
+        return;
+      }
+    }
+
+    if (showField('missionPeople') && travel.missionOrderKind === 'collectif') {
+      const named = (travel.missionPeople ?? []).filter((person) => person.name.trim());
+      if (named.length < 2) {
+        await showError('Un ordre de mission collectif requiert au moins deux agents');
+        return;
+      }
     }
 
     if (!docConfig && travel.isInternationalTravel) {
@@ -702,18 +917,31 @@ export default function EtablirTravelForm({
     setSaving(true);
     setGenOpen(true);
     setGenComplete(false);
+    setDownloading(false);
+    setDownloadProgress(0);
     setGenError(null);
     startProgressAnimation(steps.length);
 
     // Mode document unique : ne transmettre que les données utiles au document.
+    const missionPeople = (travel.missionPeople ?? []).filter((person) => person.name.trim());
+    const resolvedMissionPeople = missionPeople.length
+      ? (travel.missionOrderKind === 'collectif' ? missionPeople : missionPeople.slice(0, 1))
+      : [{ name: employee.nom, matricule: employee.matricule, position: travel.position }];
     const travelPayload: TravelFormFields = docConfig
       ? {
           ...travel,
+          missionPeople: resolvedMissionPeople,
+          peopleCount: travel.missionOrderKind === 'collectif'
+            ? Math.max(1, resolvedMissionPeople.length)
+            : travel.peopleCount,
           isInternationalTravel: false,
           flightBooking: undefined,
           budgetLines: docConfig.fields.includes('budget')
             ? travel.budgetLines
             : [{ label: 'N/A', amount: 0 }],
+          budgetPeople: docConfig.fields.includes('budget') && usesPerPersonBudget(travel.peopleCount)
+            ? budgetPeople
+            : undefined,
           // Cash Request seul : montants directs (1 personne × 1 jour),
           // les dates de voyage ne sont pas demandées par le document.
           ...(cashMode
@@ -724,7 +952,14 @@ export default function EtablirTravelForm({
               }
             : {}),
         }
-      : travel;
+      : {
+          ...travel,
+          missionPeople: resolvedMissionPeople,
+          peopleCount: travel.missionOrderKind === 'collectif'
+            ? Math.max(1, resolvedMissionPeople.length)
+            : travel.peopleCount,
+          budgetPeople: usesPerPersonBudget(travel.peopleCount) ? budgetPeople : undefined,
+        };
 
     try {
       const res = await fetch('/api/travel/cash-requests/generate', {
@@ -737,6 +972,7 @@ export default function EtablirTravelForm({
           travel: travelPayload,
           selectedDocuments: docIds as TravelFileType[],
           skipPaymentSignatory,
+          missionRef: missionRef.trim(),
         }),
       });
 
@@ -793,16 +1029,25 @@ export default function EtablirTravelForm({
 
       setGenProgress(Array.from({ length: steps.length }, () => 100));
       setGenActiveStep(steps.length - 1);
-      setGenComplete(true);
+      setDownloading(true);
+      setDownloadProgress(0);
 
       try {
-        await downloadGeneratedTravelFiles(generatedRecord);
+        await downloadGeneratedTravelFiles(generatedRecord, setDownloadProgress);
+        setDownloadProgress(100);
+        setGenComplete(true);
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Téléchargement impossible';
+        setGenError(message);
         await showError(message);
+      } finally {
+        setDownloading(false);
       }
 
-      void loadMissionRef(travel.missionSite, travel.documentDate);
+      if (generatedRecord.missionRef) {
+        missionRefEditedRef.current = true;
+        setMissionRef(generatedRecord.missionRef);
+      }
     } catch {
       stopProgressAnimation();
       setGenError('Erreur réseau');
@@ -816,6 +1061,8 @@ export default function EtablirTravelForm({
   const closeGenerationModal = () => {
     setGenOpen(false);
     setGenComplete(false);
+    setDownloading(false);
+    setDownloadProgress(0);
     setGenError(null);
     setGenProgress([]);
   };
@@ -845,6 +1092,47 @@ export default function EtablirTravelForm({
   const peopleTabsNode = peopleTabsBar
     ? (tabsHost ? createPortal(peopleTabsBar, tabsHost) : tabsHost === null ? null : peopleTabsBar)
     : null;
+
+  const missionKind: MissionOrderKind = travel.missionOrderKind === 'collectif' ? 'collectif' : 'individuel';
+  const missionRows = (
+    travel.missionPeople?.length
+      ? travel.missionPeople
+      : [{ name: employee?.nom ?? '', matricule: employee?.matricule ?? '', position: travel.position }]
+  ).slice(0, missionKind === 'individuel' ? 1 : undefined);
+
+  const align = (slot: string) => (docConfig?.id === 'mission-order' ? ` mo-${slot}` : '');
+  const isMissionOrder = docConfig?.id === 'mission-order';
+
+  const updateMissionPerson = (index: number, patch: Partial<MissionOrderPerson>) => {
+    setTravel((prev) => {
+      const base = prev.missionPeople?.length
+        ? [...prev.missionPeople]
+        : [{ name: employee?.nom ?? '', matricule: employee?.matricule ?? '', position: prev.position }];
+      const current = base[index] ?? { name: '', matricule: '', position: '' };
+      base[index] = { ...current, ...patch };
+      return {
+        ...prev,
+        position: index === 0 && patch.position !== undefined ? patch.position : prev.position,
+        missionPeople: base,
+      };
+    });
+  };
+
+  const signatoryField = showField('signatory') && !skipPaymentSignatory ? (
+    <div className={`form-group${align('signatory')}`}>
+      <label htmlFor="paymentOrderSignatory">
+        {isMissionOrder ? 'Signataire de l’ordre de mission' : 'Signataire de l’ordre de paiement'}
+      </label>
+      <EmployeeSuggestInput
+        id="paymentOrderSignatory"
+        employees={employees}
+        value={travel.paymentOrderSignatory}
+        onChange={(value) => patchTravel({ paymentOrderSignatory: value })}
+        placeholder="Rechercher un agent"
+        required
+      />
+    </div>
+  ) : null;
 
   return (
     <div className="cash-request-page">
@@ -883,20 +1171,81 @@ export default function EtablirTravelForm({
       <div className="panel cash-request-panel">
         {peopleTabsNode}
         <form onSubmit={handleSubmit}>
-          <div className="travel-form-grid-3">
-            <div className="travel-form-col">
-              <h4 className="travel-form-col-title">Identité</h4>
+          {showField('missionPeople') && (
+            <div className="mission-order-lead">
+              {showField('documentLanguage') && (
+                <div className="form-group">
+                  <label htmlFor="documentLanguage">Langue du document</label>
+                  <select
+                    id="documentLanguage"
+                    value={travel.documentLanguage === 'en' ? 'en' : 'fr'}
+                    onChange={(e) => patchTravel({
+                      documentLanguage: e.target.value === 'en' ? 'en' : 'fr',
+                    })}
+                  >
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+              )}
+              {showField('missionOrderKind') && (
+                <div className="form-group">
+                  <label htmlFor="missionOrderKind">Type d&apos;OM</label>
+                  <select
+                    id="missionOrderKind"
+                    value={missionKind}
+                    onChange={(e) => {
+                      const nextKind: MissionOrderKind = e.target.value === 'collectif' ? 'collectif' : 'individuel';
+                      setTravel((prev) => ({
+                        ...prev,
+                        missionOrderKind: nextKind,
+                        missionPeople: nextKind === 'individuel'
+                          ? (prev.missionPeople ?? []).slice(0, 1)
+                          : (prev.missionPeople?.length
+                            ? prev.missionPeople
+                            : [{
+                                name: employee?.nom ?? '',
+                                matricule: employee?.matricule ?? '',
+                                position: prev.position,
+                              }]),
+                      }));
+                    }}
+                  >
+                    <option value="individuel">Individuel</option>
+                    <option value="collectif">Collectif</option>
+                  </select>
+                </div>
+              )}
               <div className="form-group">
+                <label htmlFor="missionRef">N° ordre de mission</label>
+                <input
+                  id="missionRef"
+                  required
+                  value={missionRef}
+                  onChange={(e) => {
+                    missionRefEditedRef.current = true;
+                    setMissionRef(e.target.value);
+                  }}
+                  placeholder="PPCB-DOC-HR-ZA 001/11/2026"
+                />
+              </div>
+            </div>
+          )}
+          <div className={`travel-form-grid-3${isMissionOrder ? ' is-aligned' : ''}`}>
+            <div className="travel-form-col">
+              <h4 className={`travel-form-col-title${align('title-id')}`}>Identité</h4>
+              <div className={`form-group${align('site')}`}>
                 <label htmlFor="missionSite">Site — ordre de mission</label>
                 <select
                   id="missionSite"
                   required
                   value={travel.missionSite ?? ''}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    missionRefEditedRef.current = false;
                     patchTravel({
                       missionSite: (e.target.value || undefined) as TravelFormFields['missionSite'],
-                    })
-                  }
+                    });
+                  }}
                 >
                   <option value="">Sélectionner le site</option>
                   {permittedSites.map((site) => (
@@ -905,11 +1254,8 @@ export default function EtablirTravelForm({
                     </option>
                   ))}
                 </select>
-                {missionRef ? (
-                  <p className="form-hint">Prochaine référence : <strong>{missionRef}</strong></p>
-                ) : null}
               </div>
-              <div className="form-group">
+              <div className={`form-group${align('employee')}`}>
                 <label htmlFor="employee">Nom employé</label>
                 <EmployeePicker
                   employees={employees}
@@ -919,19 +1265,34 @@ export default function EtablirTravelForm({
                 />
               </div>
               {showField('position') && (
-                <div className="form-group">
+                <div className={`form-group${align('position')}`}>
                   <label htmlFor="position">Position</label>
                   <input
                     id="position"
                     disabled={isKnownEmployee}
                     required={!isKnownEmployee}
                     value={travel.position}
-                    onChange={(e) => patchTravel({ position: e.target.value })}
+                    onChange={(e) => {
+                      const position = e.target.value;
+                      setTravel((prev) => ({
+                        ...prev,
+                        position,
+                        missionPeople: withPrimaryPerson(
+                          prev.missionPeople,
+                          {
+                            name: prev.missionPeople?.[0]?.name || employee?.nom || '',
+                            matricule: prev.missionPeople?.[0]?.matricule || employee?.matricule || '',
+                            position,
+                          },
+                          prev.missionOrderKind,
+                        ),
+                      }));
+                    }}
                     placeholder={isKnownEmployee ? 'Rempli automatiquement' : 'Saisir la position'}
                   />
                 </div>
               )}
-              <div className="form-group">
+              <div className={`form-group${align('department')}`}>
                 <label htmlFor="department">Département</label>
                 {isKnownEmployee ? (
                   <input
@@ -968,7 +1329,7 @@ export default function EtablirTravelForm({
                 </div>
               )}
               {showField('companyName') && (
-                <div className="form-group">
+                <div className={`form-group${align('company')}`}>
                   <label htmlFor="companyName">Company name</label>
                   <select
                     id="companyName"
@@ -987,8 +1348,8 @@ export default function EtablirTravelForm({
             </div>
 
             <div className="travel-form-col">
-              <h4 className="travel-form-col-title">Voyage</h4>
-              <div className="form-group">
+              <h4 className={`travel-form-col-title${align('title-voyage')}`}>Voyage</h4>
+              <div className={`form-group${align('purpose')}`}>
                 <label htmlFor="tripPurpose">{cashMode ? 'Objet de la demande' : 'Trip purpose'}</label>
                 <input
                   id="tripPurpose"
@@ -999,7 +1360,7 @@ export default function EtablirTravelForm({
                 />
               </div>
               {showField('documentDate') && (
-                <div className="form-group">
+                <div className={`form-group${align('docdate')}`}>
                   <label htmlFor="documentDate">Date document</label>
                   <input
                     id="documentDate"
@@ -1012,7 +1373,7 @@ export default function EtablirTravelForm({
               )}
               {showField('travelDates') && (
                 <>
-                  <div className="form-group">
+                  <div className={`form-group${align('departure')}`}>
                     <label htmlFor="departureDate">Departure date</label>
                     <input
                       id="departureDate"
@@ -1022,7 +1383,7 @@ export default function EtablirTravelForm({
                       onChange={(e) => patchTravel({ departureDate: e.target.value })}
                     />
                   </div>
-                  <div className="form-group">
+                  <div className={`form-group${align('return')}`}>
                     <label htmlFor="returnDate">Return date</label>
                     <input
                       id="returnDate"
@@ -1055,7 +1416,7 @@ export default function EtablirTravelForm({
               || showField('contactPerson')
               || showField('transportMeans')) && (
             <div className="travel-form-col">
-              <h4 className="travel-form-col-title">Destination & contacts</h4>
+              <h4 className={`travel-form-col-title${align('title-dest')}`}>Destination & contacts</h4>
               {!docConfig && (
                 <div className="form-group">
                   <label htmlFor="departurePlace">Departure place</label>
@@ -1068,7 +1429,7 @@ export default function EtablirTravelForm({
                 </div>
               )}
               {showField('destinationPlace') && (
-                <div className="form-group">
+                <div className={`form-group${align('destination')}`}>
                   <label htmlFor="destinationPlace">Destination place</label>
                   <input
                     id="destinationPlace"
@@ -1108,37 +1469,46 @@ export default function EtablirTravelForm({
                 </div>
               )}
               {showField('transportMeans') && (
-                <div className="form-group">
+                <div className={`form-group${align('transport')}`}>
                   <label htmlFor="transportMeans">Moyen de transport</label>
-                  <input
-                    id="transportMeans"
-                    list="transport-options"
-                    required
-                    value={travel.transportMeans}
-                    onChange={(e) => patchTravel({ transportMeans: e.target.value })}
-                    placeholder="Avion, voiture…"
-                  />
-                </div>
-              )}
-              {showField('missionType') && (
-                <div className="form-group">
-                  <label htmlFor="missionType">TYPE (tarif)</label>
                   <select
-                    id="missionType"
-                    value={travel.missionType ?? ''}
-                    onChange={(e) => patchTravel({ missionType: e.target.value })}
+                    id="transportMeans"
+                    required
+                    value={missionTransportMode(travel.transportMeans)}
+                    onChange={(e) => {
+                      const mode = e.target.value;
+                      patchTravel({
+                        transportMeans: mode,
+                        transportMeansOther: mode === 'other' ? (travel.transportMeansOther ?? '') : '',
+                      });
+                    }}
                   >
-                    <option value="">—</option>
-                    {MISSION_TARIFF_TYPES.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
+                    <option value="">Sélectionner</option>
+                    <option value="air">Aérien (Avion)</option>
+                    <option value="road">Routier (Route)</option>
+                    <option value="other">Autre</option>
                   </select>
+                  {missionTransportMode(travel.transportMeans) === 'other' && (
+                    <input
+                      id="transportMeansOther"
+                      required
+                      style={{ marginTop: '0.45rem' }}
+                      value={
+                        travel.transportMeans === 'other'
+                          ? (travel.transportMeansOther ?? '')
+                          : (travel.transportMeansOther || travel.transportMeans)
+                      }
+                      onChange={(e) => patchTravel({
+                        transportMeans: 'other',
+                        transportMeansOther: e.target.value,
+                      })}
+                      placeholder="Préciser le moyen de transport"
+                    />
+                  )}
                 </div>
               )}
               {showField('missionObservation') && (
-                <div className="form-group">
+                <div className={`form-group${align('observation')}`}>
                   <label htmlFor="missionObservation">Observation</label>
                   <input
                     id="missionObservation"
@@ -1148,25 +1518,159 @@ export default function EtablirTravelForm({
                   />
                 </div>
               )}
+              {isMissionOrder ? signatoryField : null}
             </div>
             )}
           </div>
 
-          <div className="travel-signatory-save-row">
-            {showField('signatory') && !skipPaymentSignatory && (
-              <div className="form-group">
-                <label htmlFor="paymentOrderSignatory">Signataire de l&apos;ordre de paiement</label>
-                <EmployeeSuggestInput
-                  id="paymentOrderSignatory"
-                  employees={employees}
-                  value={travel.paymentOrderSignatory}
-                  onChange={(value) => patchTravel({ paymentOrderSignatory: value })}
-                  placeholder="Rechercher un agent"
-                  required
-                />
+          {perPersonBudget && (
+            <section className="travel-people-list-block">
+              <h4 className="travel-form-col-title">Personnes</h4>
+              <p className="form-hint">Le voyage compte plus de deux personnes. Indiquez chacune d’elles.</p>
+              <div className="travel-people-list">
+                {budgetPeople.map((person, index) => (
+                  <div className="travel-people-list-row" key={index}>
+                    <span className="travel-people-list-index">{index + 1}</span>
+                    <EmployeeSuggestInput
+                      employees={employees}
+                      value={person.name}
+                      onChange={(value) => updateBudgetPerson(index, { name: value })}
+                      onEmployeeSelect={(selected) => updateBudgetPerson(index, {
+                        name: selected.nom,
+                        matricule: selected.matricule,
+                      })}
+                      placeholder={`Personne ${index + 1}`}
+                    />
+                    <input
+                      value={person.matricule}
+                      onChange={(event) => updateBudgetPerson(index, { matricule: event.target.value })}
+                      placeholder="Matricule"
+                      aria-label={`Matricule personne ${index + 1}`}
+                    />
+                  </div>
+                ))}
               </div>
-            )}
-          </div>
+            </section>
+          )}
+
+          {showField('missionPeople') && missionKind === 'collectif' && (
+            <section className="mission-order-extra">
+              <div className="mission-people-block">
+                <h4 className="travel-form-col-title">Agents de la mission</h4>
+                <div className="table-wrap">
+                  <table className="mission-people-table">
+                    <thead>
+                      <tr>
+                        <th>N°</th>
+                        <th>Nom, post-nom et prénom</th>
+                        <th>Fonction</th>
+                        <th aria-label="Retirer" />
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {missionRows.map((person, index) => (
+                        <tr key={`${person.matricule || 'row'}-${index}`}>
+                          <td className="mission-people-sr">{index + 1}</td>
+                          <td>
+                            <EmployeeSuggestInput
+                              employees={employees}
+                              value={person.name}
+                              excludeNames={missionRows
+                                .filter((_, rowIndex) => rowIndex !== index)
+                                .map((row) => row.name)
+                                .filter(Boolean)}
+                              onChange={(value) => {
+                                updateMissionPerson(index, { name: value, matricule: '' });
+                                if (index === 0) {
+                                  setEmployee({
+                                    nom: value,
+                                    matricule: '',
+                                    departement: employee?.departement ?? travel.department,
+                                  });
+                                }
+                              }}
+                              onEmployeeSelect={(selected) => {
+                                if (index === 0) {
+                                  handleEmployeeChange({
+                                    matricule: selected.matricule,
+                                    nom: selected.nom,
+                                    departement: selected.departement,
+                                  });
+                                  return;
+                                }
+                                updateMissionPerson(index, {
+                                  name: selected.nom,
+                                  matricule: selected.matricule,
+                                  position: selected.jobTitle?.trim() || '',
+                                });
+                              }}
+                              placeholder="Rechercher un agent"
+                              required={index === 0}
+                            />
+                          </td>
+                          <td>
+                            <input
+                              value={person.position}
+                              onChange={(e) => updateMissionPerson(index, { position: e.target.value })}
+                              placeholder="Fonction"
+                            />
+                          </td>
+                          <td className="mission-people-remove-cell">
+                            {index > 0 && (
+                              <button
+                                type="button"
+                                className="action-btn action-delete"
+                                title="Retirer"
+                                aria-label="Retirer"
+                                onClick={() => {
+                                  setTravel((prev) => ({
+                                    ...prev,
+                                    missionPeople: (prev.missionPeople ?? []).filter((_, rowIndex) => rowIndex !== index),
+                                  }));
+                                }}
+                              >
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <polyline points="3 6 5 6 21 6" />
+                                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                  <line x1="10" y1="11" x2="10" y2="17" />
+                                  <line x1="14" y1="11" x2="14" y2="17" />
+                                </svg>
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {missionKind === 'collectif' && (
+                  <div className="mission-people-actions">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => {
+                        setTravel((prev) => ({
+                          ...prev,
+                          missionPeople: [
+                            ...(prev.missionPeople?.length ? prev.missionPeople : missionRows),
+                            { name: '', matricule: '', position: '' },
+                          ],
+                        }));
+                      }}
+                    >
+                      Ajouter un agent
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {!isMissionOrder && signatoryField ? (
+            <div className="travel-signatory-save-row">
+              {signatoryField}
+            </div>
+          ) : null}
 
           {!docConfig && (
           <div className="travel-international-row">
@@ -1369,7 +1873,9 @@ export default function EtablirTravelForm({
                 {cashMode
                   ? 'Montants directs en USD — tels qu’ils apparaîtront sur le document'
                   : tripDays > 0
-                    ? `${tripDays} jour${tripDays > 1 ? 's' : ''} · ${travel.peopleCount} personne${travel.peopleCount > 1 ? 's' : ''}`
+                    ? perPersonBudget
+                      ? `${tripDays} jour${tripDays > 1 ? 's' : ''} · budget de ${budgetPeople[activeBudgetIndex]?.name.trim() || `la personne ${activeBudgetIndex + 1}`}`
+                      : `${tripDays} jour${tripDays > 1 ? 's' : ''} · ${travel.peopleCount} personne${travel.peopleCount > 1 ? 's' : ''}`
                     : 'Renseignez les dates de départ et de retour pour calculer les jours'}
               </p>
             </div>
@@ -1377,11 +1883,27 @@ export default function EtablirTravelForm({
               type="button"
               className="btn btn-secondary btn-sm"
               onClick={addBudgetLine}
-              disabled={travel.budgetLines.length >= MAX_BUDGET_LINES}
+              disabled={shownBudgetLines.length >= MAX_BUDGET_LINES}
             >
               + Ajouter une ligne
             </button>
           </div>
+          {perPersonBudget && (
+            <div className="tabs travel-budget-person-tabs" role="tablist">
+              {budgetPeople.map((person, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === activeBudgetIndex}
+                  className={`tab-btn${index === activeBudgetIndex ? ' active' : ''}`}
+                  onClick={() => setBudgetPersonIndex(index)}
+                >
+                  {person.name.trim() || `Personne ${index + 1}`}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="table-wrap cash-request-lines-wrap travel-budget-table-wrap">
             <table className="cash-request-lines">
@@ -1400,8 +1922,8 @@ export default function EtablirTravelForm({
                 </tr>
               </thead>
               <tbody>
-                {travel.budgetLines.map((line, index) => {
-                  const lineTotal = computeBudgetLineTotal(line.amount, travel.peopleCount, tripDays);
+                {shownBudgetLines.map((line, index) => {
+                  const lineTotal = computeBudgetLineTotal(line.amount, shownPeopleCount, tripDays);
                   return (
                     <tr key={index}>
                       <td>
@@ -1425,7 +1947,7 @@ export default function EtablirTravelForm({
                       </td>
                       {!cashMode && (
                         <>
-                          <td className="travel-budget-readonly">{travel.peopleCount}</td>
+                          <td className="travel-budget-readonly">{shownPeopleCount}</td>
                           <td className="travel-budget-readonly">{tripDays > 0 ? tripDays : '—'}</td>
                           <td className="travel-budget-readonly">
                             {lineTotal > 0
@@ -1442,7 +1964,7 @@ export default function EtablirTravelForm({
                           type="button"
                           className="btn btn-ghost btn-sm"
                           onClick={() => removeBudgetLine(index)}
-                          disabled={travel.budgetLines.length <= 1}
+                          disabled={shownBudgetLines.length <= 1}
                           title="Supprimer la ligne"
                         >
                           ×
@@ -1455,21 +1977,39 @@ export default function EtablirTravelForm({
               <tfoot>
                 <tr>
                   <td colSpan={cashMode ? 1 : 4} className="cash-request-total-label">
-                    {cashMode ? 'Total' : 'Total budget'}
+                    {cashMode ? 'Total' : perPersonBudget ? 'Total personne' : 'Total budget'}
                   </td>
                   <td className="cash-request-total-value">
-                    {(cashMode ? cashTotal : budgetTotal) > 0
-                      ? (cashMode ? cashTotal : budgetTotal).toLocaleString('fr-FR', {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })
-                      : '—'}
+                    {(() => {
+                      const amount = cashMode
+                        ? cashTotal
+                        : perPersonBudget
+                          ? shownBudgetLines.reduce(
+                              (sum, line) => sum + computeBudgetLineTotal(line.amount, 1, tripDays),
+                              0,
+                            )
+                          : budgetTotal;
+                      return amount > 0
+                        ? amount.toLocaleString('fr-FR', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })
+                        : '—';
+                    })()}
                   </td>
                   <td />
                 </tr>
               </tfoot>
             </table>
           </div>
+          {perPersonBudget && budgetTotal > 0 && (
+            <p className="travel-budget-grand">
+              Total général : {budgetTotal.toLocaleString('fr-FR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })} USD
+            </p>
+          )}
           </>
           )}
 
@@ -1484,13 +2024,6 @@ export default function EtablirTravelForm({
                 {center.code}
               </option>
             ))}
-          </datalist>
-          <datalist id="transport-options">
-            <option value="Avion" />
-            <option value="Voiture" />
-            <option value="Train" />
-            <option value="Bateau" />
-            <option value="Autre" />
           </datalist>
           <datalist id="airport-options">
             {airportSuggestions.map((airport) => (
@@ -1535,6 +2068,8 @@ export default function EtablirTravelForm({
         activeStepIndex={genActiveStep}
         stepProgress={genProgress}
         complete={genComplete}
+        downloading={downloading}
+        downloadProgress={downloadProgress}
         error={genError}
         onClose={closeGenerationModal}
       />

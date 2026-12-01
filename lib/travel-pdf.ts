@@ -1,10 +1,12 @@
 import 'server-only';
 
 import { execFile } from 'child_process';
+import { readFileSync } from 'fs';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import JSZip from 'jszip';
 import { PDFDocument } from 'pdf-lib';
 import { promisify } from 'util';
 import * as XLSX from 'xlsx';
@@ -16,11 +18,15 @@ const BATCH_CONVERT_SCRIPT = path.join(process.cwd(), 'scripts', 'convert-travel
 
 const SOFFICE_CANDIDATES = [
   process.env.LIBREOFFICE_PATH,
+  path.join(os.homedir(), 'Applications/LibreOffice.app/Contents/MacOS/soffice'),
   '/Applications/LibreOffice.app/Contents/MacOS/soffice',
   '/usr/bin/soffice',
+  '/usr/bin/libreoffice',
   '/usr/local/bin/soffice',
   '/opt/homebrew/bin/soffice',
   '/usr/lib/libreoffice/program/soffice',
+  'C:\\Program Files\\LibreOffice\\program\\soffice.exe',
+  'C:\\Program Files (x86)\\LibreOffice\\program\\soffice.exe',
 ].filter((item): item is string => Boolean(item?.trim()));
 
 const CHROME_CANDIDATES = [
@@ -30,8 +36,13 @@ const CHROME_CANDIDATES = [
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
   '/usr/bin/google-chrome',
+  '/usr/bin/google-chrome-stable',
   '/usr/bin/chromium',
   '/usr/bin/chromium-browser',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
 ].filter((item): item is string => Boolean(item?.trim()));
 
 interface ConversionJob {
@@ -72,36 +83,52 @@ async function convertWithWindowsOffice(jobs: ConversionJob[]): Promise<void> {
   );
 }
 
-async function convertWithLibreOffice(soffice: string, jobs: ConversionJob[]): Promise<void> {
-  const outDir = path.dirname(jobs[0].output);
-  await execFileAsync(
-    soffice,
-    [
-      '--headless',
-      '--nologo',
-      '--nofirststartwizard',
-      '--norestore',
-      '--convert-to',
-      'pdf',
-      '--outdir',
-      outDir,
-      ...jobs.map((job) => job.input),
-    ],
-    { maxBuffer: 20 * 1024 * 1024, timeout: 180_000 },
-  );
+function errorText(error: unknown): string {
+  if (error && typeof error === 'object') {
+    const stderr = 'stderr' in error ? String(error.stderr ?? '').trim() : '';
+    const stdout = 'stdout' in error ? String(error.stdout ?? '').trim() : '';
+    const message = 'message' in error ? String(error.message ?? '').trim() : '';
+    return [stderr, stdout, message].filter(Boolean).slice(0, 2).join(' — ') || 'erreur inconnue';
+  }
+  return String(error);
+}
 
-  await Promise.all(
-    jobs.map(async (job) => {
+async function convertWithLibreOffice(soffice: string, jobs: ConversionJob[]): Promise<void> {
+  for (const job of jobs) {
+    const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'lo-profile-'));
+    const outDir = path.dirname(job.output);
+    try {
+      await execFileAsync(
+        soffice,
+        [
+          `-env:UserInstallation=${pathToFileURL(profile).href}`,
+          '--headless',
+          '--nologo',
+          '--nofirststartwizard',
+          '--norestore',
+          '--convert-to',
+          'pdf',
+          '--outdir',
+          outDir,
+          job.input,
+        ],
+        { maxBuffer: 20 * 1024 * 1024, timeout: 120_000 },
+      );
       const produced = path.join(outDir, `${path.parse(job.input).name}.pdf`);
       if (path.resolve(produced) !== path.resolve(job.output)) {
         await fs.copyFile(produced, job.output);
       }
-    }),
-  );
+    } finally {
+      await fs.rm(profile, { recursive: true, force: true });
+    }
+  }
 }
 
 function spreadsheetToHtml(inputPath: string): string {
-  const workbook = XLSX.readFile(inputPath, { cellStyles: true });
+  // XLSX.readFile passe par le champ « browser » de SheetJS (fs désactivé)
+  // et lève « Cannot access file » une fois empaqueté par Next.js.
+  const buffer = readFileSync(inputPath);
+  const workbook = XLSX.read(buffer, { type: 'buffer', cellStyles: true });
   const sections = workbook.SheetNames.map((name) => {
     const sheet = workbook.Sheets[name];
     const table = sheet ? XLSX.utils.sheet_to_html(sheet) : '';
@@ -134,6 +161,42 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
+function decodeXml(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+async function docxToHtml(inputPath: string): Promise<string> {
+  const zip = await JSZip.loadAsync(await fs.readFile(inputPath));
+  const xml = await zip.file('word/document.xml')?.async('string');
+  if (!xml) throw new Error(`document.xml introuvable dans ${path.basename(inputPath)}`);
+  const paragraphs = xml.split(/<w:p[\s>]/).slice(1).map((chunk) => {
+    const end = chunk.indexOf('</w:p>');
+    const body = end >= 0 ? chunk.slice(0, end) : chunk;
+    let text = '';
+    const pattern = /<w:tab\/>|<w:br[^>]*\/>|<w:t[^>]*>([^<]*)<\/w:t>/g;
+    let match: RegExpExecArray | null = pattern.exec(body);
+    while (match) {
+      if (match[0].startsWith('<w:tab')) text += '\t';
+      else if (match[0].startsWith('<w:br')) text += '\n';
+      else text += decodeXml(match[1] ?? '');
+      match = pattern.exec(body);
+    }
+    return `<p>${escapeHtml(text)}</p>`;
+  });
+  return `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8" />
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font: 12px/1.4 "Times New Roman", Times, serif; color: #111; }
+  p { margin: 0 0 6px; white-space: pre-wrap; }
+</style></head><body>${paragraphs.join('')}</body></html>`;
+}
+
 async function officeFileToHtml(job: ConversionJob, htmlPath: string): Promise<void> {
   if (job.ext === '.xlsx' || job.ext === '.xls') {
     await fs.writeFile(htmlPath, spreadsheetToHtml(job.input), 'utf8');
@@ -143,6 +206,10 @@ async function officeFileToHtml(job: ConversionJob, htmlPath: string): Promise<v
     await execFileAsync('textutil', ['-convert', 'html', job.input, '-output', htmlPath], {
       timeout: 30_000,
     });
+    return;
+  }
+  if (job.ext === '.docx') {
+    await fs.writeFile(htmlPath, await docxToHtml(job.input), 'utf8');
     return;
   }
   throw new Error(`Conversion HTML impossible pour ${path.basename(job.input)}`);
@@ -156,6 +223,8 @@ async function printHtmlWithChrome(chrome: string, htmlPath: string, outputPath:
       [
         '--headless=new',
         '--disable-gpu',
+        '--no-sandbox',
+        '--disable-dev-shm-usage',
         '--no-first-run',
         '--no-default-browser-check',
         '--no-pdf-header-footer',
@@ -183,27 +252,45 @@ async function convertWithHtmlChrome(chrome: string, jobs: ConversionJob[]): Pro
   }
 }
 
+async function outputsReady(jobs: ConversionJob[]): Promise<boolean> {
+  try {
+    await Promise.all(jobs.map(async (job) => {
+      const stat = await fs.stat(job.output);
+      if (!stat.isFile() || stat.size < 64) throw new Error('pdf vide');
+    }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function convertOfficeFilesBatch(jobs: ConversionJob[]): Promise<void> {
   if (!jobs.length) return;
 
-  if (isWindows()) {
-    await convertWithWindowsOffice(jobs);
-  } else {
-    const soffice = await firstExistingPath(SOFFICE_CANDIDATES);
-    if (soffice) {
-      await convertWithLibreOffice(soffice, jobs);
-    } else {
-      const chrome = await firstExistingPath(CHROME_CANDIDATES);
-      if (!chrome) {
-        throw new Error(
-          'Le PDF combiné nécessite LibreOffice ou Google Chrome sur ce Mac. Installez l’un des deux puis réessayez.',
-        );
-      }
-      await convertWithHtmlChrome(chrome, jobs);
+  const failures: string[] = [];
+  const attempt = async (label: string, run: () => Promise<void>): Promise<boolean> => {
+    try {
+      await run();
+      if (await outputsReady(jobs)) return true;
+      failures.push(`${label}: fichier PDF absent`);
+    } catch (error) {
+      failures.push(`${label}: ${errorText(error)}`);
     }
-  }
+    return false;
+  };
 
-  await Promise.all(jobs.map((job) => fs.access(job.output)));
+  const soffice = await firstExistingPath(SOFFICE_CANDIDATES);
+  if (soffice && await attempt('LibreOffice', () => convertWithLibreOffice(soffice, jobs))) return;
+
+  if (isWindows() && await attempt('Microsoft Office', () => convertWithWindowsOffice(jobs))) return;
+
+  const chrome = await firstExistingPath(CHROME_CANDIDATES);
+  if (chrome && await attempt('navigateur', () => convertWithHtmlChrome(chrome, jobs))) return;
+
+  const detail = failures.length
+    ? failures.join(' | ')
+    : 'LibreOffice et Google Chrome sont introuvables sur le serveur.';
+  throw new Error(`Le PDF combiné a échoué. ${detail}`);
 }
 
 /**
@@ -236,7 +323,14 @@ async function mergePdfFiles(inputPaths: string[], outputPath: string): Promise<
 
   for (const inputPath of inputPaths) {
     const bytes = await fs.readFile(inputPath);
-    const document = await PDFDocument.load(bytes);
+    let document: PDFDocument;
+    try {
+      document = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    } catch (error) {
+      throw new Error(
+        `PDF illisible (${path.basename(inputPath)}): ${errorText(error)}`,
+      );
+    }
     const pages = await merged.copyPages(document, document.getPageIndices());
     pages.forEach((page) => merged.addPage(page));
   }

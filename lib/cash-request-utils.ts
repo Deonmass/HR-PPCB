@@ -2,6 +2,7 @@ import type { CashRequestLine } from './travel-types';
 import {
   computeBudgetLineTotal,
   normalizeBudgetLines,
+  type TravelBudgetPerson,
   type TripBudgetLine,
 } from './travel-form';
 
@@ -54,4 +55,31 @@ export function budgetLinesToCashRequestLines(
     currency: 'USD',
     amount: computeBudgetLineTotal(line.amount, peopleCount, tripDays) || line.amount,
   }));
+}
+
+/** Un bloc par personne : le nom sert de ligne de séparation, puis ses dépenses. */
+export function budgetPeopleToCashRequestLines(
+  people: TravelBudgetPerson[],
+  tripDays: number,
+): CashRequestLine[] {
+  const lines: CashRequestLine[] = [];
+  people.forEach((person, personIndex) => {
+    const label = person.name.trim() || `Personne ${personIndex + 1}`;
+    lines.push({
+      ref: '',
+      description: label,
+      currency: '',
+      amount: 0,
+      separator: true,
+    });
+    normalizeBudgetLines(person.budgetLines).forEach((line) => {
+      lines.push({
+        ref: String(lines.filter((item) => !item.separator).length + 1),
+        description: line.label,
+        currency: 'USD',
+        amount: computeBudgetLineTotal(line.amount, 1, tripDays) || line.amount,
+      });
+    });
+  });
+  return lines;
 }

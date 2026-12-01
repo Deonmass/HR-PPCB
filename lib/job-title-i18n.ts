@@ -4,6 +4,8 @@ const JOB_TITLE_FR: Record<string, string> = {
   'head of hr': 'Directeur/Directrice RH',
   'human resources manager': 'Responsable des ressources humaines',
   'hr manager': 'Responsable RH',
+  'plant hr manager': 'Responsable RH usine',
+  'safety manager': 'Responsable sécurité',
   'hr officer': 'Agent RH',
   'human resources officer': 'Agent des ressources humaines',
   'hr business partner': 'Business partner RH',

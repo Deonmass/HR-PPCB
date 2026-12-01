@@ -16,6 +16,21 @@ if (-not $jobs) {
 $wordJobs = @($jobs | Where-Object { $_.ext -in '.docx', '.doc' })
 $excelJobs = @($jobs | Where-Object { $_.ext -eq '.xlsx' })
 
+function Invoke-ComRetry {
+  param([scriptblock]$Action)
+  $last = $null
+  foreach ($wait in 0, 400, 900, 1600) {
+    if ($wait -gt 0) { Start-Sleep -Milliseconds $wait }
+    try {
+      return (& $Action)
+    }
+    catch {
+      $last = $_
+    }
+  }
+  throw $last
+}
+
 function Convert-WordBatch {
   param($Items)
   if ($Items.Count -eq 0) { return }
@@ -37,8 +52,15 @@ function Convert-WordBatch {
 
       $document = $null
       try {
-        $document = $word.Documents.Open($inputPath, $false, $true)
-        $document.ExportAsFixedFormat2($outputPath, 17)
+        $document = Invoke-ComRetry { $word.Documents.Open($inputPath, $false, $true) }
+        Invoke-ComRetry {
+          try {
+            $document.ExportAsFixedFormat2($outputPath, 17)
+          }
+          catch {
+            $document.ExportAsFixedFormat($outputPath, 17)
+          }
+        }
       }
       finally {
         if ($document) { $document.Close($false) | Out-Null }
@@ -72,8 +94,9 @@ function Convert-ExcelBatch {
 
       $workbook = $null
       try {
-        $workbook = $excel.Workbooks.Open($inputPath, 0, $true)
-        $workbook.ExportAsFixedFormat(0, $outputPath)
+        $workbook = Invoke-ComRetry { $excel.Workbooks.Open($inputPath, 0, $true) }
+        # Type 0 = PDF, IgnorePrintAreas = true (les zones d'impression du modèle bloquent souvent l'export).
+        Invoke-ComRetry { $workbook.ExportAsFixedFormat(0, $outputPath, 0, $true, $true) }
       }
       finally {
         if ($workbook) { $workbook.Close($false) | Out-Null }
