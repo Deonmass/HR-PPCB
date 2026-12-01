@@ -1,6 +1,168 @@
 {
   "entries": [
     {
+      "id": "log-002664",
+      "at": "2026-12-01T08:39:55.161Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796114392396",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 162/12/2026",
+      "details": "Documents générés (SSE) pour LISANGOLA YOWALI Marie-Josee (PPCB-DOC-HR-KN 162/12/2026)",
+      "after": {
+        "id": "cr-1796114392396",
+        "type": "cash-request",
+        "createdAt": "2026-12-01T08:39:52.899Z",
+        "missionRef": "PPCB-DOC-HR-KN 162/12/2026",
+        "employeeMatricule": "70000021",
+        "employeeName": "LISANGOLA YOWALI Marie-Josee",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8710",
+        "requestorLine": "LISANGOLA YOWALI Marie-Josee (70000021)        Department : Human Resources        Coast center : KC8710",
+        "objet": "Mission de Kinshasa a goma",
+        "requestDate": "2026-12-01",
+        "travel": {
+          "position": "Facilities Officer",
+          "department": "Human Resources",
+          "tripPurpose": "Mission de Kinshasa a goma",
+          "costCenter": "KC8710",
+          "documentDate": "2026-12-01",
+          "departureDate": "2026-12-02",
+          "departurePlace": "",
+          "destinationPlace": "Goma",
+          "returnDate": "2026-12-10",
+          "peopleCount": 3,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "air",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "budgetPeople": [
+            {
+              "name": "",
+              "matricule": "",
+              "budgetLines": [
+                {
+                  "label": "N/A",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "name": "",
+              "matricule": "",
+              "budgetLines": [
+                {
+                  "label": "N/A",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "name": "",
+              "matricule": "",
+              "budgetLines": [
+                {
+                  "label": "N/A",
+                  "amount": 0
+                }
+              ]
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "collectif",
+          "missionPeople": [
+            {
+              "name": "LISANGOLA YOWALI Marie-Josee",
+              "matricule": "70000021",
+              "position": "Facilities Officer"
+            },
+            {
+              "name": "MUAKASA NSONI SERGE",
+              "matricule": "70000008",
+              "position": "Estate Officer"
+            },
+            {
+              "name": "MASSADI GEDEON GEDEON",
+              "matricule": "70000308",
+              "position": "HR Administrator"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "",
+            "description": "Personne 1",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "",
+            "description": "Personne 2",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "2",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "",
+            "description": "Personne 3",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "3",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002663",
       "at": "2026-12-01T08:35:58.373Z",
       "userId": "admin",
@@ -1268628,5 +1268790,5 @@
       }
     }
   ],
-  "nextSeq": 2664
+  "nextSeq": 2665
 }
