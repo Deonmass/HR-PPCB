@@ -65,7 +65,40 @@
       "tripDays": 1,
       "totalBudget": 100,
       "recordId": "cr-1794476678038"
+    },
+    {
+      "rowIndex": 15,
+      "date": "2026-11-30",
+      "ref": "PPCB-DOC-HR-ZA/048/11/2026",
+      "employee": "ADHULE NYADRIA JOEL (70000112)",
+      "department": "SHE — Safety Manager",
+      "travelDates": "30/11/2026 → 30/11/2026",
+      "tripDays": 1,
+      "totalBudget": 0,
+      "recordId": "cr-1796047611589"
+    },
+    {
+      "rowIndex": 16,
+      "date": "2026-11-30",
+      "ref": "PPCB-DOC-HR-ZA/049/11/2026",
+      "employee": "MASSADI GEDEON GEDEON (70000308)",
+      "department": "Human Resources — HR Administrator",
+      "travelDates": "30/11/2026 → 30/11/2026",
+      "tripDays": 1,
+      "totalBudget": 0,
+      "recordId": "cr-1796050072749"
+    },
+    {
+      "rowIndex": 17,
+      "date": "2026-11-30",
+      "ref": "PPCB-DOC-HR-LU/006/11/2026",
+      "employee": "ATATALA ANIPAP JEREMIE (70000300)",
+      "department": "MD Office — Mining Supervisor",
+      "travelDates": "24/11/2026 → 25/11/2026",
+      "tripDays": 2,
+      "totalBudget": 2519.94,
+      "recordId": "cr-1796054093544"
     }
   ],
-  "nextRowIndex": 15
+  "nextRowIndex": 18
 }

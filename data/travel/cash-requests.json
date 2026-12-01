@@ -1066,6 +1066,1279 @@
         }
       ],
       "saveDirectory": "C:\\Users\\Gedeon.Massadi\\Desktop\\New folder (2)\\med"
+    },
+    {
+      "id": "cr-1796047611589",
+      "type": "cash-request",
+      "createdAt": "2026-11-30T14:06:51.668Z",
+      "missionRef": "PPCB-DOC-HR-ZA/048/11/2026",
+      "employeeMatricule": "70000112",
+      "employeeName": "ADHULE NYADRIA JOEL",
+      "employeeDepartment": "SHE",
+      "costCenter": "KM5711",
+      "requestorLine": "ADHULE NYADRIA JOEL (70000112)        Department : SHE        Coast center : KM5711",
+      "objet": "kjhkjhkjhk",
+      "requestDate": "2026-11-30",
+      "travel": {
+        "position": "Safety Manager",
+        "department": "SHE",
+        "tripPurpose": "kjhkjhkjhk",
+        "costCenter": "KM5711",
+        "documentDate": "2026-11-30",
+        "departureDate": "2026-11-30",
+        "departurePlace": "",
+        "destinationPlace": "kkkkkkkk",
+        "returnDate": "2026-11-30",
+        "peopleCount": 1,
+        "companyName": "PPC Barnet Manufacturing SA",
+        "departmentToWorkWith": "",
+        "contactPerson": "",
+        "transportMeans": "air",
+        "transportMeansOther": "",
+        "paymentOrderSignatory": "ADHULE NYADRIA JOEL",
+        "budgetLines": [
+          {
+            "label": "N/A",
+            "amount": 0
+          }
+        ],
+        "isInternationalTravel": false,
+        "missionSite": "zamba",
+        "missionCategory": "",
+        "missionType": "",
+        "missionObservation": "",
+        "documentLanguage": "fr",
+        "missionOrderKind": "individuel",
+        "missionPeople": [
+          {
+            "name": "ADHULE NYADRIA JOEL",
+            "matricule": "70000112",
+            "position": "Safety Manager"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "ref": "1",
+          "description": "N/A",
+          "currency": "USD",
+          "amount": 0
+        }
+      ],
+      "total": 0,
+      "fileName": "Ordre de mission - ADHULE NYADRIA JOEL.docx",
+      "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - ADHULE NYADRIA JOEL.docx",
+      "files": [
+        {
+          "type": "mission-order",
+          "fileName": "Ordre de mission - ADHULE NYADRIA JOEL.docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - ADHULE NYADRIA JOEL.docx"
+        }
+      ],
+      "saveDirectory": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output"
+    },
+    {
+      "id": "cr-1796050072749",
+      "type": "cash-request",
+      "createdAt": "2026-11-30T14:47:52.993Z",
+      "missionRef": "PPCB-DOC-HR-ZA/049/11/2026",
+      "employeeMatricule": "70000308",
+      "employeeName": "MASSADI GEDEON GEDEON",
+      "employeeDepartment": "Human Resources",
+      "costCenter": "KM5413",
+      "requestorLine": "MASSADI GEDEON GEDEON (70000308)        Department : Human Resources        Coast center : KM5413",
+      "objet": "hhhhhh",
+      "requestDate": "2026-11-30",
+      "travel": {
+        "position": "HR Administrator",
+        "department": "Human Resources",
+        "tripPurpose": "hhhhhh",
+        "costCenter": "KM5413",
+        "documentDate": "2026-11-30",
+        "departureDate": "2026-11-30",
+        "departurePlace": "",
+        "destinationPlace": "dddddd",
+        "returnDate": "2026-11-30",
+        "peopleCount": 3,
+        "companyName": "PPC Barnet Manufacturing SA",
+        "departmentToWorkWith": "",
+        "contactPerson": "",
+        "transportMeans": "air",
+        "transportMeansOther": "",
+        "paymentOrderSignatory": "EWULI SUKA Carine",
+        "budgetLines": [
+          {
+            "label": "N/A",
+            "amount": 0
+          }
+        ],
+        "isInternationalTravel": false,
+        "missionSite": "zamba",
+        "missionCategory": "",
+        "missionType": "",
+        "missionObservation": "",
+        "documentLanguage": "fr",
+        "missionOrderKind": "collectif",
+        "missionPeople": [
+          {
+            "name": "MASSADI GEDEON GEDEON",
+            "matricule": "70000308",
+            "position": "HR Administrator"
+          },
+          {
+            "name": "ATATALA ANIPAP JEREMIE",
+            "matricule": "70000300",
+            "position": "Mining Supervisor"
+          },
+          {
+            "name": "BANGA BANGA APEA ONESIME",
+            "matricule": "70000023",
+            "position": "Driver"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "ref": "1",
+          "description": "N/A",
+          "currency": "USD",
+          "amount": 0
+        }
+      ],
+      "total": 0,
+      "fileName": "Ordre de mission - MASSADI GEDEON GEDEON (2).docx",
+      "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - MASSADI GEDEON GEDEON (2).docx",
+      "files": [
+        {
+          "type": "mission-order",
+          "fileName": "Ordre de mission - MASSADI GEDEON GEDEON (2).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - MASSADI GEDEON GEDEON (2).docx"
+        }
+      ],
+      "saveDirectory": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output"
+    },
+    {
+      "id": "cr-1796054093544",
+      "type": "cash-request",
+      "createdAt": "2026-11-30T15:55:01.410Z",
+      "missionRef": "PPCB-DOC-HR-LU/006/11/2026",
+      "employeeMatricule": "70000300",
+      "employeeName": "ATATALA ANIPAP JEREMIE",
+      "employeeDepartment": "MD Office",
+      "costCenter": "DL5110",
+      "requestorLine": "ATATALA ANIPAP JEREMIE (70000300)        Department : MD Office        Coast center : DL5110",
+      "objet": "kkkkkkk",
+      "requestDate": "2026-11-30",
+      "travel": {
+        "position": "Mining Supervisor",
+        "department": "MD Office",
+        "tripPurpose": "kkkkkkk",
+        "costCenter": "DL5110",
+        "documentDate": "2026-11-30",
+        "departureDate": "2026-11-24",
+        "departurePlace": "Kimpese",
+        "destinationPlace": "dddddd",
+        "returnDate": "2026-11-25",
+        "peopleCount": 6,
+        "companyName": "PPC Barnet Manufacturing SA",
+        "departmentToWorkWith": "",
+        "contactPerson": "",
+        "transportMeans": "air",
+        "transportMeansOther": "",
+        "paymentOrderSignatory": "EWULI SUKA Carine",
+        "budgetLines": [
+          {
+            "label": "Accommodation ( Required)",
+            "amount": 100
+          },
+          {
+            "label": "Food allowance",
+            "amount": 50
+          },
+          {
+            "label": "Trip allowance",
+            "amount": 50
+          },
+          {
+            "label": "Transport (if required)",
+            "amount": 10
+          },
+          {
+            "label": "Airport Tax ( If required)",
+            "amount": 0
+          },
+          {
+            "label": "Toll ( if required)",
+            "amount": 0
+          }
+        ],
+        "budgetPeople": [
+          {
+            "name": "ADHULE NYADRIA JOEL",
+            "matricule": "70000112",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 99.97
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "ATATALA ANIPAP JEREMIE",
+            "matricule": "70000300",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BABALA MATWAN ANTOINE",
+            "matricule": "70000291",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BAVIBIDILA MUNTANA GERVAIS",
+            "matricule": "70000069",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BADIBANGA MUTSHIPAYI Leon",
+            "matricule": "70000244",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BAHATI BUHENDWA ANGELE",
+            "matricule": "70000268",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          }
+        ],
+        "isInternationalTravel": false,
+        "missionSite": "lubudi",
+        "missionCategory": "",
+        "missionType": "",
+        "missionObservation": "",
+        "documentLanguage": "fr",
+        "missionOrderKind": "individuel",
+        "missionPeople": [
+          {
+            "name": "ATATALA ANIPAP JEREMIE",
+            "matricule": "70000300",
+            "position": "Mining Supervisor"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "ref": "",
+          "description": "ADHULE NYADRIA JOEL",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "1",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 199.94
+        },
+        {
+          "ref": "2",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "3",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "4",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "5",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "6",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "ATATALA ANIPAP JEREMIE",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "7",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "8",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "9",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "10",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "11",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "12",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BABALA MATWAN ANTOINE",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "13",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "14",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "15",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "16",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "17",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "18",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BAVIBIDILA MUNTANA GERVAIS",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "19",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "20",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "21",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "22",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "23",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "24",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BADIBANGA MUTSHIPAYI Leon",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "25",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "26",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "27",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "28",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "29",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "30",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BAHATI BUHENDWA ANGELE",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "31",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "32",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "33",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "34",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "35",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "36",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        }
+      ],
+      "total": 2519.94,
+      "fileName": "Cash Request - ATATALA ANIPAP JEREMIE (1).xlsx",
+      "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Cash Request - ATATALA ANIPAP JEREMIE (1).xlsx",
+      "files": [
+        {
+          "type": "cash-request",
+          "fileName": "Cash Request - ATATALA ANIPAP JEREMIE (1).xlsx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Cash Request - ATATALA ANIPAP JEREMIE (1).xlsx"
+        },
+        {
+          "type": "trip-budget",
+          "fileName": "TRIP BUDGET FORM - ATATALA ANIPAP JEREMIE (1).xlsx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/TRIP BUDGET FORM - ATATALA ANIPAP JEREMIE (1).xlsx"
+        },
+        {
+          "type": "travel-authorization",
+          "fileName": "Formulaire d'autorisation de voyage - ATATALA ANIPAP JEREMIE (1).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Formulaire d'autorisation de voyage - ATATALA ANIPAP JEREMIE (1).docx"
+        },
+        {
+          "type": "hotel-booking",
+          "fileName": "Hotel booking form - ATATALA ANIPAP JEREMIE (1).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Hotel booking form - ATATALA ANIPAP JEREMIE (1).docx"
+        },
+        {
+          "type": "mission-order",
+          "fileName": "Ordre de mission - ATATALA ANIPAP JEREMIE (1).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - ATATALA ANIPAP JEREMIE (1).docx"
+        },
+        {
+          "type": "travel-pdf",
+          "fileName": "Documents de voyage - ATATALA ANIPAP JEREMIE.pdf",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Documents de voyage - ATATALA ANIPAP JEREMIE.pdf"
+        }
+      ],
+      "saveDirectory": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output"
+    },
+    {
+      "id": "cr-1796106873972",
+      "type": "cash-request",
+      "createdAt": "2026-12-01T06:34:42.572Z",
+      "missionRef": "PPCB-DOC-HR-LU/006/11/2026",
+      "employeeMatricule": "70000300",
+      "employeeName": "ATATALA ANIPAP JEREMIE",
+      "employeeDepartment": "MD Office",
+      "costCenter": "DL5110",
+      "requestorLine": "ATATALA ANIPAP JEREMIE (70000300)        Department : MD Office        Coast center : DL5110",
+      "objet": "kkkkkkk",
+      "requestDate": "2026-11-30",
+      "travel": {
+        "position": "Mining Supervisor",
+        "department": "MD Office",
+        "tripPurpose": "kkkkkkk",
+        "costCenter": "DL5110",
+        "documentDate": "2026-11-30",
+        "departureDate": "2026-11-24",
+        "departurePlace": "Kimpese",
+        "destinationPlace": "dddddd",
+        "returnDate": "2026-11-25",
+        "peopleCount": 6,
+        "companyName": "PPC Barnet Manufacturing SA",
+        "departmentToWorkWith": "",
+        "contactPerson": "",
+        "transportMeans": "air",
+        "transportMeansOther": "",
+        "paymentOrderSignatory": "EWULI SUKA Carine",
+        "budgetLines": [
+          {
+            "label": "Accommodation ( Required)",
+            "amount": 100
+          },
+          {
+            "label": "Food allowance",
+            "amount": 50
+          },
+          {
+            "label": "Trip allowance",
+            "amount": 50
+          },
+          {
+            "label": "Transport (if required)",
+            "amount": 10
+          },
+          {
+            "label": "Airport Tax ( If required)",
+            "amount": 0
+          },
+          {
+            "label": "Toll ( if required)",
+            "amount": 0
+          }
+        ],
+        "budgetPeople": [
+          {
+            "name": "ADHULE NYADRIA JOEL",
+            "matricule": "70000112",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 99.97
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "ATATALA ANIPAP JEREMIE",
+            "matricule": "70000300",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BABALA MATWAN ANTOINE",
+            "matricule": "70000291",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BAVIBIDILA MUNTANA GERVAIS",
+            "matricule": "70000069",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BADIBANGA MUTSHIPAYI Leon",
+            "matricule": "70000244",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "BAHATI BUHENDWA ANGELE",
+            "matricule": "70000268",
+            "budgetLines": [
+              {
+                "label": "Accommodation ( Required)",
+                "amount": 100
+              },
+              {
+                "label": "Food allowance",
+                "amount": 50
+              },
+              {
+                "label": "Trip allowance",
+                "amount": 50
+              },
+              {
+                "label": "Transport (if required)",
+                "amount": 10
+              },
+              {
+                "label": "Airport Tax ( If required)",
+                "amount": 0
+              },
+              {
+                "label": "Toll ( if required)",
+                "amount": 0
+              }
+            ]
+          }
+        ],
+        "isInternationalTravel": false,
+        "missionSite": "lubudi",
+        "missionCategory": "",
+        "missionType": "",
+        "missionObservation": "",
+        "documentLanguage": "fr",
+        "missionOrderKind": "collectif",
+        "missionPeople": [
+          {
+            "name": "ADHULE NYADRIA JOEL",
+            "matricule": "70000112",
+            "position": "Responsable sécurité"
+          },
+          {
+            "name": "ATATALA ANIPAP JEREMIE",
+            "matricule": "70000300",
+            "position": "Mining Supervisor"
+          },
+          {
+            "name": "BABALA MATWAN ANTOINE",
+            "matricule": "70000291",
+            "position": "Assistant(e) de direction"
+          },
+          {
+            "name": "BAVIBIDILA MUNTANA GERVAIS",
+            "matricule": "70000069",
+            "position": "Operator Support"
+          },
+          {
+            "name": "BADIBANGA MUTSHIPAYI Leon",
+            "matricule": "70000244",
+            "position": "Process Operator"
+          },
+          {
+            "name": "BAHATI BUHENDWA ANGELE",
+            "matricule": "70000268",
+            "position": "Account Receivable Administrator"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "ref": "",
+          "description": "ADHULE NYADRIA JOEL",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "1",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 199.94
+        },
+        {
+          "ref": "2",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "3",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "4",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "5",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "6",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "ATATALA ANIPAP JEREMIE",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "7",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "8",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "9",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "10",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "11",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "12",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BABALA MATWAN ANTOINE",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "13",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "14",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "15",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "16",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "17",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "18",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BAVIBIDILA MUNTANA GERVAIS",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "19",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "20",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "21",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "22",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "23",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "24",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BADIBANGA MUTSHIPAYI Leon",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "25",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "26",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "27",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "28",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "29",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "30",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "BAHATI BUHENDWA ANGELE",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "31",
+          "description": "Accommodation ( Required)",
+          "currency": "USD",
+          "amount": 200
+        },
+        {
+          "ref": "32",
+          "description": "Food allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "33",
+          "description": "Trip allowance",
+          "currency": "USD",
+          "amount": 100
+        },
+        {
+          "ref": "34",
+          "description": "Transport (if required)",
+          "currency": "USD",
+          "amount": 20
+        },
+        {
+          "ref": "35",
+          "description": "Airport Tax ( If required)",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "36",
+          "description": "Toll ( if required)",
+          "currency": "USD",
+          "amount": 0
+        }
+      ],
+      "total": 2519.94,
+      "fileName": "Cash Request - ATATALA ANIPAP JEREMIE (2).xlsx",
+      "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Cash Request - ATATALA ANIPAP JEREMIE (2).xlsx",
+      "files": [
+        {
+          "type": "cash-request",
+          "fileName": "Cash Request - ATATALA ANIPAP JEREMIE (2).xlsx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Cash Request - ATATALA ANIPAP JEREMIE (2).xlsx"
+        },
+        {
+          "type": "trip-budget",
+          "fileName": "TRIP BUDGET FORM - ATATALA ANIPAP JEREMIE (2).xlsx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/TRIP BUDGET FORM - ATATALA ANIPAP JEREMIE (2).xlsx"
+        },
+        {
+          "type": "travel-authorization",
+          "fileName": "Formulaire d'autorisation de voyage - ATATALA ANIPAP JEREMIE (2).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Formulaire d'autorisation de voyage - ATATALA ANIPAP JEREMIE (2).docx"
+        },
+        {
+          "type": "hotel-booking",
+          "fileName": "Hotel booking form - ATATALA ANIPAP JEREMIE (2).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Hotel booking form - ATATALA ANIPAP JEREMIE (2).docx"
+        },
+        {
+          "type": "mission-order",
+          "fileName": "Ordre de mission - ATATALA ANIPAP JEREMIE (2).docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - ATATALA ANIPAP JEREMIE (2).docx"
+        },
+        {
+          "type": "travel-pdf",
+          "fileName": "Documents de voyage - ATATALA ANIPAP JEREMIE (1).pdf",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Documents de voyage - ATATALA ANIPAP JEREMIE (1).pdf"
+        }
+      ],
+      "saveDirectory": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output"
     }
   ]
 }
