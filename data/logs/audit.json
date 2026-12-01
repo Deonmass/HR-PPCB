@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002675",
+      "at": "2026-12-01T15:13:28.259Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 163/12/2026",
+      "details": "Fichier TRIP BUDGET FORM - EWULI SUKA Carine.xlsx (trip-budget)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002674",
       "at": "2026-12-01T15:13:12.311Z",
       "userId": "Marie.Yowali",
@@ -1269397,5 +1269412,5 @@
       }
     }
   ],
-  "nextSeq": 2675
+  "nextSeq": 2676
 }
