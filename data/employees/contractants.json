@@ -5289,7 +5289,7 @@
           "fonction": "Warehouse officer",
           "departement": "Supply Chain",
           "service": "",
-          "telephone": "",
+          "telephone": "803333967",
           "etatCivil": "C",
           "statut": "Permanent",
           "dateEmbauche": "",
@@ -5306,7 +5306,7 @@
           "coutTransport": 0,
           "payrollSite": "hors-site",
           "createdAt": "2026-10-29T10:00:00.000Z",
-          "updatedAt": "2026-10-29T10:55:59.251Z"
+          "updatedAt": "2026-12-01T14:22:34.529Z"
         },
         {
           "id": "912",
@@ -5337,7 +5337,7 @@
         }
       ],
       "createdAt": "2026-08-12T11:55:22.134Z",
-      "updatedAt": "2026-11-04T08:29:08.824Z"
+      "updatedAt": "2026-12-01T14:22:34.529Z"
     },
     {
       "id": "3",
