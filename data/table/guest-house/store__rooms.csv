@@ -1,0 +1,34 @@
+﻿id,roomNumber,roomName,templateLabel,templateRow,building,buildingKey,category,hotelName,characteristics,capacity,floor,amenities,notes,sortOrder,status,createdAt,updatedAt
+2ffc7bc3-4bfc-4a10-94c6-aa7fe1f89aa0,1/2 VIP,ZAMBA,Room # 1/2 VIP - ZAMBA,4,Batiment #1,Batiment #1,standard,,VIP,1,,,,1,available,2026-07-28T13:13:01.229Z,2026-09-21T17:21:47.467Z
+873277c8-cfe8-4e40-af16-61f1a3f4c273,3,MALANGA,Room # 3 - MALANGA,5,Batiment #1,Batiment #1,standard,,,1,,,,2,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+3d273d81-0642-4fac-b424-a54146ad7acc,4,KUMBA,Room # 4 - KUMBA,6,Batiment #1,Batiment #1,standard,,,1,,,,3,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+ed91c14e-915f-4d22-971c-fd4bb7feb33e,5,KIASUNGWA,Room # 5 - KIASUNGWA,7,Batiment #1,Batiment #1,standard,,,1,,,,4,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+4e4bd694-e96e-4748-a98a-882d842f616e,6,LUKUNGA,Room # 6 - LUKUNGA,8,Batiment #1,Batiment #1,standard,,,1,,,,5,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+cfdfa27e-7353-401d-9090-1a3ca1c1fc80,7,BANGU,Room # 7 - BANGU,9,Batiment #1,Batiment #1,standard,,,1,,,,6,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+7dbc2817-6744-4ae5-8827-0961bd7aa54a,8,KWILU,Room # 8 - KWILU,10,Batiment #1,Batiment #1,standard,,,1,,,,7,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+3219d898-ff74-496c-a62e-2295012276ae,9,SONGOLOLO,Room # 9 - SONGOLOLO,14,Batiment #2,Batiment #2,standard,,,1,,,,8,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+8b14162d-ae3b-49a5-bcb6-812c2d8d5b5b,10,KIMPESE,Room # 10 - KIMPESE,15,Batiment #2,Batiment #2,standard,,,1,,,,9,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+2ef11cfa-1396-4c82-ac99-85b12d6093be,11,LUKALA,Room # 11 - LUKALA,16,Batiment #2,Batiment #2,standard,,,1,,,,10,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+d9ec3499-ad6d-4215-8ef9-c20a4f6b1714,12,VAMPA,Room # 12 - VAMPA,17,Batiment #2,Batiment #2,standard,,,1,,,,11,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+e49a08a4-e1db-4824-b8f6-48f1c30c0346,13,LUFU,Room # 13 - LUFU,18,Batiment #2,Batiment #2,standard,,,1,,,,12,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+0b0cdc0d-ba79-4f68-8533-c90cad3390cb,14,NANGA,Room # 14 - NANGA,19,Batiment #2,Batiment #2,standard,,,1,,,,13,available,2026-07-28T13:13:01.229Z,2026-09-23T10:03:00.144Z
+12ee1ff4-eb03-4592-b1da-589006209e77,15,NTEMO,Room # 15 - NTEMO,20,Batiment #2,Batiment #2,standard,,,1,,,,14,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+85c3d598-623c-402f-9053-e43840e24325,16,MATADI,Room # 16 - MATADI,21,Batiment #2,Batiment #2,standard,,,1,,,,15,available,2026-07-28T13:13:01.229Z,2026-07-28T13:13:01.229Z
+964bba28-c203-42d7-9239-274d1aeff16f,K1,Maison 11,Kimpese — Maison 11,,Kimpese,Kimpese,kimpese,Maison 11,overflow,1,,,Importé depuis historique overflow,900,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+d371e0fe-00aa-4cce-af63-7ed9f390440e,K2,Maison 41,Kimpese — Maison 41,,Kimpese,Kimpese,kimpese,Maison 41,overflow,1,,,Importé depuis historique overflow,901,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+4fa0aabc-f999-4bb6-9648-c35c230cdc9c,K3,Maison 44,Kimpese — Maison 44,,Kimpese,Kimpese,kimpese,Maison 44,overflow,1,,,Importé depuis historique overflow,902,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+6a97f9f0-075e-4dec-a2b6-f0b499f3be90,K4,Maison 45,Kimpese — Maison 45,,Kimpese,Kimpese,kimpese,Maison 45,overflow,1,,,Importé depuis historique overflow,903,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+df0995c2-b445-4236-84b4-29785048ca99,K5,Maison 7,Kimpese — Maison 7,,Kimpese,Kimpese,kimpese,Maison 7,overflow,1,,,Importé depuis historique overflow,904,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+1888dd12-9f6d-40b8-9121-5196a9c1687a,K6,House 7,Kimpese — House 7,,Kimpese,Kimpese,kimpese,House 7,overflow,1,,,Importé depuis historique overflow,905,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+592b958d-dcf3-453d-9d01-f005655cb4c3,K7,HOTEL LA ROSETTE,Kimpese — HOTEL LA ROSETTE,,Kimpese,Kimpese,kimpese,HOTEL LA ROSETTE,overflow,1,,,Importé depuis historique overflow,906,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+795adab1-6c90-42ec-b4ed-d3f1ad52c28a,K8,Kimpese hotel la Rosette,Kimpese — Kimpese hotel la Rosette,,Kimpese,Kimpese,kimpese,Kimpese hotel la Rosette,overflow,1,,,Importé depuis historique overflow,907,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+3703f808-c2df-4b58-97ff-ffff9649fd54,K9,Hotel Basile Fils,Kimpese — Hotel Basile Fils,,Kimpese,Kimpese,kimpese,Hotel Basile Fils,overflow,1,,,Importé depuis historique overflow,908,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+29e98f06-bf47-45d3-a37f-85fcf0c00445,K10,Hotel Mont Sinai,Kimpese — Hotel Mont Sinai,,Kimpese,Kimpese,kimpese,Hotel Mont Sinai,overflow,1,,,Importé depuis historique overflow,909,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+67d25fdf-8bc7-43c0-afbc-2b273f58da39,K11,House 17 - Serge Muakasa,Kimpese — House 17 - Serge Muakasa,,Kimpese,Kimpese,kimpese,House 17 - Serge Muakasa,overflow,1,,,Importé depuis historique overflow,910,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+502c33c6-1bc8-4d46-bab8-b222aa5f06c6,K12,Travel by Plan,Kimpese — Travel by Plan,,Kimpese,Kimpese,kimpese,Travel by Plan,overflow,1,,,Importé depuis historique overflow,911,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+546f9d94-f130-4468-9d02-c644af69ab33,K13,Maison 31,Kimpese — Maison 31,,Kimpese,Kimpese,kimpese,Maison 31,overflow,1,,,Importé depuis historique overflow,912,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+1d6530b2-b63e-4d77-90db-16e56e6bb98e,K14,Maison 6,Kimpese — Maison 6,,Kimpese,Kimpese,kimpese,Maison 6,overflow,1,,,Importé depuis historique overflow,913,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+8ff0302b-7641-4bf5-925c-a8a3112a5037,K15,Hotel Basil Fils,Kimpese — Hotel Basil Fils,,Kimpese,Kimpese,kimpese,Hotel Basil Fils,overflow,1,,,Importé depuis historique overflow,914,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+9d2f7790-f6fb-489d-aad8-7238137aa963,K16,Hotel Basile,Kimpese — Hotel Basile,,Kimpese,Kimpese,kimpese,Hotel Basile,overflow,1,,,Importé depuis historique overflow,915,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+45a99369-a30e-4cee-8b61-9e19eaef9a8e,K17,Maison Jonas,Kimpese — Maison Jonas,,Kimpese,Kimpese,kimpese,Maison Jonas,overflow,1,,,Importé depuis historique overflow,916,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z
+b17cf9a7-ad43-435c-9db5-8f658fa0b40c,K18,Maison Sacré,Kimpese — Maison Sacré,,Kimpese,Kimpese,kimpese,Maison Sacré,overflow,1,,,Importé depuis historique overflow,917,available,2026-07-28T13:30:20.949Z,2026-07-28T13:30:20.949Z

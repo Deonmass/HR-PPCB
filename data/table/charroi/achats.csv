@@ -1,0 +1,5 @@
+﻿id,numero,nature,marque,type,plaque,cv,miseCirc,depart,centreDeCout,province,matricule,secteur,coutAchat,coutPneus,battery,othersConsumables,fuelCost,assuranceAnnuelle,taxesControlTech,vignette,nouvellePlaque,entretienTrimestriel,reparationsDiverses,nbreLitrCarteEngen,prixLitre,total,status,notes,createdAt,updatedAt
+ach-001,1,Vehicule PPC,Toyota,Hilux,NA,13 CV,2026,HR,KM5413,Kisangani,,Kongo central,0,894.4,150,250,247.5,293,162,70,115,1000,700,225,1.1,3881.9,demande,,2026-07-28T16:00:46.888Z,2026-07-28T16:00:46.888Z
+ach-002,2,Vehicule PPC,Toyota,Hilux,NA,13 CV,2026,HR,KM5413,Kongo Central,,Kongo central,0,894.4,150,250,247.5,293,162,70,115,1000,700,225,1.1,3881.9,demande,,2026-07-28T16:00:46.888Z,2026-07-28T16:00:46.888Z
+ach-003,3,Vehicule PPC,Toyota,Hilux,NA,13 CV,2026,HR,KM5413,Kongo Central,,Kongo central,0,894.4,150,250,247.5,293,162,70,115,1000,700,225,1.1,3881.9,demande,,2026-07-28T16:00:46.888Z,2026-07-28T16:00:46.888Z
+ach-004,4,Vehicule PPC,Toyota,Hilux,NA,13 CV,2026,HR,Lubudi,Carine Mirindi,,Lubudi,0,894.4,150,250,247.5,293,162,70,115,1000,700,225,1.1,3881.9,demande,,2026-07-28T16:00:46.888Z,2026-07-28T16:00:46.888Z

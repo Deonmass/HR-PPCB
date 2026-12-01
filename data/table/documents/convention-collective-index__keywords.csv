@@ -1,0 +1,15 @@
+﻿id,label,aliases
+essai,Période d’essai,probation | essai | période d'essai | article 25
+conge,Congé annuel,congé | congés | vacances | article 39 | pécule
+preavis,Préavis,préavis | preavis | résiliation | licenciement | article 69
+classifie,Classifié / exécution,classifié | exécution | personnel d'exécution | classes
+maitrise,Maîtrise,maîtrise | maitrise | agent de maîtrise
+cadre,Cadre,cadre | cadres | agents de cadre
+circonstance,Congés de circonstance,mariage | décès | accouchement | déménagement | article 41
+horaires,Horaires,horaire | 45 heures | 40 heures | pause | semaine | article 53
+heures-sup,Heures supplémentaires,heures supplémentaires | heures supplementaires | HS | overtime | 130% | 160% | 200% | article 55
+classification,Classification,catégorie | classification | classes | barème
+remuneration,Rémunération,salaire | rémunération | indemnités | prime
+anciennete,Ancienneté (5 et 10 ans),ancienneté | anciennete | 5 ans | 10 ans | augmentation ancienneté | 4% | article 32 | distinctions
+discipline,Sanctions,faute | discipline | sanction | mise à pied | blâme | réprimande | faute lourde | article 47 | article 48 | article 49
+securite,Santé / CNSS,cnss | pension | soins | santé | sécurité

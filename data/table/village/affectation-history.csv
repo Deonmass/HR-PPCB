@@ -1,0 +1,14 @@
+﻿date,action,matricule,nom,numeroVilla,typeMaison,ancienNumero,raison,commentaire
+24/07/2026 13:31,Affecter,,Nursery School,13,Free Style,,,Hors effectif
+24/07/2026 13:31,Affecter,,Espoir VUVU,29 B,Studio,,,Hors effectif
+24/07/2026 13:32,Affecter,,EKMM,40,Twins,,,Hors effectif
+24/07/2026 13:32,Affecter,,ORC,41,Twins,,,Hors effectif
+24/07/2026 13:32,Affecter,,Soeurs Religieuses,66,Twins,,,Hors effectif
+24/07/2026 13:33,Affecter,,Soeurs Religieuses,67,Twins,,,Hors effectif
+19/08/2026 13:49,Liberer,70000030,MUBA KAYEMBE JEREMIE,,Twins,25,,
+19/08/2026 13:49,Remplacer,70000205,BOMPETA MPINGO ERICK,25,Twins,25,Prise de fonction officiel au CEC,
+19/08/2026 13:51,Affecter,70000030,MUBA KAYEMBE JEREMIE,20,Free Style,,Changement avec Eric Bompeta,
+19/08/2026 13:52,Liberer,70000091,NGOYI MUIKULU MARCEL,,Twins,72,,
+19/08/2026 13:53,Affecter,70000091,NGOYI MUIKULU MARCEL,6,Free Style,,Changement,
+19/08/2026 13:53,Liberer,70000109,MOLEKA GBANGA FRED,,Twins,31,,
+19/08/2026 13:56,Affecter,70000109,MOLEKA GBANGA FRED,5,Free Style,,Changement,

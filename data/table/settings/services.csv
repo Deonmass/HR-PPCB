@@ -1,0 +1,13 @@
+﻿id,name,code,departmentId,active
+svc-sales-and-marketing-sales-cec,CEC,CEC,dept-sales-and-marketing,true
+svc-production-packaging-and-logistics-optimization,Packing Plant,Packing Plant,dept-production,true
+svc-sales-and-marketing-marketing,Marketing,Marketing,dept-sales-and-marketing,true
+svc-transport-and-transit-driver,Driver,Driver,dept-transport-and-transit,true
+svc-production-optimization,Optimization,Optimization,dept-production,false
+svc-human-resources-recrutement,Recrutement,REC,dept-human-resources,true
+svc-human-resources-driver,Driver,DRI,dept-human-resources,true
+svc-human-resources-admin,Admin,Admin,dept-human-resources,true
+svc-quality-assurance-admin,Admin,Adm,dept-quality-assurance,true
+svc-quality-assurance-salle-chimique,Salle chimique,SC,dept-quality-assurance,true
+svc-quality-assurance-salle-physique,Salle Physique,SP,dept-quality-assurance,true
+svc-quality-assurance-routine,Routine,Routine,dept-quality-assurance,true

@@ -1,0 +1,26 @@
+﻿id,category,position,grade,status,comments,budgeted,department,location,contractType,createdAt,updatedAt,filledAt
+rec-replacement-fitter-plumber-c2,replacement,Fitter (Plumber),C2,Ongoing,Awaiting for shortlist from the manager,Yes,Engineering,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-replacement-process-operator-2-c1,replacement,Process Operator (2),C1,Ongoing,Offers to be sent,Yes,Production,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-replacement-shift-supervisor-c3,replacement,Shift Supervisor,C3,Ongoing,Awaiting for shortlist from the manager,Yes,Production,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-replacement-sales-and-marketing-head-d5,replacement,Sales and Marketing Head,D5,Done,,Yes,Sales and Marketing,HQ,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,2026-08-01
+rec-replacement-logistic-superintendent-d1,replacement,Logistic superintendent,D1,Cancelled,,Yes,Supply Chain,HQ,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-replacement-instrumentation-foreman-c4,replacement,Instrumentation Foreman,C4,Started,Interviews to be planned,Yes,Engineering,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-replacement-lab-analyst-plant,replacement,Lab Analyst,B5,Done,,Yes,QA,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:17:23.662Z,2026-08-01
+rec-replacement-warehouse-officer-c2,replacement,Warehouse Officer,C2,Done,Notification letter awaiting signature,Yes,Supply Chain,Kisangani,Outsourced,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,2026-08-01
+rec-replacement-qa-manager-d2,replacement,QA Manager,D2,Started,Interviews ongiong,Yes,QA,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:44:53.073Z,
+rec-replacement-internal-auditor-hq,replacement,Internal Auditor,,Started,awaiting shortlist,Yes,Audit,HQ,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:30:18.267Z,
+rec-replacement-legal-counsel-c4,replacement,Legal Counsel,C4,Started,awaiting shortlist,Yes,Legal,HQ,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:31:01.367Z,
+rec-new-maintenance-planner-c2,new,Maintenance Planner,C2,Ongoing,Offer to be sent,Yes,Engineering,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-mechanical-foreman-c4,new,Mechanical foreman,C4,Started,Awaiting for shortlist from the manager,No,Engineering,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-talent-and-development-manager-d2,new,Talent and development Manager,D2,Ongoing,Interviews completed; awaiting the panel’s evaluations.,No,HR,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:22:09.280Z,
+rec-new-cpme-officer-c4,new,CPME Officer,C4,Not started,Vacancy to be advertised,Yes,CPME,Plant,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-buyer-c2,new,Buyer,C2,Ongoing,Awaiting for shortlist from the manager,No,Supply chain,HQ,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-cro-2-c2,new,CRO (2),C2,Done,,Yes,Sales and Marketing,,,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,2026-08-14
+rec-new-sales-consultant-c2,new,Sales Consultant,C2,Ongoing,Interviews completed; Offer to be sent,No,Sales and Marketing,Kindu,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:24:42.232Z,
+rec-new-warehouse-operator-c2,new,Warehouse operator,C2,Ongoing,Offer to be sent,No,Supply chain,Kindu,Permanent,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-lab-analyst-zamba,new,Lab Analyst,B5,Not started,"Candidate did not accept the offer, vacancy to be advertised",Yes,QA,Zamba,Permanent,2026-09-07T21:36:39.331Z,2026-09-17T10:26:57.454Z,2026-08-12
+rec-new-lab-analyst-albatros,new,Lab Analyst,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-community-liaison-assistant-lubudi-grand-katanga,new,Community Liaison Assistant,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-accountant-pettycash-lubudi-grand-katanga,new,Accountant – pettycash,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-logistics-and-customs-hq,new,Logistics and Customs,,Started,Through Capital HR,No,Supply Chain,HQ,Outsourced,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,
+rec-new-warehouse-assistant-lubudi-grand-katanga,new,Warehouse Assistant,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced,2026-09-07T21:36:39.331Z,2026-09-07T21:36:39.331Z,

@@ -1,0 +1,3 @@
+﻿_key,fiscalYear,title,effectifs_total,effectifs_termine,effectifs_encours,effectifs_nonDebute,sectors_effectifs
+csr,FY2026,DASHBOARD CSR,16,10,2,4,"{""total"": 16, ""counts"": {""Santé"": 3, ""Education"": 4, ""Sociale"": 5, ""Infrastructures"": 4}}"
+cc,FY2024,DASHBOARD CAHIER DES CHARGES,31,13,9,9,"{""total"": 31, ""counts"": {""Agriculture et élevage"": 8, ""Energie"": 5, ""Education"": 4, ""Infrastructures"": 9, ""Loisirs"": 4, ""Santé"": 1}}"

@@ -1,0 +1,72 @@
+﻿_parent,_key,weekIndex,department,weekFromTo,locked,updatedAt,updatedBy
+1,Supply chain::0,0,Supply chain,du 13/07/2026 au 20/07/2026,false,2026-08-17T08:31:16.860Z,admin
+1,Quality Assurance::0,0,Quality Assurance,du 13/07/2026 au 20/07/2026,false,2026-08-17T08:31:16.860Z,admin
+1,Supply chain::1,1,Supply chain,du 20/07/2026 au 27/07/2026,false,2026-08-17T08:36:32.531Z,admin
+1,Quality Assurance::1,1,Quality Assurance,du 20/07/2026 au 27/07/2026,false,2026-08-17T08:36:32.532Z,admin
+1,Packaging & Logistics::1,1,Packaging & Logistics,du 20/07/2026 au 27/07/2026,false,2026-08-17T08:36:32.532Z,admin
+1,Supply chain::2,2,Supply chain,du 27/07/2026 au 03/08/2026,false,2026-08-17T08:53:56.053Z,admin
+1,Quality Assurance::2,2,Quality Assurance,du 27/07/2026 au 03/08/2026,false,2026-08-17T08:53:56.053Z,admin
+1,Packaging & Logistics::2,2,Packaging & Logistics,du 27/07/2026 au 03/08/2026,false,2026-08-17T08:53:56.053Z,admin
+1,Mining::2,2,Mining,du 27/07/2026 au 03/08/2026,false,2026-08-18T15:22:04.103Z,admin
+1,Quality Assurance::3,3,Quality Assurance,du 03/08/2026 au 10/08/2026,false,2026-08-17T09:05:02.771Z,admin
+1,Packaging & Logistics::3,3,Packaging & Logistics,du 03/08/2026 au 10/08/2026,false,2026-08-17T09:05:02.771Z,admin
+1,Production::0,0,Production,du 13/07/2026 au 20/07/2026,false,2026-08-17T10:21:11.533Z,admin
+1,Production::1,1,Production,du 20/07/2026 au 27/07/2026,false,2026-08-17T10:21:43.655Z,admin
+1,Production::2,2,Production,du 27/07/2026 au 03/08/2026,false,2026-08-17T10:22:16.472Z,admin
+1,Production::3,3,Production,du 03/08/2026 au 10/08/2026,false,2026-08-17T10:22:54.607Z,admin
+1,Mining::4,4,Mining,du 10/08/2026 au 17/08/2026,false,2026-08-18T08:59:04.444Z,admin
+1,Engineering::0,0,Engineering,du 13/07/2026 au 20/07/2026,false,2026-08-19T11:21:02.203Z,admin
+1,Engineering::1,1,Engineering,du 20/07/2026 au 27/07/2026,false,2026-08-19T13:37:11.432Z,admin
+1,Engineering::2,2,Engineering,du 27/07/2026 au 03/08/2026,false,2026-08-19T13:28:34.464Z,admin
+1,Engineering::3,3,Engineering,du 03/08/2026 au 10/08/2026,false,2026-08-19T13:34:07.902Z,admin
+2,Supply Chain::0,0,Supply Chain,du 10/08/2026 au 17/08/2026,false,2026-09-09T08:33:20.311Z,admin
+2,Supply Chain::4,4,Supply Chain,du 07/09/2026 au 14/09/2026,false,2026-09-14T14:01:13.114Z,admin
+2,Supply Chain::1,1,Supply Chain,du 17/08/2026 au 24/08/2026,false,2026-09-16T11:17:43.322Z,admin
+2,Quality Assurance::1,1,Quality Assurance,du 17/08/2026 au 24/08/2026,false,2026-09-16T11:21:24.417Z,admin
+2,Production::1,1,Production,du 17/08/2026 au 24/08/2026,false,2026-09-17T12:31:23.555Z,admin
+2,Engineering::1,1,Engineering,du 17/08/2026 au 24/08/2026,false,2026-09-22T14:38:11.068Z,admin
+2,Mining::2,2,Mining,du 24/08/2026 au 31/08/2026,false,2026-09-16T11:24:47.500Z,admin
+2,Production::2,2,Production,du 24/08/2026 au 31/08/2026,false,2026-09-17T12:32:50.561Z,admin
+2,Quality Assurance::2,2,Quality Assurance,du 24/08/2026 au 31/08/2026,false,2026-09-16T11:25:47.517Z,admin
+2,Supply Chain::2,2,Supply Chain,du 24/08/2026 au 31/08/2026,false,2026-09-16T11:26:14.151Z,admin
+2,Quality Assurance::3,3,Quality Assurance,du 31/08/2026 au 07/09/2026,false,2026-09-16T11:27:47.123Z,admin
+2,Supply Chain::3,3,Supply Chain,du 31/08/2026 au 07/09/2026,false,2026-09-16T11:29:53.297Z,admin
+2,Mining::4,4,Mining,du 07/09/2026 au 14/09/2026,false,2026-09-22T13:29:25.134Z,admin
+2,Production::4,4,Production,du 07/09/2026 au 14/09/2026,false,2026-09-17T12:34:11.311Z,admin
+2,Quality Assurance::4,4,Quality Assurance,du 07/09/2026 au 14/09/2026,false,2026-09-16T11:33:35.157Z,admin
+2,Production::0,0,Production,du 10/08/2026 au 17/08/2026,false,2026-09-17T12:30:32.409Z,admin
+2,Production::3,3,Production,du 31/08/2026 au 07/09/2026,false,2026-09-17T12:33:37.627Z,admin
+2,Quality Assurance::0,0,Quality Assurance,du 10/08/2026 au 17/08/2026,false,2026-09-18T10:29:57.081Z,admin
+2,Engineering::2,2,Engineering,du 24/08/2026 au 31/08/2026,false,2026-09-22T14:08:19.653Z,admin
+2,Mining::1,1,Mining,du 17/08/2026 au 24/08/2026,false,2026-09-22T12:27:36.825Z,admin
+2,Engineering::4,4,Engineering,du 07/09/2026 au 14/09/2026,false,2026-09-22T14:16:58.489Z,admin
+2,Engineering::3,3,Engineering,du 31/08/2026 au 07/09/2026,false,2026-09-22T13:55:51.441Z,admin
+2,Engineering::0,0,Engineering,du 10/08/2026 au 17/08/2026,false,2026-09-22T14:19:58.904Z,admin
+3,Mining::3,3,Mining,du 05/10/2026 au 12/10/2026,false,2026-10-21T18:57:27.427Z,admin
+3,Production::3,3,Production,du 05/10/2026 au 12/10/2026,false,2026-10-21T18:58:18.815Z,admin
+3,Quality Assurance::3,3,Quality Assurance,du 05/10/2026 au 12/10/2026,false,2026-10-21T18:59:18.733Z,admin
+3,Supply Chain::3,3,Supply Chain,du 05/10/2026 au 12/10/2026,false,2026-10-21T19:13:41.584Z,admin
+3,Supply Chain::2,2,Supply Chain,du 28/09/2026 au 05/10/2026,false,2026-10-21T19:21:27.645Z,admin
+3,Supply Chain::1,1,Supply Chain,du 21/09/2026 au 28/09/2026,false,2026-10-21T19:22:55.378Z,admin
+3,Production::1,1,Production,du 21/09/2026 au 28/09/2026,false,2026-10-21T19:23:45.768Z,admin
+3,Production::2,2,Production,du 28/09/2026 au 05/10/2026,false,2026-10-21T19:26:19.060Z,admin
+3,Supply Chain::0,0,Supply Chain,du 14/09/2026 au 21/09/2026,false,2026-10-21T20:19:11.733Z,admin
+3,Production::0,0,Production,du 14/09/2026 au 21/09/2026,false,2026-10-21T20:19:45.104Z,admin
+3,Quality Assurance::2,2,Quality Assurance,du 28/09/2026 au 05/10/2026,false,2026-10-21T20:30:07.566Z,admin
+3,Quality Assurance::1,1,Quality Assurance,du 21/09/2026 au 28/09/2026,false,2026-10-21T20:31:01.610Z,admin
+3,Quality Assurance::0,0,Quality Assurance,du 14/09/2026 au 21/09/2026,false,2026-10-21T20:32:32.518Z,admin
+3,Finance::1,1,Finance,du 21/09/2026 au 28/09/2026,false,2026-10-22T07:16:50.436Z,admin
+3,Finance::2,2,Finance,du 28/09/2026 au 05/10/2026,false,2026-10-22T07:17:37.453Z,admin
+3,SHE::3,3,SHE,du 05/10/2026 au 12/10/2026,false,2026-10-22T10:48:29.525Z,admin
+3,Engineering::0,0,Engineering,du 14/09/2026 au 21/09/2026,false,2026-10-22T21:44:10.673Z,admin
+3,Engineering::1,1,Engineering,du 21/09/2026 au 28/09/2026,false,2026-10-22T21:46:57.714Z,admin
+3,Engineering::2,2,Engineering,du 28/09/2026 au 05/10/2026,false,2026-10-22T21:49:44.834Z,admin
+3,Engineering::3,3,Engineering,du 05/10/2026 au 12/10/2026,false,2026-10-22T21:51:58.864Z,admin
+4,Quality Assurance::0,0,Quality Assurance,du 12/10/2026 au 19/10/2026,false,2026-11-16T09:33:44.227Z,admin
+4,Quality Assurance::1,1,Quality Assurance,du 19/10/2026 au 26/10/2026,false,2026-11-16T09:37:11.120Z,admin
+4,Quality Assurance::2,2,Quality Assurance,du 26/10/2026 au 02/11/2026,false,2026-11-16T09:38:28.708Z,admin
+4,Quality Assurance::3,3,Quality Assurance,du 02/11/2026 au 09/11/2026,false,2026-11-16T09:39:31.448Z,admin
+4,Supply Chain::0,0,Supply Chain,du 12/10/2026 au 19/10/2026,false,2026-11-16T09:40:54.846Z,admin
+4,Supply Chain::2,2,Supply Chain,du 26/10/2026 au 02/11/2026,false,2026-11-16T09:45:08.091Z,admin
+4,Supply Chain::3,3,Supply Chain,du 02/11/2026 au 09/11/2026,false,2026-11-16T10:12:49.850Z,admin
+4,Mining::1,1,Mining,du 19/10/2026 au 26/10/2026,false,2026-11-16T10:20:41.352Z,admin

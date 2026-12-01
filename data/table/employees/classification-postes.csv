@@ -1,0 +1,117 @@
+﻿id,numero,dateEval,departmentShort,title,instructions,experience,initiative,responsabilite,commandement,discretion,effortPhysique,effortMental,conditionsTravail,risques,total,gradePaterson,blueprint,classificationNationale,eventailPoints,gradeNouveau,classification,family,echelon,ecart,department,location
+cls-001,1,18/11,Mining,MOE / Mobile Equipment Operator ( Conducteur d’engins mobiles ),30,48,28,28,10,5,30,10,30,20,239,B2,B5,Semi-Qualifié 2,233-251,B5,Qualifié 2,Execution,8,0,Mining,Usine
+cls-002,2,,Mining,Drilling Operator ( Opérateur de forage ),30,48,28,28,10,5,30,10,30,20,239,B2,B5,Semi-Qualifié 2,233-251,B5,Qualifié 2,Execution,8,0,Mining,Usine
+cls-003,3,,Mining,Mining Shift Supervisor ( Superviseur de shift mines ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Mining,Usine
+cls-004,4,19/11,Mining,Mining Superintendent ( Surintendant des mines ),75,48,42,56,30,20,30,20,30,20,371,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Mining,Usine
+cls-005,5,,Mining,Mining Manager ( Responsable des mines / Chef de mine ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Mining,Usine
+cls-006,6,,Production,Crusher Operator ( Opérateur concasseur ),30,48,28,28,10,5,30,10,30,20,239,B2,B5,Semi Qualifie2,233-251,B5,Qualifié 2,Execution,8,0,Production,Usine
+cls-007,7,,Production,Operator Support ( Rondier / Agent de support opérationnel ),30,48,28,28,10,5,30,10,30,20,239,B2,B5,Semi Qualifie2,233-251,B5,Qualifié 2,Execution,8,0,Production,Usine
+cls-008,8,,Production,Process Operator ( Opérateur de procédé ),45,48,42,42,30,10,20,15,20,10,282,C1,C1,Maitrise 1,271-289,C1,Maitrise 1,Maitrise,10,1,Production,Usine
+cls-009,9,,Production,Production Shift Supervisor ( Superviseur de shift production / Chef d’équipe production ),60,48,42,42,10,10,20,20,40,20,312,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Production,Usine
+cls-010,10,20/11,Production,Production Clerk ( Commis à la production ),45,48,42,42,30,10,20,15,20,10,282,B4,B4,Qualifie 1,271-289,C1,Maitrise 1,Maitrise,10,0,Production,Usine
+cls-011,11,,Production,Production Trainer ( Formateur production ),45,48,56,56,30,20,30,15,30,10,340,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Production,Usine
+cls-012,12,,Production,Production Superintendent ( Surintendant production / Contremaître principal production ),75,48,42,56,30,20,30,20,30,20,371,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Production,Usine
+cls-013,13,,Production,Production Manager ( Responsable production / Chef de production ),70,55,65,70,50,25,30,20,30,15,430,D4,,cadre de direction,423-441,D4,Cadre de Direction,Encadrement,19,1,Production,Usine
+cls-014,14,,Engineering,Lubricator Handyman ( Lubrificateur ),45,24,28,42,10,10,20,15,20,15,229,B2,B4,Semi Qualifie2,214-232,B4,Qualifié 1,Execution,7,0,Engineering,Usine
+cls-015,15,,Engineering,Plumber ( Plombier ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-016,16,,Engineering,Boilermaker ( Chaudronnier ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-017,17,,Engineering,Fitter & Turner ( Ajusteur–tourneur (Monteur & tourneur) ),30,48,42,42,10,5,50,15,30,25,297,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-018,18,21/11,Engineering,Fitter Vulcanizer ( Monteur vulcanisateur ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-019,19,,Engineering,Leading Fitter ( Chef mécanicien / Superviseur mécanicien ),60,48,42,42,10,10,20,20,40,20,312,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Engineering,Usine
+cls-020,20,,Engineering,Auto Mechanic ( Mécanicien automobile ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-021,21,,Engineering,Mechanical Engineer ( Ingénieur mécanique / Chef de division mécanique ),75,48,42,56,30,20,30,20,30,20,371,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Engineering,Usine
+cls-022,22,,Engineering,Electrical Handyman ( Assistant électricien ),45,24,28,42,10,10,20,15,20,15,229,B2,B4,Semi Qualifie2,214-232,B4,Qualifié 1,Execution,7,0,Engineering,Usine
+cls-023,23,,Engineering,Fitter – Crane Operator ( Opérateur de grue (monteur/grutier) ),45,36,42,42,20,15,30,15,30,15,290,B2,C2,Semi Qualifie2,290-308,C2,Maitrise 2,Maitrise,11,0,Engineering,Usine
+cls-024,24,,Engineering,Electrician ( Électricien ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-025,25,,Engineering,Electrical Technician ( Technicien électricien / Électricien instrumentiste ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-026,26,,Engineering,Electrical Foreman ( Contremaître électricité ),60,48,56,56,30,20,30,15,30,10,355,C4,C4,Maitrise 4,347-365,C5,Cadre de collaboration 1,Encadrement,14,0,Engineering,Usine
+cls-027,27,,Engineering,Mechanical Foreman ( Contremaître mécanique ),60,48,56,56,30,20,30,15,30,10,355,C4,C4,Maitrise 4,347-365,C5,Cadre de collaboration 1,Encadrement,14,0,Engineering,Usine
+cls-028,28,22/11,Engineering,Planning Administrator ( Administrateur de la planification ),45,24,28,28,10,5,10,15,30,10,205,B3,,Semi Qualifie3,195-213,B3,Semi-Qualifié 3,Execution,6,1,Engineering,Usine
+cls-029,29,,Engineering,Maintenance Inspector ( Inspecteur maintenance ),45,36,42,42,20,15,30,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Engineering,Usine
+cls-030,30,,Engineering,Maintenance Planner ( Planificateur maintenance ),45,48,56,42,30,20,20,20,30,10,321,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Engineering,Usine
+cls-031,31,,Engineering,Reliability Engineer ( Ingénieur fiabilité / Conseiller technique en fiabilité & maintenance ),75,48,56,56,40,20,30,25,30,15,395,D1,D1,Cadre de collaboration,385-403,D2,Cadre de collaboration 3,Encadrement,16,0,Engineering,Usine
+cls-032,32,,Engineering,Garage Foreman ( Contremaître garage ),60,48,42,42,20,15,30,20,40,20,337,C4,C4,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Engineering,Usine
+cls-033,33,,Engineering,"Instrumentation Technician (Measurement, Control & Instrumentation) ( Technicien de mesure, contrôle et instrumentation )",45,48,56,42,30,20,20,20,30,10,321,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Engineering,Usine
+cls-034,34,,Engineering,Electrical Engineer ( Ingénieur électricité / Responsable électricité & instrumentation ),75,48,42,56,30,20,30,20,30,20,371,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Engineering,Usine
+cls-035,0,,,Civil Foreman ( Contremaître génie civil ),60,48,42,42,20,15,30,20,40,20,337,C4,C4,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Engineering,Usine
+cls-036,35,,Engineering,Engineering Manager ( Responsable ingénierie ),70,55,65,70,50,25,30,20,30,15,430,D4,,cadre de direction,423-441,D4,Cadre de Direction,Encadrement,19,1,Engineering,Usine
+cls-037,36,,Packing,Packer Operator ( Opérateur d’ensachage ),45,24,28,42,10,10,20,15,20,15,229,B4,,Qualifie 1,214-232,B4,Qualifié 1,Execution,7,1,Production,Usine
+cls-038,37,,Packing,Packaging Loading Shift Supervisor ( Superviseur de shift chargement/ensachage ),45,36,42,42,30,15,30,15,20,20,295,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Production,Usine
+cls-039,38,,Packing,Packing Plant Superintendent ( Surintendant ensachage / Contremaître principal ensachage ),75,48,42,56,30,20,30,20,30,20,371,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Production,Usine
+cls-040,0,,,Packing Plant Foreman ( Contremaître ensachage ),60,48,42,42,20,15,30,20,40,20,337,C4,C4,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Production,Usine
+cls-041,39,25/11,QA,Lab Sampler ( Échantillonneur laboratoire ),20,25,20,20,10,10,20,10,15,15,165,B2,,Semi Qualifie2,157-175,B1,Semi-Qualifié 1,Execution,4,0,Q&A,Usine
+cls-042,40,,QA,Laboratory Physical Technician ( Technicien du laboratoire physique ),30,24,42,42,10,20,20,10,40,20,258,B3,,Semi Qualifie3,252-270,B6,Travailleur Hautement Qualifié,Execution,9,0,Q&A,Usine
+cls-043,41,,QA,Laboratory Routine Technician (Chemical Lab) ( Technicien de laboratoire chimique ),30,24,42,42,10,20,20,10,40,20,258,B3,,Semi Qualifie3,252-270,B6,Travailleur Hautement Qualifié,Execution,9,0,Q&A,Usine
+cls-044,42,,QA,Lab Analyst ( Analyste chimiste laboratoire ),45,36,42,56,10,15,30,15,30,10,289,B5,,Qualifie 2,271-289,C1,Maitrise 1,Maitrise,10,0,Q&A,Usine
+cls-045,43,,QA,Senior Lab Analyst ( Analyste principal laboratoire ),60,48,42,42,30,15,20,15,20,10,302,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Q&A,Usine
+cls-046,44,,QA,Quality Assurance Chemist ( Chimiste assurance qualité ),60,48,42,42,20,15,30,20,40,20,337,C3,,Maitrise 3,328-346,C4,Maitrise 4,Maitrise,13,0,Q&A,Usine
+cls-047,45,,QA,Quality Assurance Manager ( Responsable assurance qualité ),75,48,56,56,40,25,30,25,30,15,400,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Q&A,Usine
+cls-048,46,26/11,Environment,Environmental Manager ( Responsable environnement ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,SHE,Usine
+cls-049,47,,Environment,Environmental Officer ( Agent / Commis environnement ),60,48,42,42,30,15,20,20,40,20,337,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,SHE,Usine
+cls-050,48,,Securite,Safety Officer ( Chargé HSE / Agent sécurité ),45,48,42,28,20,25,20,20,30,20,298,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,SHE,Usine
+cls-051,49,,Securite,Safety Manager ( Responsable HSE / Responsable sécurité ),75,48,56,56,40,25,30,25,30,15,400,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,SHE,Usine
+cls-052,50,,Optimisation,Junior Process Engineer ( Ingénieur procédés junior ),45,36,56,56,30,20,30,10,30,10,323,C5,,Cadre de collaboration,309-327,C3,Maitrise 3,Maitrise,12,0,Optimization,Usine
+cls-053,51,,Optimisation,Process Engineer ( Ingénieur procédés ),75,48,42,56,30,20,30,20,30,20,371,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Optimization,Usine
+cls-054,52,,,Optimization Manager ( Responsable optimisation ),75,48,56,56,40,25,30,25,30,15,400,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Optimization,Usine
+cls-055,53,,IMS,IMS Coordinator ( Coordinateur du système de management intégré (SMI) ),60,48,56,56,10,25,20,15,20,10,320,C2,,Maitrise 2,309-327,C3,Maitrise 3,Maitrise,12,0,SHE,Usine
+cls-056,54,,Plant,Plant Manager ( Directeur d’usine / Responsable d’usine ),75,60,70,70,50,25,30,25,50,25,480,E2,,cadre de direction,480-498,E2,Cadre de Direction,Encadrement,22,1,MD's Office,Usine
+cls-057,55,,Audit,Internal Auditor ( Auditeur interne ),45,36,56,56,30,20,30,10,30,10,323,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Audit,HQ
+cls-058,56,,Audit,Audit Manager ( Responsable audit ),75,48,56,56,40,25,30,25,30,15,400,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Audit,HQ
+cls-059,57,,HR,Driver ( Chauffeur ),20,24,30,30,10,10,20,10,20,20,194,B2,,Semi Qualifie2,176-194,B2,Semi-Qualifié 2,Execution,5,1,HR,HQ
+cls-060,58,,HR,Executive Driver ( Chauffeur de direction ),20,24,30,30,10,20,20,10,20,20,204,B2,,Semi Qualifie2,195-213,B3,Semi-Qualifié 3,Execution,6,0,HR,HQ
+cls-061,59,,HR,Estate Officer (Camp & Fleet) ( Gestionnaire du patrimoine (camp & charroi/parc automobile) ),45,48,56,56,30,15,30,10,30,10,330,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,HR,Usine
+cls-062,60,,HR,Human Resources Administrator ( Administrateur RH ),45,36,42,56,10,15,30,15,30,10,289,C1,,Maitrise 1,271-289,C1,Maitrise 1,Maitrise,10,1,HR,Usine
+cls-063,61,,HR,Plant HR Manager ( Responsable RH usine ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,HR,Usine
+cls-064,62,,HR,"Recruitment, Training & Development, Employee Relations & Discipline Lead ( Responsable recrutement, formation & développement, relations sociales et discipline )",75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,HR,HQ
+cls-065,63,,HR,Travel and Immigration Agent ( Chargé des voyages et de l’immigration ),60,36,42,42,20,10,20,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,HR,HQ
+cls-066,64,,HR,Occupational Health Nurse ( Infirmier(ère) de santé au travail ),60,36,42,42,20,10,20,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,HR,Usine
+cls-067,65,,HR,Payroll Manager ( Responsable paie ),60,60,56,56,30,20,30,15,30,15,372,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,HR,HQ
+cls-068,66,,,Head of Sales and Marketing ( Directeur des ventes et marketing ),75,60,65,70,50,25,30,25,40,20,460,D5,,cadre de direction,442-460,D5,Cadre de Direction,Encadrement,20,1,Sales and Marketing,HQ
+cls-069,67,,HR,Head of Human Resources ( Directeur(trice) des ressources humaines ),75,60,65,70,50,25,30,25,40,20,460,D5,,,442-460,D5,Cadre de Direction,Encadrement,20,1,HR,HQ
+cls-070,68,,Purchasing,Buyer ( Acheteur ),45,36,56,56,30,15,30,10,30,10,318,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Supply Chain,HQ
+cls-071,69,,Purchasing,Purchasing Manager ( Responsable achats ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Supply Chain,HQ
+cls-072,70,,CEC,CEC Clerk (Plant) ( Agent service client (CEC) ),60,36,42,42,20,10,20,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Sales and Marketing,Usine
+cls-073,71,,CEC,CEC Supervisor (Plant) ( Superviseur du centre client (CEC) ),60,48,56,56,30,20,30,15,30,10,355,C4,,Maitrise 4,347-365,C5,Cadre de collaboration 1,Encadrement,14,0,Sales and Marketing,Usine
+cls-074,72,,CEC,CEC Customer Relation Officer ( Chargé relation client / Agent service client (CEC) ),60,36,42,42,20,10,20,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Sales and Marketing,HQ
+cls-075,73,,CEC,Demand Supply Planner ( Planificateur des livraisons / Administration des ventes ),60,48,56,56,30,20,30,15,30,10,355,C5,,Cadre de collaboration,347-365,C5,Cadre de collaboration 1,Encadrement,14,1,Sales and Marketing,HQ
+cls-076,74,,CEC - Marketing,Marketing Officer ( Chargé de marketing ),45,40,40,42,30,20,30,15,30,15,307,C5,,Cadre de collaboration,290-308,C2,Maitrise 2,Maitrise,11,0,Sales and Marketing,HQ
+cls-077,75,,CEC - Marketing,Marketing Analyst ( Analyste marketing ),60,60,56,56,30,20,30,15,30,15,372,D1,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,1,Sales and Marketing,HQ
+cls-078,76,,CEC - Marketing,Marketing Manager ( Responsable marketing ),60,55,56,56,40,25,30,25,40,15,402,D3,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,0,Sales and Marketing,HQ
+cls-079,77,,Sales,Sales Consultant (Junior) ( Représentant commercial junior ),60,36,42,42,20,10,20,15,30,15,290,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Sales and Marketing,HQ
+cls-080,78,,Sales,Senior Sales Consultant ( Représentant commercial senior ),45,48,56,56,30,15,30,15,30,10,335,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Sales and Marketing,HQ
+cls-081,79,,Sales,Senior Regional Sales Consultant ( Représentant régional commercial senior ),60,48,56,56,30,20,30,20,30,20,370,C5,,Cadre de collaboration,366-384,D1,Cadre de collaboration 2,Encadrement,15,0,Sales and Marketing,HQ
+cls-082,80,,Sales,Regional Sales Manager ( Responsable régional des ventes ),60,48,56,56,40,20,30,20,30,15,375,D2,,cadre de direction,366-384,D1,Cadre de collaboration 2,Encadrement,15,0,Sales and Marketing,HQ
+cls-083,81,,,Head of Supply Chain ( Directeur Supply Chain / Responsable chaîne d’approvisionnement ),75,60,70,70,50,25,30,25,40,20,465,E1,,cadre de direction,461-479,E1,Cadre de Direction,Encadrement,21,1,Supply Chain,HQ
+cls-084,82,,Sales,Regional Manager GD KAT ( Directeur régional Katanga ),75,60,65,70,50,25,30,25,40,20,460,D5,,cadre de direction,442-460,D5,Cadre de Direction,Encadrement,20,1,MD's Office,HQ
+cls-085,83,,Logistique,TMS Clerk ( Agent administratif logistique (TMS) ),45,24,28,42,10,10,20,15,20,15,229,B4,,Qualifie 1,214-232,B4,Qualifié 1,Execution,7,1,Supply Chain,HQ
+cls-086,84,,Logistique,Warehouse Operator ( Magasinier ),45,24,28,28,10,5,10,15,30,10,205,B3,,Semi Qualifie3,195-213,B3,Semi-Qualifié 3,Execution,6,1,Supply Chain,Usine
+cls-087,85,,Logistique,Issuer/Receiver ( Magasinier (sorties/entrées) ),45,24,28,28,10,5,10,15,30,10,205,B3,,Semi Qualifie3,195-213,B3,Semi-Qualifié 3,Execution,6,1,Supply Chain,Usine
+cls-088,86,,Logistique,Inventory Controller ( Contrôleur des stocks ),30,45,42,42,30,25,25,25,30,15,309,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Supply Chain,Usine
+cls-089,87,,Logistique,Warehouse Administrator ( Gestionnaire de magasin / Administrateur entrepôt ),45,48,56,56,30,20,30,15,30,10,340,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Supply Chain,Usine
+cls-090,88,,Logistique,Logistics Manager ( Responsable logistique ),75,48,56,56,45,25,20,20,30,15,390,D4,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,0,Supply Chain,HQ
+cls-091,89,,Transport/ Transit,Ports Coordinator ( Coordinateur portuaire ),45,48,56,56,30,20,30,15,30,10,340,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Supply Chain,HQ
+cls-092,90,,Transport/ Transit,Shipping Coordinator ( Coordinateur transit / expédition ),45,48,56,56,30,20,30,15,30,10,340,C3,,Maitrise 3,328-346,C4,Maitrise 4,Maitrise,13,0,Supply Chain,HQ
+cls-093,91,,Transport/ Transit,Transport and Transit Manager ( Responsable transport et transit ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Supply Chain,HQ
+cls-094,92,,,Transport & Optimization ( Transport et optimisation ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Supply Chain,HQ
+cls-095,93,,Finance,Accounts Receivable Administrator ( Comptable clients ),45,30,45,42,45,15,20,20,20,10,292,C2,,Maitrise 2,290-308,C2,Maitrise 2,Maitrise,11,1,Finance,HQ
+cls-096,94,,Finance,Account Verification Clerk ( Agent de vérification / Contrôle factures fournisseurs ),45,24,28,42,10,10,20,15,20,15,229,B2,B4,Semi Qualifie2,214-232,B4,Qualifié 1,Execution,7,0,Finance,Usine
+cls-097,95,,Finance,Accounts Payable Accountant ( Comptable fournisseurs / paiements ),45,48,56,56,30,20,30,15,30,10,340,C3,C2,Maitrise 3,328-346,C4,Maitrise 4,Maitrise,13,0,Finance,HQ
+cls-098,96,,Finance,Accounts Payable & Fixed Asset Accountant ( Comptable fournisseurs & immobilisations ),60,48,56,56,40,25,20,20,20,10,355,C3,C5,Maitrise 3,347-365,C5,Cadre de collaboration 1,Encadrement,14,0,Finance,HQ
+cls-099,97,,Finance,Financial Accountant (IFRS) ( Comptable (IFRS) ),60,48,56,56,40,25,20,20,20,10,355,C5,,Cadre de collaboration,347-365,C5,Cadre de collaboration 1,Encadrement,14,1,Finance,HQ
+cls-100,98,,Finance,Financial Accountant (OHADA) ( Comptable (OHADA) ),60,48,56,56,40,25,20,20,20,10,355,C5,,Cadre de collaboration,347-365,C5,Cadre de collaboration 1,Encadrement,14,1,Finance,HQ
+cls-101,99,,Finance,Credit Controller ( Contrôleur de crédit ),45,48,45,45,30,20,30,15,30,10,318,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Finance,HQ
+cls-102,100,,Finance,Revenue and Inventory Controller ( Contrôleur des recettes et des inventaires ),45,30,56,56,30,20,30,15,30,10,322,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Finance,HQ
+cls-103,101,,Finance,Plant Controller ( Contrôleur de l’usine ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Finance,Usine
+cls-104,102,,Finance,Financial Manager ( Responsable financier / Chef comptable ),75,48,56,56,40,20,30,25,30,15,395,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Finance,HQ
+cls-105,103,,Finance,Financial Controller ( Contrôleur financier ),70,55,65,70,50,25,30,20,30,15,430,D4,,cadre de direction,423-441,D4,Cadre de Direction,Encadrement,19,1,Finance,HQ
+cls-106,104,,Finance,Tax Manager ( Responsable fiscalité / Responsable taxes ),75,48,56,56,40,25,30,25,30,15,400,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Finance,HQ
+cls-107,105,,Finance - IT,IT Manager ( Responsable informatique ),75,48,56,56,40,25,30,25,30,15,400,D2,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,1,Finance,HQ
+cls-108,106,,Finance - IT,LAN Administrator ( Administrateur réseaux & systèmes ),60,48,42,42,20,20,20,20,30,10,312,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Finance,Usine
+cls-109,107,,Finance,Head of Finance ( Directeur financier ),75,60,70,70,50,25,30,25,50,25,480,E2,,cadre de direction,480-498,E2,Cadre de Direction,Encadrement,22,1,Finance,HQ
+cls-110,108,,MD's Office,Personal Assistant ( Assistant(e) personnel(le) ),60,48,56,56,40,25,20,20,20,10,355,C5,,Cadre de collaboration,347-365,C5,Cadre de collaboration 1,Encadrement,14,1,MD's Office,HQ
+cls-111,109,,MD's Office,Business Performance Manager ( Responsable performance business / Analyste performance ),75,60,56,56,45,25,20,20,20,10,387,D4,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,0,MD's Office,HQ
+cls-112,110,,,Executive Assistant – ExCo ( Assistant(e) exécutif(ve) – EXCO ),75,60,56,56,45,25,20,20,20,10,387,D4,,cadre de direction,385-403,D2,Cadre de collaboration 3,Encadrement,16,0,MD's Office,HQ
+cls-113,111,,Legal&Compliance,Compliance Agent ( Agent conformité ),65,36,42,42,30,25,30,15,20,10,315,C3,,Maitrise 3,309-327,C3,Maitrise 3,Maitrise,12,1,Legal and Compliance,Usine
+cls-114,112,,Legal&Compliance,Compliance Officer ( Chargé conformité ),60,48,56,56,30,20,20,20,20,10,340,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Legal and Compliance,HQ
+cls-115,113,,Legal&Compliance,Legal Counsel ( Conseiller juridique ),75,36,56,56,10,20,30,20,20,10,333,C4,,Maitrise 4,328-346,C4,Maitrise 4,Maitrise,13,1,Legal and Compliance,HQ
+cls-116,114,,Legal,Head of Legal ( Directeur juridique ),75,60,65,70,50,25,30,25,40,20,460,D5,,cadre de direction,442-460,D5,Cadre de Direction,Encadrement,20,1,Legal and Compliance,HQ

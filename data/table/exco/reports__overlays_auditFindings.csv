@@ -1,0 +1,24 @@
+﻿_parent,id,number,finding,severity,status,comments,dueDate
+6,audit-01,01,Complete all missing documents in employee files,Medium,Open,—,6/30/2026
+6,audit-02,02,Ensure all induction plan are properly documented,Medium,Closed,—,6/30/2026
+6,audit-03,03,Introduce a KPI related to proper documentation filing within the recruitment process in the Recruitment Officer scorecard,Medium,Open,—,6/30/2026
+6,audit-04,04,Conduct an annual internal audit of employee files to ensure compliance and completeness and close the Gap (85% compliance rate),Medium,Closed,—,6/30/2026
+6,audit-05,05,Define and streamline the approval workflow to reduce delays (Everything should be signed the last day),Medium,Open,—,6/30/2026
+6,audit-06,06,Employee files update,High,Closed,—,9/30/2025
+6,audit-07,07,Ensure all FY26 training records are properly documented and closed,High,Overdue,—,6/30/2026
+6,audit-08,08,"Ensure that all required employee data is systematically shared with Finance on an annual basis, no later than end of april",Low,Closed,—,6/30/2026
+6,audit-09,09,"Establish a formal procedure defining roles and responsibilities between HR and Finance, including timelines and data requirements",Low,Closed,—,6/30/2026
+6,audit-10,10,"Establish a formal procedure for conducting surveys, including confidentiality requirements and formal agreements with providers",High,Closed,—,6/30/2026
+6,audit-11,11,Finalize and standardize reference checks,Medium,Closed,—,6/30/2026
+6,audit-12,12,Implement a formal action plan and ensure proper closure tracking,High,Overdue,—,6/30/2026
+6,audit-13,13,Implement an automatic recruitment System,Medium,On going,—,3/31/2027
+6,audit-14,14,Include a mandatory handover/ tracking file within the clearance process (Update the clearance from),High,Closed,—,6/30/2026
+6,audit-15,15,Introduce a KPI on proper filing and document completeness in employee records,Medium,Overdue,—,6/30/2026
+6,audit-16,16,Issue a decision note to formalize interview outcomes,Medium,Overdue,—,6/30/2026
+6,audit-17,17,Notify all pending candidates of their probation status,Medium,Overdue,—,6/30/2026
+6,audit-18,18,Organize an alignment session between Human Resources and Legal to clarify requirements and define the appropriate framework documentation.,Low,Closed,—,6/30/2026
+6,audit-19,19,Organize focus group sessions (plant and head office) to gather additional insigh,High,Overdue,—,6/30/2026
+6,audit-20,20,"Publish an updated and comprehensive training plan FY27, including clear objectives and cost tracking",High,Overdue,—,6/30/2026
+6,audit-21,21,Send regret letters to all unsuccessful candidates,Medium,Closed,—,6/30/2026
+6,audit-22,22,Send Training Plan FY26 asap,High,Closed,—,6/30/2026
+6,audit-23,23,Update the procedure or policy to include a clear requirement for timely clearance and final payment processing (48H hours before the last),Medium,Closed,—,6/30/2026

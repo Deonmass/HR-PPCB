@@ -1,0 +1,34 @@
+﻿description,grade,allowanceUsd
+Exco Members,D5,200
+Exco Members,E1,200
+Exco Members,E2,200
+Exco Members,E3,200
+Exco Members,E4,200
+HOD,D1,120
+HOD,D2,120
+HOD,D3,120
+HOD,D4,120
+Managers,D1,70
+Managers,D2,70
+Managers,D3,70
+Managers,D4,70
+Regional Sales Managers,D2,150
+Senior Regional Sales and Sales,C2,115
+Senior Regional Sales and Sales,C3,115
+Senior Regional Sales and Sales,C4,115
+Senior Regional Sales and Sales,C5,115
+Logistic & Warehouse,C2,100
+Logistic & Warehouse,C3,100
+Logistic & Warehouse,C4,100
+Logistic & Warehouse,C5,100
+Other employees,C1,30
+Other employees,C2,30
+Other employees,C3,30
+Other employees,C4,30
+Other employees,C5,30
+Other Employees,B1,30
+Other Employees,B2,30
+Other Employees,B3,30
+Other Employees,B4,30
+Other Employees,B5,30
+Overtime application users,–,20

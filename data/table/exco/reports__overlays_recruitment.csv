@@ -1,0 +1,49 @@
+﻿_parent,id,category,position,grade,status,comments,budgeted,department,location,contractType
+5,rec-replacement-fitter-plumber-c2,replacement,Fitter (Plumber),C2,Ongoing,Awaiting for shortlist from the manager,Yes,Engineering,Plant,Permanent
+5,rec-replacement-process-operator-2-c1,replacement,Process Operator (2),C1,Ongoing,Offers to be sent,Yes,Production,Plant,Permanent
+5,rec-replacement-shift-supervisor-c3,replacement,Shift Supervisor,C3,Ongoing,Awaiting for shortlist from the manager,Yes,Production,Plant,Permanent
+5,rec-replacement-sales-and-marketing-head-d5,replacement,Sales and Marketing Head,D5,Done,,Yes,Sales and Marketing,HQ,Permanent
+5,rec-replacement-logistic-superintendent-d1,replacement,Logistic superintendent,D1,Cancelled,,Yes,Supply Chain,HQ,Permanent
+5,rec-replacement-instrumentation-foreman-c4,replacement,Instrumentation Foreman,C4,Started,Interviews to be planned,Yes,Engineering,Plant,Permanent
+5,rec-replacement-lab-analyst-plant,replacement,Lab Analyst,B5,Done,,Yes,QA,Plant,Outsourced
+5,rec-replacement-warehouse-officer-c2,replacement,Warehouse Officer,C2,Done,Notification letter awaiting signature,Yes,Supply Chain,Kisangani,Outsourced
+5,rec-replacement-qa-manager-d2,replacement,QA Manager,D2,Started,Vacancy Advertised,Yes,QA,Plant,Permanent
+5,rec-replacement-internal-auditor-hq,replacement,Internal Auditor,,Started,Vacancy Advertised,Yes,Audit,HQ,Permanent
+5,rec-replacement-legal-counsel-c4,replacement,Legal Counsel,C4,Started,Vacancy Advertised,Yes,Legal,HQ,Permanent
+5,rec-new-maintenance-planner-c2,new,Maintenance Planner,C2,Ongoing,Offer to be sent,Yes,Engineering,Plant,Permanent
+5,rec-new-mechanical-foreman-c4,new,Mechanical foreman,C4,Started,Awaiting for shortlist from the manager,No,Engineering,Plant,Permanent
+5,rec-new-talent-and-development-manager-d2,new,Talent and development Manager,D2,Ongoing,Interviews are underway,No,HR,Plant,Permanent
+5,rec-new-cpme-officer-c4,new,CPME Officer,C4,Not started,Vacancy to be advertised,Yes,CPME,Plant,Permanent
+5,rec-new-buyer-c2,new,Buyer,C2,Ongoing,Awaiting for shortlist from the manager,No,Supply chain,HQ,Permanent
+5,rec-new-cro-2-c2,new,CRO (2),C2,Done,,Yes,Sales and Marketing,,
+5,rec-new-sales-consultant-c2,new,Sales Consultant,C2,Ongoing,Final interviews to be plan,No,Sales and Marketing,Kindu,Permanent
+5,rec-new-warehouse-operator-c2,new,Warehouse operator,C2,Ongoing,Offer to be sent,No,Supply chain,Kindu,Permanent
+5,rec-new-lab-analyst-zamba,new,Lab Analyst,B5,,"Candidate did not accept the offer, vacancy to be advertised",Yes,QA,Zamba,Outsourced
+5,rec-new-lab-analyst-albatros,new,Lab Analyst,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+5,rec-new-community-liaison-assistant-lubudi-grand-katanga,new,Community Liaison Assistant,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+5,rec-new-accountant-pettycash-lubudi-grand-katanga,new,Accountant – pettycash,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+5,rec-new-logistics-and-customs-hq,new,Logistics and Customs,,Started,Through Capital HR,No,Supply Chain,HQ,Outsourced
+5,rec-new-warehouse-assistant-lubudi-grand-katanga,new,Warehouse Assistant,,Not started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+6,repl-01,replacement,Fitter (Plumber),C2,Ongoing,"Shortlisting done, interview to be planned",Yes,Engineering,Plant,Permanent
+6,repl-02,replacement,Process Operator (2),C1,Ongoing,"First interviews done, second round interview ongoing with Mr. Andrew",Yes,Production,Plant,Permanent
+6,repl-03,replacement,Shift Supervisor,C3,Ongoing,Awaiting for shortlist from the manager,Yes,Production,Plant,Permanent
+6,repl-04,replacement,Sales and Marketing Head,D5,Ongoing,Interviews done,Yes,Sales and Marketing,HQ,Permanent
+6,repl-05,replacement,Logistic superintendent,D1,Ongoing,"Interviews done, offer to be sent",Yes,Supply Chain,HQ,Permanent
+6,repl-06,replacement,Instrumentation Foreman,C4,Started,Waiting for the shortlisting from the manager,yes,Engineering,Plant,Permanent
+6,repl-07,replacement,Lab Analyst,B5,Done,Offer sent and starting soon,yes,QA,Plant,Permanent
+6,repl-08,replacement,Warehouse Officer,C2,Done,"Notification letter sent, candidate starting soon",yes,Supply Chain,Kisangani,Outsourced
+6,new-01,new,Maintenance Planner,C2,Ongoing,Second interviews are to be scheduled.,Yes,Engineering,Plant,Permanent
+6,new-02,new,Mechanical foreman,C4,Started,Vacancy advertised,No,Engineering,Plant,Permanent
+6,new-03,new,Quality Manager,D2,Started,Vacancy advertised,No,QA,Plant,Permanent
+6,new-04,new,Talent and development Manager,D2,Started,Vacancy advertised,No,HR,Plant,Permanent
+6,new-05,new,CPME Officer,C4,Not started,Vacancy to be advertised,Yes,CPME,Plant,Permanent
+6,new-06,new,Buyer,C2,Ongoing,Interviews to be planned,No,Supply chain,HQ,Permanent
+6,new-07,new,CRO (2),C2,Ongoing,"Offer sent, waiting for response",yes,Sales and Marketing,,Permanent
+6,new-08,new,Sales Consultant,C2,Ongoing,Final Interviews pending MD's availability,No,Sales and Marketing,Kindu,Permanent
+6,new-09,new,Warehouse operator,C2,Ongoing,Offer to be sent,No,Supply chain,Kindu,Permanent
+6,new-10,new,Lab Analyst,B5,Ongoing,"Candidate did not accept the offer, vacancy to be advertised",yes,QA,Zamba,Permanent
+6,new-11,new,Lab Analyst,,Not Started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+6,new-12,new,Community Liaison Assistant,,Not Started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+6,new-13,new,Accountant – pettycash,,Not Started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced
+6,new-14,new,Logistics and Customs,,Started,Through Capital HR,No,Supply Chain,HQ,Outsourced
+6,new-15,new,Warehouse Assistant,,Not Started,Through Capital HR,No,Albatros,Lubudi – Grand Katanga,Outsourced

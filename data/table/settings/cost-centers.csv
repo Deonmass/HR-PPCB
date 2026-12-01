@@ -1,0 +1,52 @@
+﻿id,code,name,departmentId,active
+cc-dl5110,DL5110,Lubudi team,dept-administration,true
+cc-dl9411,DL9411,Lubudi Regional Manager,dept-administration,true
+cc-kc6110,KC6110,Sales General,dept-sales-logistics,true
+cc-kc6111,KC6111,Central Region,dept-sales-logistics,true
+cc-kc6112,KC6112,Northern Region,dept-sales-logistics,true
+cc-kc6113,KC6113,Southern Region,dept-sales-logistics,true
+cc-kc6210,KC6210,Marketing General,dept-sales-logistics,true
+cc-kc6310,KC6310,Customer Excellence Center General,dept-sales-logistics,true
+cc-kc6312,KC6312,Customer Demand- Supply Management,dept-sales-logistics,true
+cc-kc8410,KC8410,Finance & IT General,dept-finance,true
+cc-kc8411,KC8411,Finance,dept-finance,true
+cc-kc8412,KC8412,HQ Finance Controler,dept-finance,true
+cc-kc8413,KC8413,Tax,dept-finance,true
+cc-kc8414,KC8414,IT,dept-finance,true
+cc-kc8710,KC8710,HR Admin General,dept-human-resources,true
+cc-kc8711,KC8711,HR Administration,dept-human-resources,true
+cc-kc8712,KC8712,Corporate HR,dept-human-resources,true
+cc-kc8810,KC8810,Supply Chain General,dept-supply-chain,true
+cc-kc8811,KC8811,Logistics - Inbound & Depot,dept-supply-chain,true
+cc-kc8812,KC8812,Logistics-Outbound,dept-supply-chain,true
+cc-kc8813,KC8813,Procurement,dept-supply-chain,true
+cc-kc9111,KC9111,Compliance Office,dept-legal,true
+cc-kc9114,KC9114,Internal Audit,dept-audit,true
+cc-kc9211,KC9211,Managing Director,dept-administration,true
+cc-kc9212,KC9212,Assistant to MD,dept-administration,true
+cc-kc9214,KC9214,Performance Manager,dept-administration,true
+cc-kc9215,KC9215,Legal,dept-legal,true
+cc-km4321,KM4321,Raw Milling,dept-production,true
+cc-km4421,KM4421,Burning,dept-production,true
+cc-km4510,KM4510,F M General,dept-production,true
+cc-km4610,KM4610,Bagging General,dept-packaging-and-logistics,true
+cc-km5110,KM5110,Production General,dept-production,true
+cc-km5310,KM5310,Engineering General,dept-engineering,true
+cc-km5311,KM5311,Mechanical W/S,dept-engineering,true
+cc-km5314,KM5314,Estates & Civil W/S,dept-engineering,true
+cc-km5317,KM5317,Garage,dept-engineering,true
+cc-km5410,KM5410,Admin General,dept-administration,true
+cc-km5412,KM5412,Warehouses Plant,dept-supply-chain,true
+cc-km5413,KM5413,HR Admin Plant,dept-human-resources,true
+cc-km5416,KM5416,CEC Plant - Cost Centres,dept-sales-logistics,true
+cc-km5510,KM5510,Laboratory,dept-quality-assurance,true
+cc-km5631,KM5631,Village,dept-human-resources,true
+cc-km5711,KM5711,Risk Management,dept-risk-environment,true
+cc-km5721,KM5721,Occupational health,dept-risk-environment,true
+cc-km5811,KM5811,Environmental Management,dept-risk-environment,true
+cc-km5910,KM5910,Optimization,dept-production,true
+cc-km8910-project-management,KM8910 Project Management,KM8910 Project Management,dept-administration,true
+cc-km8920-im-systems,KM8920 IM  Systems,KM8920 IM  Systems,dept-administration,true
+cc-kq1010,KQ1010,Drilling & Blasting,dept-mining,true
+cc-kq1023,KQ1023,Hauling,dept-mining,true
+cc-kq1910,KQ1910,Mining General,dept-mining,true

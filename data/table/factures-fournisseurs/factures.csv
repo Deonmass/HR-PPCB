@@ -1,0 +1,829 @@
+﻿id,date,societe,facture,montant,echeance,pr,datePr,po,datePo,grn,dateGrn,payment,datePym,commentaire,statut,statutLabel
+fac-1361,16/12/2025,SATGURU,DRC/25/INV/024577,580,,11164461/ Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1362,16/12/2025,SATGURU,DRC/25/INV/024870,2700,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1363,16/12/2025,SATGURU,DRC/25/INV/032214,1240,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1364,25/06/2026,SATGURU,DRC/25/INV/033265,3268,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1365,02/12/2025,SATGURU,DRC/25/INV/037971,1896,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1366,05/12/2025,SATGURU,DRC/25/INV/038450,131.5,,11162391/Voucher,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1367,06/12/2025,SATGURU,DRC/25/INV/038628,128,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1368,06/12/2025,SATGURU,DRC/25/INV/038629,130,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1369,06/12/2025,SATGURU,DRC/25/INV/038630,300,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1370,06/12/2025,SATGURU,DRC/25/INV/038631,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1371,06/12/2025,SATGURU,DRC/25/INV/038632,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1372,06/12/2025,SATGURU,DRC/25/INV/038634,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1373,06/12/2025,SATGURU,DRC/25/INV/038635,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1374,06/12/2025,SATGURU,DRC/25/INV/038636,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1375,06/12/2025,SATGURU,DRC/25/INV/038643,705.61,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1376,06/12/2025,SATGURU,DRC/25/INV/038644,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1377,06/12/2025,SATGURU,DRC/25/INV/038645,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1378,06/12/2025,SATGURU,DRC/25/INV/038646,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1379,06/12/2025,SATGURU,DRC/25/INV/038647,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1380,07/12/2025,SATGURU,DRC/25/INV/038639,122,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1381,07/12/2025,SATGURU,DRC/25/INV/038640,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1382,30/11/2025,SATGURU,DRC/25/INV/039554,225,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1383,11/12/2025,SATGURU,DRC/25/GINV/001772,440,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1384,11/12/2025,SATGURU,DRC/25/INV/039395,10,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1385,11/12/2025,SATGURU,DRC/25/INV/039397,30,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1386,11/12/2025,SATGURU,DRC/25/INV/039400,120,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1387,11/12/2025,SATGURU,DRC/25/INV/039402,80,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1388,12/12/2025,SATGURU,DRC/25/INV/039526,185,,11164462/Voucher/11141083,,,,,,PAID,,Facture payée.,paid,paid
+fac-1389,12/12/2025,SATGURU,DRC/25/INV/039548,50,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1390,12/12/2025,SATGURU,DRC/25/INV/039555,110,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1391,13/12/2025,SATGURU,DRC/25/INV/039661,1609,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1392,13/12/2025,SATGURU,DRC/25/INV/039663,60,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-1393,13/12/2025,SATGURU,DRC/25/INV/039664,40,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1394,13/12/2025,SATGURU,DRC/25/INV/039667,50,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1395,13/12/2025,SATGURU,DRC/25/INV/039706,155,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1396,13/12/2025,SATGURU,DRC/25/INV/039707,1080,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1397,13/12/2025,SATGURU,DRC/25/INV/039708,2240,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1398,13/12/2025,SATGURU,DRC/25/INV/039709,155,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1399,14/12/2025,SATGURU,DRC/25/GINV/001773,1001,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1400,14/12/2025,SATGURU,DRC/25/INV/039685,10,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1401,14/12/2025,SATGURU,DRC/25/INV/039698,60,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1402,14/12/2025,SATGURU,DRC/25/INV/039700,80,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1403,15/12/2025,SATGURU,DRC/25/INV/039869,60,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1404,15/12/2025,SATGURU,DRC/25/INV/039876,49,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1405,15/12/2025,SATGURU,DRC/25/INV/039897,60,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1406,15/12/2025,SATGURU,DRC/25/INV/039898,10,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1407,16/12/2025,SATGURU,DRC/25/INV/039997,155,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1408,16/12/2025,SATGURU,DRC/25/INV/039998,155,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1409,18/12/2025,SATGURU,DRC/25/INV/040278,160,,11141083,,4500803232,,,,PAID,,Facture payée.,paid,paid
+fac-1410,18/12/2025,SATGURU,DRC/25/INV/040279,345,,11141083,,4500803542,,,,PAID,,Facture payée.,paid,paid
+fac-1411,20/12/2025,SATGURU,DRC/25/INV/040462,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1412,20/12/2025,SATGURU,DRC/25/INV/040463,130,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1413,20/12/2025,SATGURU,DRC/25/INV/040464,395,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1414,20/12/2025,SATGURU,DRC/25/INV/040465,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1415,20/12/2025,SATGURU,DRC/25/INV/040466,543,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1416,20/12/2025,SATGURU,DRC/25/INV/040467,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1417,20/12/2025,SATGURU,DRC/25/INV/040468,128,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1418,20/12/2025,SATGURU,DRC/25/INV/040469,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1419,20/12/2025,SATGURU,DRC/25/INV/040470,300,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1420,20/12/2025,SATGURU,DRC/25/INV/040471,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1421,20/12/2025,SATGURU,DRC/25/INV/040472,300,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1422,20/12/2025,SATGURU,DRC/25/INV/040474,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1423,20/12/2025,SATGURU,DRC/25/INV/040475,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1424,20/12/2025,SATGURU,DRC/25/INV/040476,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1425,20/12/2025,SATGURU,DRC/25/INV/040477,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1426,24/12/2025,SATGURU,DRC/25/INV/040869,60,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1427,24/12/2025,SATGURU,DRC/25/INV/040870,160,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1428,24/12/2025,SATGURU,DRC/25/INV/040871,70,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1429,24/12/2025,SATGURU,DRC/25/INV/040873,160,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1430,24/12/2025,SATGURU,DRC/25/INV/040881,70,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1431,24/12/2025,SATGURU,DRC/25/INV/040897,330,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1432,24/12/2025,SATGURU,DRC/25/INV/040898,440,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1433,24/12/2025,SATGURU,DRC/25/INV/040900,65,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1434,24/12/2025,SATGURU,DRC/25/INV/040901,60,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1435,24/12/2025,SATGURU,DRC/25/INV/040903,130,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1436,26/12/2025,SATGURU,DRC/25/INV/040965,1360,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1437,29/12/2025,SATGURU,DRC/25/INV/041166,245,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1438,29/12/2025,SATGURU,DRC/25/INV/041167,645,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1439,30/12/2025,SATGURU,DRC/25/INV/041374,1300,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1440,31/12/2025,SATGURU,DRC/25/INV/041453,1300,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1441,31/12/2025,SATGURU,DRC/25/INV/041454,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1442,31/12/2025,SATGURU,DRC/25/INV/041460,100,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1443,31/12/2025,SATGURU,DRC/25/INV/041461,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1444,31/12/2025,SATGURU,DRC/25/INV/041462,200,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1445,31/12/2025,SATGURU,DRC/25/INV/041511,125,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1446,31/12/2025,SATGURU,DRC/25/INV/041512,125,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1447,31/12/2025,SATGURU,DRC/25/INV/041513,10,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1448,31/12/2025,SATGURU,DRC/25/INV/041514,10,,Voucher,,,,,,PAID,,Facture payée.,paid,paid
+fac-1449,10/01/2026,SATGURU,DRC/26/INV/000638,10,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1450,12/01/2026,SATGURU,DRC/26/INV/000810,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1451,12/01/2026,SATGURU,DRC/26/INV/000811,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1452,12/01/2026,SATGURU,DRC/26/INV/000812,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1453,12/01/2026,SATGURU,DRC/26/INV/000813,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1454,12/01/2026,SATGURU,DRC/26/INV/000814,220,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1455,12/01/2026,SATGURU,DRC/26/INV/000815,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1456,12/01/2026,SATGURU,DRC/26/INV/000816,200,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1457,12/01/2026,SATGURU,DRC/26/INV/000817,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1458,12/01/2026,SATGURU,DRC/26/INV/000818,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1459,12/01/2026,SATGURU,DRC/26/INV/000821,155,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1460,12/01/2026,SATGURU,DRC/26/INV/000824,300,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1461,12/01/2026,SATGURU,DRC/26/INV/000825,128,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1462,12/01/2026,SATGURU,DRC/26/INV/000830,200,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1463,12/01/2026,SATGURU,DRC/26/INV/000832,400,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1464,19/01/2026,SATGURU,DRC/26/INV/001489,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1465,31/12/2025,SATGURU,DRC/25/INV/041565,550,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1466,31/12/2025,SATGURU,DRC/25/INV/041569,750,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1467,31/12/2025,SATGURU,DRC/25/INV/041552,125,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1468,31/12/2025,SATGURU,DRC/25/INV/041555,150,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1469,20/01/2026,SATGURU,DRC/26/INV/001681,120,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1470,20/01/2026,SATGURU,DRC/26/INV/001682,80,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1471,24/01/2026,SATGURU,DRC/26/INV/002402,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1472,24/01/2026,SATGURU,DRC/26/INV/002403,437,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1473,26/01/2026,SATGURU,DRC/26/INV/002566,300,,11155430,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1474,28/01/2026,SATGURU,DRC/26/INV/002785,60,,11155430,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1475,29/01/2026,SATGURU,DRC/26/INV/002996,200,,11155430,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1476,29/01/2026,SATGURU,DRC/26/INV/002997,200,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1477,29/01/2026,SATGURU,DRC/26/INV/002998,100,,11155433,,4500814083,,,,PAID,,Facture payée.,paid,paid
+fac-1478,29/01/2026,SATGURU,DRC/26/INV/003000,100,,11155433,,4500814083,,,,PAID,,Facture payée.,paid,paid
+fac-1479,29/01/2026,SATGURU,DRC/26/INV/003001,100,,11155433,,4500814085,,,,PAID,,Facture payée.,paid,paid
+fac-1480,29/01/2026,SATGURU,DRC/26/INV/003002,100,,11155433,,4500814085,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1481,29/01/2026,SATGURU,DRC/26/INV/003003,220,,11155433,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1482,29/01/2026,SATGURU,DRC/26/INV/003004,126,,11155433,,4500814085,,,,PAID,,Facture payée.,paid,paid
+fac-1483,29/01/2026,SATGURU,DRC/26/INV/003005,600,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1484,29/01/2026,SATGURU,DRC/26/INV/003006,600,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1485,30/01/2026,SATGURU,DRC/26/INV/002829,212,,11155430,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1486,30/01/2026,SATGURU,DRC/26/INV/003087,785,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1487,30/01/2026,SATGURU,DRC/26/INV/003100,130,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1488,30/01/2026,SATGURU,DRC/26/INV/003106,100,,11155433,,4500814085,,,,PAID,,Facture payée.,paid,paid
+fac-1489,31/01/2026,SATGURU,DRC/26/INV/003347,40,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1490,31/01/2026,SATGURU,DRC/26/INV/003348,230,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1491,31/01/2026,SATGURU,DRC/26/INV/003349,120,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1492,31/01/2026,SATGURU,DRC/26/INV/003350,30,,11155433,,4500814085,,,,PAID,,Facture payée.,paid,paid
+fac-1493,31/01/2026,SATGURU,DRC/26/INV/003370,900,,11155433,,4500814083,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1494,06/02/2026,SATGURU,DRC/26/INV/004542,197,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1495,07/02/2026,SATGURU,DRC/26/INV/004544,1400,,11155434,,4500810687,,,,PAID,,Facture payée.,paid,paid
+fac-1496,08/02/2026,SATGURU,DRC/26/INV/004468,100,,11155434,,4500810687,,,,PAID,,Facture payée.,paid,paid
+fac-1497,08/02/2026,SATGURU,DRC/26/INV/004469,80,,11155434,,4500810687,,,,PAID,,Facture payée.,paid,paid
+fac-1498,08/02/2026,SATGURU,DRC/26/INV/004470,60,,11155434,,4500810687,,,,PAID,,Facture payée.,paid,paid
+fac-1499,09/02/2026,SATGURU,DRC/26/INV/004487,50,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1500,09/02/2026,SATGURU,DRC/26/INV/004489,60,,11155434,,4500814236,,,,PAID,,Facture payée.,paid,paid
+fac-1501,10/02/2026,SATGURU,DRC/26/INV/004503,60,,11155434,,4500810687,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1502,10/02/2026,SATGURU,DRC/26/INV/004513,60,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1503,13/02/2026,SATGURU,DRC/26/INV/004808,502,,11155434,,4500810687,,,,PAID,,Facture payée.,paid,paid
+fac-1504,13/02/2026,SATGURU,DRC/26/INV/004812,360,,11155434,,4500810687,,,,PAID,,Facture payée.,paid,paid
+fac-1505,16/02/2026,SATGURU,DRC/26/INV/005242,50,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1506,16/02/2026,SATGURU,DRC/26/INV/005247,190,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1507,16/02/2026,SATGURU,DRC/26/INV/005270,310,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1508,16/02/2026,SATGURU,DRC/26/INV/005271,200,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1509,17/02/2026,SATGURU,DRC/26/INV/005279,315,,11155434,,,,,,PAID,,Facture payée.,paid,paid
+fac-1510,17/02/2026,SATGURU,DRC/26/INV/005280,315,,11155434,,4500810687,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1511,17/02/2026,SATGURU,DRC/26/INV/005285,100,,11155434,,4500814236,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1512,19/02/2026,SATGURU,DRC/26/INV/005569,100,,11157925,,4500813632,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1513,24/02/2026,SATGURU,DRC/26/INV/005607,1090,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1514,24/02/2026,SATGURU,DRC/26/INV/006070,245,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1515,27/02/2026,SATGURU,DRC/26/INV/006401,80,,11157927,,4500813632,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1516,28/02/2026,SATGURU,DRC/26/INV/006552,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1517,28/02/2026,SATGURU,DRC/26/INV/006554,70,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1518,03/03/2026,SATGURU,DRC/26/INV/006495,1090,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1519,04/03/2026,SATGURU,DRC/26/INV/006779,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1520,04/03/2026,SATGURU,DRC/26/INV/006798,1165,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1521,05/03/2026,SATGURU,DRC/26/INV/006732,1610,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1522,06/03/2026,SATGURU,DRC/26/INV/006914,498,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1523,09/03/2026,SATGURU,DRC/26/INV/007012,2870,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1524,09/03/2026,SATGURU,DRC/26/INV/007018,175,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1525,06/03/2026,SATGURU,DRC/26/INV/007108,155,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1526,06/03/2026,SATGURU,DRC/26/INV/007109,155,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1527,06/03/2026,SATGURU,DRC/26/INV/007163,60,,11161685,,4500816021,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1528,09/03/2026,SATGURU,DRC/26/INV/007378,765,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1529,10/03/2026,SATGURU,DRC/26/INV/007270,690,,11161685,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1530,10/03/2026,SATGURU,DRC/26/INV/007458,50,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1531,10/03/2026,SATGURU,DRC/26/INV/007459,160,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1532,11/03/2026,SATGURU,DRC/26/INV/007405,165,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1533,11/03/2026,SATGURU,DRC/26/INV/007406,465,,11161685,,4500816209,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1534,11/03/2026,SATGURU,DRC/26/GINV/000383,2520,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1535,11/03/2026,SATGURU,DRC/26/INV/007415,235,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1536,11/03/2026,SATGURU,DRC/26/INV/007416,595,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1537,11/03/2026,SATGURU,DRC/26/INV/007417,1395,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1538,11/03/2026,SATGURU,DRC/26/INV/007613,85,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1539,12/03/2026,SATGURU,DRC/26/INV/007529,465,,11161685,,4500816021,,,,PAID,,Facture payée.,paid,paid
+fac-1540,12/03/2026,SATGURU,DRC/26/INV/007533,490,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1541,12/03/2026,SATGURU,DRC/26/INV/007728,50,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1542,12/03/2026,SATGURU,DRC/26/INV/007729,65,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1543,13/03/2026,SATGURU,DRC/26/INV/007766,65,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1544,14/03/2026,SATGURU,DRC/26/INV/007703,435,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1545,14/03/2026,SATGURU,DRC/26/INV/007855,55,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1546,16/03/2026,SATGURU,DRC/26/INV/007919,498,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1547,16/03/2026,SATGURU,DRC/26/INV/007920,360,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1548,17/03/2026,SATGURU,DRC/26/GINV/000384,530,,11161685,,4500816209,,,,PAID,,Facture payée.,paid,paid
+fac-1549,17/03/2026,SATGURU,DRC/26/INV/008000,100,,11161685,,4500816021,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1550,17/03/2026,SATGURU,DRC/26/INV/008001,395.36,,11161685,,4500816021,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1551,17/03/2026,SATGURU,DRC/26/INV/008002,491.76,,11161685,,4500816021,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1552,17/03/2026,SATGURU,DRC/26/INV/008003,494.05,,11162387,,4500815747,,,,PAID,,Facture payée.,paid,paid
+fac-1553,17/03/2026,SATGURU,DRC/26/INV/008004,431.29,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1554,17/03/2026,SATGURU,DRC/26/INV/008005,472.46,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1555,17/03/2026,SATGURU,DRC/26/INV/008006,474.06,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1556,17/03/2026,SATGURU,DRC/26/INV/008007,414.52,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1557,18/03/2026,SATGURU,DRC/26/INV/008034,840,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1558,18/03/2026,SATGURU,DRC/26/INV/008035,465,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1559,18/03/2026,SATGURU,DRC/26/INV/008186,105,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1560,18/03/2026,SATGURU,DRC/26/INV/008194,465.49,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1561,18/03/2026,SATGURU,DRC/26/INV/008195,494.49,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1562,19/03/2026,SATGURU,DRC/26/GINV/000385,4294,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1563,20/03/2026,SATGURU,DRC/26/INV/008263,984,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1564,21/03/2026,SATGURU,DRC/26/INV/008489,400,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1565,21/03/2026,SATGURU,DRC/26/INV/008494,50,,11162387,,4500815747,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1566,22/03/2026,SATGURU,DRC/26/INV/008353,245,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1567,22/03/2026,SATGURU,DRC/26/INV/008473,70,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1568,22/03/2026,SATGURU,DRC/26/INV/008474,10,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1569,22/03/2026,SATGURU,DRC/26/INV/008475,60,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1570,22/03/2026,SATGURU,DRC/26/INV/008476,30,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1571,22/03/2026,SATGURU,DRC/26/INV/008477,70,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1572,22/03/2026,SATGURU,DRC/26/INV/008478,70,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1573,22/03/2026,SATGURU,DRC/26/INV/008479,70,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1574,22/03/2026,SATGURU,DRC/26/INV/008480,90,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1575,22/03/2026,SATGURU,DRC/26/INV/008481,60,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1576,22/03/2026,SATGURU,DRC/26/INV/008482,60,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1577,22/03/2026,SATGURU,DRC/26/INV/008496,400,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1578,22/03/2026,SATGURU,DRC/26/INV/008501,200,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1579,22/03/2026,SATGURU,DRC/26/INV/008502,100,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1580,22/03/2026,SATGURU,DRC/26/INV/008503,100,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1581,22/03/2026,SATGURU,DRC/26/INV/008504,100,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1582,23/03/2026,SATGURU,DRC/26/INV/008507,185,,11162387,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1583,23/03/2026,SATGURU,DRC/26/INV/008523,770,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1584,23/03/2026,SATGURU,DRC/26/INV/008524,200,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1585,23/03/2026,SATGURU,DRC/26/INV/008582,1160,,,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1586,23/03/2026,SATGURU,DRC/26/INV/008586,105,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1587,23/03/2026,SATGURU,DRC/26/GINV/000386,1090,,11161685,,4500816209,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1588,23/03/2026,SATGURU,DRC/26/GINV/000387,800,,11161685,,4500816209,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1589,23/03/2026,SATGURU,DRC/26/INV/008759,200,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1590,24/03/2026,SATGURU,DRC/26/INV/008976,300,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-1591,25/03/2026,SATGURU,DRC/26/INV/008792,1900,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-1592,25/03/2026,SATGURU,DRC/26/INV/009076,1820,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1593,25/03/2026,SATGURU,DRC/26/INV/009077,900,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1594,26/03/2026,SATGURU,DRC/26/INV/009081,75,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1595,26/03/2026,SATGURU,DRC/26/INV/009094,305.73,,11162391,,4500816391,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1596,26/03/2026,SATGURU,DRC/26/INV/009103,200,,11162391,,4500816391,,,,PAID,,Facture payée.,paid,paid
+fac-1597,26/03/2026,SATGURU,DRC/26/INV/009110,440,,11162391,,4500816391,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1598,27/03/2026,SATGURU,DRC/26/INV/008926,5570,,11162391,,4500816391,,,,PAID,,Facture payée.,paid,paid
+fac-1599,27/03/2026,SATGURU,DRC/26/INV/008927,765,,11162391,,4500816391,,,,PAID,,Facture payée.,paid,paid
+fac-1600,27/03/2026,SATGURU,DRC/26/INV/009254,380,,11162391,,4500816391,,,,PAID,,Facture payée.,paid,paid
+fac-1601,28/03/2026,SATGURU,DRC/26/INV/009325,280,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1602,28/03/2026,SATGURU,DRC/26/INV/009326,700,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1603,29/03/2026,SATGURU,DRC/26/INV/009272,415,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1604,29/03/2026,SATGURU,DRC/26/INV/009273,105,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1605,29/03/2026,SATGURU,DRC/26/INV/009274,105,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1606,29/03/2026,SATGURU,DRC/26/INV/009293,130,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1607,29/03/2026,SATGURU,DRC/26/INV/009294,60,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1608,29/03/2026,SATGURU,DRC/26/INV/009295,140,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1609,29/03/2026,SATGURU,DRC/26/INV/009296,60,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1610,29/03/2026,SATGURU,DRC/26/INV/009297,60,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1611,29/03/2026,SATGURU,DRC/26/INV/009298,70,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1612,29/03/2026,SATGURU,DRC/26/INV/009299,110,,11162391,,4500816160,,,,PAID,,Facture payée.,paid,paid
+fac-1613,29/03/2026,SATGURU,DRC/26/INV/009300,60,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1614,29/03/2026,SATGURU,DRC/26/INV/009301,60,,11162391,,4500816160,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1615,31/03/2026,SATGURU,DRC/26/INV/009526,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1616,31/03/2026,SATGURU,DRC/26/INV/009527,60,,11164462,,4500819442,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1617,31/03/2026,SATGURU,DRC/26/INV/009528,55,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1618,31/03/2026,SATGURU,DRC/26/INV/009529,55,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1619,31/03/2026,SATGURU,DRC/26/INV/009530,55,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1620,31/03/2026,SATGURU,DRC/26/INV/009531,55,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1621,31/03/2026,SATGURU,DRC/26/INV/009532,55,,11164462,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1622,31/03/2026,SATGURU,DRC/26/GINV/000404,1400,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1623,31/03/2026,SATGURU,DRC/26/GINV/000405,1410,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1624,01/04/2026,SATGURU,DRC/26/GINV/000406,570,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1625,02/04/2026,SATGURU,DRC/26/INV/009448,1565,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1626,02/04/2026,SATGURU,DRC/26/INV/009450,4695,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1627,02/04/2026,SATGURU,DRC/26/INV/009681,310,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1628,02/04/2026,SATGURU,DRC/26/INV/009682,5940,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1629,03/04/2026,SATGURU,DRC/26/INV/009587,1388,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1630,03/04/2026,SATGURU,DRC/26/INV/009588,2885,,11164462,,4500819442,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1631,03/04/2026,SATGURU,DRC/26/INV/009808,80,,11164461,,,,,,PAID,,Facture payée.,paid,paid
+fac-1632,03/04/2026,SATGURU,DRC/26/INV/009809,240,,11164461,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1633,03/04/2026,SATGURU,DRC/26/INV/009810,60,,11164461,,,,,,PAID,,Facture payée.,paid,paid
+fac-1634,03/04/2026,SATGURU,DRC/26/INV/009811,70,,11164461,,,,,,PAID,,Facture payée.,paid,paid
+fac-1635,03/04/2026,SATGURU,DRC/26/INV/009827,383.88,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1636,03/04/2026,SATGURU,DRC/26/INV/009833,100,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1637,03/04/2026,SATGURU,DRC/26/INV/009834,100,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1638,04/04/2026,SATGURU,DRC/26/INV/009878,620,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1639,04/04/2026,SATGURU,DRC/26/INV/009879,310,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1640,04/04/2026,SATGURU,DRC/26/INV/009880,300,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1641,04/04/2026,SATGURU,DRC/26/INV/009881,100,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1642,05/04/2026,SATGURU,DRC/26/INV/009771,1998,,11164462,,4500816418,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1643,07/04/2026,SATGURU,DRC/26/INV/009947,210,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1644,07/04/2026,SATGURU,DRC/26/INV/009951,800,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1645,07/04/2026,SATGURU,DRC/26/INV/010015,2265,,11164461,,4500815724,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1646,07/04/2026,SATGURU,DRC/26/INV/010035,840,,11164461,,4500815729,,,,PAID,,Facture payée.,paid,paid
+fac-1647,08/04/2026,SATGURU,DRC/26/INV/010053,698,,11164461,,4500815729,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1648,08/04/2026,SATGURU,DRC/26/INV/010264,60,,11164461,,4500815729,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1649,11/04/2026,SATGURU,DRC/26/GINV/000416,2460,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1650,11/04/2026,SATGURU,DRC/26/INV/010580,1150,,11164461,,4500815729,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1651,11/04/2026,SATGURU,DRC/26/INV/010586,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1652,11/04/2026,SATGURU,DRC/26/INV/010587,60,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-1653,11/04/2026,SATGURU,DRC/26/INV/010589,70,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-1654,11/04/2026,SATGURU,DRC/26/INV/010590,60,,11164461,,4500815729,,,,PAID,,Facture payée.,paid,paid
+fac-1655,11/04/2026,SATGURU,DRC/26/INV/010592,70,,11164461,,4500815729,,,,PAID,,Facture payée.,paid,paid
+fac-1656,11/04/2026,SATGURU,DRC/26/INV/010619,60,,11164461,,4500815729,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1657,11/04/2026,SATGURU,DRC/26/INV/010621,1350,,11164461,,4500815729,,,,PAID,,Facture payée.,paid,paid
+fac-1658,18/03/2026,SATGURU,DRC/26/INV/010419,428,,11170862,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1659,31/03/2026,SATGURU,DRC/26/INV/011224,2700,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1660,31/03/2026,SATGURU,DRC/26/INV/011225,150,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1661,31/03/2026,SATGURU,DRC/26/INV/011226,150,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1662,31/03/2026,SATGURU,DRC/26/INV/011227,150,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1663,31/03/2026,SATGURU,DRC/26/INV/012646,270,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1664,31/03/2026,SATGURU,DRC/26/INV/012647,270,,11176722/11176725,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1665,31/03/2026,SATGURU,DRC/26/INV/012651,1190,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1666,31/03/2026,SATGURU,DRC/26/INV/012653,150,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1667,31/03/2026,SATGURU,DRC/26/INV/012654,150,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1668,31/03/2026,SATGURU,DRC/26/INV/012657,550,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1669,31/03/2026,SATGURU,DRC/26/INV/012847,150,,11176725,,4500823110,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1670,31/03/2026,SATGURU,DRC/26/INV/012848,150,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-1671,31/03/2026,SATGURU,DRC/26/INV/012849,514,,11176725,,4500823110,,,,PAID,,Facture payée.,paid,paid
+fac-1672,13/04/2026,SATGURU,DRC/26/INV/010532,1095,,11170862,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1673,14/04/2026,SATGURU,DRC/26/INV/010744,355,,11170862,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1674,14/04/2026,SATGURU,DRC/26/INV/010890,215,,11170862,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1675,14/04/2026,SATGURU,DRC/26/INV/010919,700,,11170862,,4500818945,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1676,14/04/2026,SATGURU,DRC/26/INV/010921,200,,11170862,,4500818945,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1677,14/04/2026,SATGURU,DRC/26/INV/010923,100,,11170862,,4500818945,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1678,14/04/2026,SATGURU,DRC/26/INV/010924,100,,11170862,,4500818945,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1679,14/04/2026,SATGURU,DRC/26/INV/010925,100,,11170862,,4500818945,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1680,14/04/2026,SATGURU,DRC/26/INV/010936,200,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1681,14/04/2026,SATGURU,DRC/26/INV/010937,200,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1682,15/04/2026,SATGURU,DRC/26/INV/010879,1980,,11170862,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1683,16/04/2026,SATGURU,DRC/26/INV/011046,2240,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1684,16/04/2026,SATGURU,DRC/26/INV/011047,990,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1685,16/04/2026,SATGURU,DRC/26/INV/011185,120,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1686,16/04/2026,SATGURU,DRC/26/INV/011207,70,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1687,16/04/2026,SATGURU,DRC/26/INV/011208,50,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1688,16/04/2026,SATGURU,DRC/26/INV/011215,310,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1689,16/04/2026,SATGURU,DRC/26/INV/011216,155,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1690,16/04/2026,SATGURU,DRC/26/INV/011218,155,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1691,16/04/2026,SATGURU,DRC/26/INV/011219,280,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1692,16/04/2026,SATGURU,DRC/26/INV/011220,233.92,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1693,16/04/2026,SATGURU,DRC/26/INV/011221,100,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1694,16/04/2026,SATGURU,DRC/26/INV/011222,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1695,16/04/2026,SATGURU,DRC/26/INV/011223,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1696,16/04/2026,SATGURU,DRC/26/INV/011296,380,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1697,17/04/2026,SATGURU,DRC/26/INV/011154,255,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1698,17/04/2026,SATGURU,DRC/26/INV/011530,200,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1699,17/04/2026,SATGURU,DRC/26/INV/011555,95,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1700,18/04/2026,SATGURU,DRC/26/INV/011654,1800,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1701,20/04/2026,SATGURU,DRC/26/INV/011459,495,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1702,20/04/2026,SATGURU,DRC/26/INV/011463,1298,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1703,21/04/2026,SATGURU,DRC/26/INV/011524,435,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1704,21/04/2026,SATGURU,DRC/26/INV/012003,60,,11171670,,4500819199,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1705,21/04/2026,SATGURU,DRC/26/INV/012004,60,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1706,21/04/2026,SATGURU,DRC/26/INV/012005,60,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1707,21/04/2026,SATGURU,DRC/26/INV/012006,60,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1708,22/04/2026,SATGURU,DRC/26/INV/011917,690,,11171670,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1709,24/04/2026,SATGURU,DRC/26/INV/012205,245,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1710,24/04/2026,SATGURU,DRC/26/INV/012265,460,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1711,26/04/2026,SATGURU,DRC/26/INV/012361,600,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1712,26/04/2026,SATGURU,DRC/26/INV/012362,100,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1713,26/04/2026,SATGURU,DRC/26/INV/012363,100,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1714,26/04/2026,SATGURU,DRC/26/INV/012364,100,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1715,26/04/2026,SATGURU,DRC/26/INV/012365,100,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1716,26/04/2026,SATGURU,DRC/26/INV/012366,200,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1717,26/04/2026,SATGURU,DRC/26/INV/012367,167.27,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1718,26/04/2026,SATGURU,DRC/26/INV/012368,167.67,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1719,26/04/2026,SATGURU,DRC/26/INV/012369,200,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1720,26/04/2026,SATGURU,DRC/26/INV/012370,100,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1721,27/04/2026,SATGURU,DRC/26/INV/012371,100,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1722,27/04/2026,SATGURU,DRC/26/INV/012372,800,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1723,27/04/2026,SATGURU,DRC/26/INV/012373,900,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1724,27/04/2026,SATGURU,DRC/26/INV/012374,200,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1725,27/04/2026,SATGURU,DRC/26/INV/012375,200,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1726,27/04/2026,SATGURU,DRC/26/INV/012376,456.48,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1727,27/04/2026,SATGURU,DRC/26/INV/012377,200,,11173592,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1728,27/04/2026,SATGURU,DRC/26/INV/012378,100,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1729,27/04/2026,SATGURU,DRC/26/INV/012379,100,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1730,27/04/2026,SATGURU,DRC/26/INV/012382,100,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1731,27/04/2026,SATGURU,DRC/26/INV/012383,703.22,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1732,27/04/2026,SATGURU,DRC/26/INV/012384,845.82,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1733,27/04/2026,SATGURU,DRC/26/INV/012400,200,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1734,27/04/2026,SATGURU,DRC/26/INV/012401,800,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1735,27/04/2026,SATGURU,DRC/26/INV/012402,100,,11176722/11176725,,4500823112,,,,PAID,,Facture payée.,paid,paid
+fac-1736,27/04/2026,SATGURU,DRC/26/INV/012403,411.31,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1737,27/04/2026,SATGURU,DRC/26/INV/012404,600,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1738,27/04/2026,SATGURU,DRC/26/INV/012405,300,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1739,27/04/2026,SATGURU,DRC/26/INV/012407,678,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1740,27/04/2026,SATGURU,DRC/26/INV/012409,100,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1741,28/04/2026,SATGURU,DRC/26/INV/012559,375,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1742,28/04/2026,SATGURU,DRC/26/INV/012691,565,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1743,29/04/2026,SATGURU,DRC/26/INV/012652,400,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1744,29/04/2026,SATGURU,DRC/26/INV/012655,310,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1745,29/04/2026,SATGURU,DRC/26/INV/012656,150,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1746,29/04/2026,SATGURU,DRC/26/INV/012735,80,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1747,29/04/2026,SATGURU,DRC/26/INV/012736,60,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1748,29/04/2026,SATGURU,DRC/26/INV/012737,60,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1749,29/04/2026,SATGURU,DRC/26/INV/012738,120,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1750,29/04/2026,SATGURU,DRC/26/INV/012739,50,,11176722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1751,29/04/2026,SATGURU,DRC/26/INV/012740,60,,11176722,,,,,,PAID,,Facture payée.,paid,paid
+fac-1752,29/04/2026,SATGURU,DRC/26/INV/012741,60,,11176725,,4500823110,,,,PAID,,Facture payée.,paid,paid
+fac-1753,29/04/2026,SATGURU,DRC/26/INV/012742,80,,11176725,,4500823110,,,,PAID,,Facture payée.,paid,paid
+fac-1754,29/04/2026,SATGURU,DRC/26/INV/012758,119.13,,11176725,,4500823112,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1755,29/04/2026,SATGURU,DRC/26/INV/012759,105,,11176722/11176725,,,,,,PAID,,Facture payée.,paid,paid
+fac-1756,30/04/2026,SATGURU,DRC/26/INV/012917,90,,11176725,,4500823112,,,,PAID,,Facture payée.,paid,paid
+fac-1757,30/04/2026,SATGURU,DRC/26/INV/012918,60,,11176725,,4500823112,,,,PAID,,Facture payée.,paid,paid
+fac-1758,30/04/2026,SATGURU,DRC/26/INV/012919,100,,11176725,,4500823112,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1759,01/05/2026,SATGURU,DRC/26/INV/013077,285,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1760,02/05/2026,SATGURU,DRC/26/INV/013124,465,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1761,02/05/2026,SATGURU,DRC/26/INV/013125,719,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1762,04/05/2026,SATGURU,DRC/26/INV/013262,145,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1763,06/05/2026,SATGURU,DRC/26/INV/013640,120,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1764,06/05/2026,SATGURU,DRC/26/INV/013641,210,,11170861,,4500819221,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1765,06/05/2026,SATGURU,DRC/26/INV/013642,190,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1766,06/05/2026,SATGURU,DRC/26/INV/013658,155,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1767,06/05/2026,SATGURU,DRC/26/INV/013659,2217,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1768,06/05/2026,SATGURU,DRC/26/INV/013660,155,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1769,06/05/2026,SATGURU,DRC/26/INV/013661,155,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1770,06/05/2026,SATGURU,DRC/26/INV/013662,185,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1771,06/05/2026,SATGURU,DRC/26/INV/013741,60,,11170861,,,,,,PAID,,Facture payée.,paid,paid
+fac-1772,08/05/2026,SATGURU,DRC/26/INV/013578,540,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1773,08/05/2026,SATGURU,DRC/26/INV/013582,470,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1774,08/05/2026,SATGURU,DRC/26/INV/013906,540,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1775,08/05/2026,SATGURU,DRC/26/INV/013907,1200,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1776,08/05/2026,SATGURU,DRC/26/INV/013908,840,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1777,08/05/2026,SATGURU,DRC/26/INV/013909,1200,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1778,08/05/2026,SATGURU,DRC/26/INV/013910,640,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1779,09/05/2026,SATGURU,DRC/26/INV/013894,670,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1780,09/05/2026,SATGURU,DRC/26/INV/013911,1024,,11170861,,4500819221,,,,PAID,,Facture payée.,paid,paid
+fac-1781,09/05/2026,SATGURU,DRC/26/INV/013913,155,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1782,10/05/2026,SATGURU,DRC/26/INV/013898,272.8,,11170861,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1783,11/05/2026,SATGURU,DRC/26/INV/014062,40,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1784,14/05/2026,SATGURU,DRC/26/INV/014368,300,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1785,14/05/2026,SATGURU,DRC/26/INV/014369,150,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1786,14/05/2026,SATGURU,DRC/26/INV/014370,1172,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1787,14/05/2026,SATGURU,DRC/26/INV/014374,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1788,16/05/2026,SATGURU,DRC/26/INV/014511,540,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1789,16/05/2026,SATGURU,DRC/26/INV/014715,465,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1790,16/05/2026,SATGURU,DRC/26/INV/014716,465,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1791,30/04/2026,SATGURU,DRC/26/INV/015390,150,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1792,30/04/2026,SATGURU,DRC/26/INV/015399,130,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1793,21/05/2026,SATGURU,DRC/26/INV/015254,110,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1794,21/05/2026,SATGURU,DRC/26/INV/015282,100,,11178428,,4500823107,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1795,21/05/2026,SATGURU,DRC/26/INV/015252,60,,11178428,,4500823434,,,,PAID,,Facture payée.,paid,paid
+fac-1796,21/05/2026,SATGURU,DRC/26/INV/015257,20,,11178428/11185477,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1797,21/05/2026,SATGURU,DRC/26/INV/015274,426,,11178428,,4500823434,,,,PAID,,Facture payée.,paid,paid
+fac-1798,21/05/2026,SATGURU,DRC/26/INV/015280,200,,11178428,,4500823434,,,,PAID,,Facture payée.,paid,paid
+fac-1799,21/05/2026,SATGURU,DRC/26/INV/015255,60,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1800,21/05/2026,SATGURU,DRC/26/INV/015277,100,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1801,21/05/2026,SATGURU,DRC/26/INV/015253,60,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1802,21/05/2026,SATGURU,DRC/26/INV/015281,100,,11178428,,4500823434,,,,PAID,,Facture payée.,paid,paid
+fac-1803,21/05/2026,SATGURU,DRC/26/INV/015251,230,,11178428,,4500823434,,,,PAID,,Facture payée.,paid,paid
+fac-1804,21/05/2026,SATGURU,DRC/26/INV/015256,60,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1805,21/05/2026,SATGURU,DRC/26/INV/015279,100,,11178428,,4500823434,,,,PAID,,Facture payée.,paid,paid
+fac-1806,22/05/2026,SATGURU,DRC/26/INV/015396,400,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1807,22/05/2026,SATGURU,DRC/26/INV/015404,100,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1808,22/05/2026,SATGURU,DRC/26/INV/015394,155,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1809,22/05/2026,SATGURU,DRC/26/INV/015402,300,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1810,22/05/2026,SATGURU,DRC/26/INV/015398,100,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1811,22/05/2026,SATGURU,DRC/26/INV/015395,944,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1812,22/05/2026,SATGURU,DRC/26/INV/015403,100,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1813,22/05/2026,SATGURU,DRC/26/INV/015323,180,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1814,24/05/2026,SATGURU,DRC/26/INV/015442,360,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1815,24/05/2026,SATGURU,DRC/26/INV/015322,170,,11178428,,4500823107,,,,PAID,,Facture payée.,paid,paid
+fac-1816,25/05/2026,SATGURU,DRC/26/INV/015528,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1817,25/05/2026,SATGURU,DRC/26/INV/015533,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1818,25/05/2026,SATGURU,DRC/26/INV/015526,100,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1819,25/05/2026,SATGURU,DRC/26/INV/015531,1777,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1820,25/05/2026,SATGURU,DRC/26/INV/015536,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1821,25/05/2026,SATGURU,DRC/26/INV/015504,105,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1822,25/05/2026,SATGURU,DRC/26/INV/015523,100,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1823,25/05/2026,SATGURU,DRC/26/INV/015529,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1824,25/05/2026,SATGURU,DRC/26/INV/015534,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1825,25/05/2026,SATGURU,DRC/26/INV/015527,300,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1826,25/05/2026,SATGURU,DRC/26/INV/015532,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1827,25/05/2026,SATGURU,DRC/26/INV/015505,105,,11182999,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1828,25/05/2026,SATGURU,DRC/26/INV/015525,1254,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1829,25/05/2026,SATGURU,DRC/26/INV/015530,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1830,25/05/2026,SATGURU,DRC/26/INV/015535,100,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1831,26/05/2026,SATGURU,DRC/26/INV/015811,80,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1832,26/05/2026,SATGURU,DRC/26/INV/015812,50,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1833,27/05/2026,SATGURU,DRC/26/INV/015948,140,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1834,27/05/2026,SATGURU,DRC/26/INV/015714,270,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1835,28/05/2026,SATGURU,DRC/26/INV/016118,60,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1836,28/05/2026,SATGURU,DRC/26/INV/016127,60,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1837,28/05/2026,SATGURU,DRC/26/INV/016123,200,,11185477/11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1838,28/05/2026,SATGURU,DRC/26/INV/016124,50,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1839,28/05/2026,SATGURU,DRC/26/INV/016119,70,,11185476/11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1840,28/05/2026,SATGURU,DRC/26/INV/016126,60,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1841,28/05/2026,SATGURU,DRC/26/INV/016120,60,,11185477/11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1842,29/05/2026,SATGURU,DRC/26/INV/016277,170,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1843,29/05/2026,SATGURU,DRC/26/INV/016082,150,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1844,29/05/2026,SATGURU,DRC/26/INV/016100,150,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1845,29/05/2026,SATGURU,DRC/26/INV/016095,422,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1846,29/05/2026,SATGURU,DRC/26/INV/016275,100,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1847,29/05/2026,SATGURU,DRC/26/INV/016285,100,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1848,29/05/2026,SATGURU,DRC/26/INV/016290,300,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1849,29/05/2026,SATGURU,DRC/26/INV/016102,300,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1850,29/05/2026,SATGURU,DRC/26/INV/016097,320,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1851,29/05/2026,SATGURU,DRC/26/INV/016092,150,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1852,29/05/2026,SATGURU,DRC/26/INV/016273,100,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1853,29/05/2026,SATGURU,DRC/26/INV/016278,1300,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1854,29/05/2026,SATGURU,DRC/26/INV/016081,1400,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1855,29/05/2026,SATGURU,DRC/26/INV/016283,150,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1856,29/05/2026,SATGURU,DRC/26/INV/016288,200,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1857,29/05/2026,SATGURU,DRC/26/INV/016099,170,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1858,29/05/2026,SATGURU,DRC/26/INV/016094,150,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1859,29/05/2026,SATGURU,DRC/26/INV/016276,170,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1860,29/05/2026,SATGURU,DRC/26/INV/016286,131,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1861,29/05/2026,SATGURU,DRC/26/INV/016101,613,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1862,29/05/2026,SATGURU,DRC/26/INV/016096,150,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1863,29/05/2026,SATGURU,DRC/26/INV/016274,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1864,29/05/2026,SATGURU,DRC/26/INV/016279,1300,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1865,29/05/2026,SATGURU,DRC/26/INV/016080,400,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1866,29/05/2026,SATGURU,DRC/26/INV/016284,150,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1867,29/05/2026,SATGURU,DRC/26/INV/016289,232,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1868,29/05/2026,SATGURU,DRC/26/INV/016098,150,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1869,29/05/2026,SATGURU,DRC/26/INV/016093,200,,11185476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1870,30/05/2026,SATGURU,DRC/26/INV/016488,122,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1871,30/05/2026,SATGURU,DRC/26/INV/016486,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1872,30/05/2026,SATGURU,DRC/26/INV/016491,420,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1873,30/05/2026,SATGURU,DRC/26/INV/016489,400,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1874,30/05/2026,SATGURU,DRC/26/INV/016487,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1875,30/05/2026,SATGURU,DRC/26/INV/016490,720,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1876,31/05/2026,SATGURU,DRC/26/INV/016465,70,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1877,31/05/2026,SATGURU,DRC/26/INV/016463,60,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1878,31/05/2026,SATGURU,DRC/26/INV/016461,50,,11185477,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1879,31/05/2026,SATGURU,DRC/26/INV/016466,70,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1880,31/05/2026,SATGURU,DRC/26/INV/016464,100,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1881,31/05/2026,SATGURU,DRC/26/INV/016462,135,,11185477,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1882,01/06/2026,SATGURU,DRC/26/INV/016697,70,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1883,02/06/2026,SATGURU,DRC/26/INV/016485,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1884,03/06/2026,SATGURU,DRC/26/INV/016539,150,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1885,05/06/2026,SATGURU,DRC/26/INV/016888,560,,11185477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1886,03/06/2026,SATGURU,DRC/26/INV/017067,3160,,11178427/11185850,,4500822168,,,,PAID,,Facture payée.,paid,paid
+fac-1887,03/06/2026,SATGURU,DRC/26/INV/017065,3160,,11178427/11185850,,4500822168,,,,PAID,,Facture payée.,paid,paid
+fac-1888,03/06/2026,SATGURU,DRC/26/INV/017066,3160,,11178427/11185850,,4500822168,,,,PAID,,Facture payée.,paid,paid
+fac-1889,04/06/2026,SATGURU,DRC/26/INV/017029,1621,,11178427/11185850,,4500822168,,,,PAID,,Facture payée.,paid,paid
+fac-1890,04/06/2026,SATGURU,DRC/26/INV/017028,653,,11178427/11185850,,4500822168,,,,PAID,,Facture payée.,paid,paid
+fac-1891,05/06/2026,SATGURU,DRC/26/INV/017246,1680,,11178427/11185850,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1892,08/06/2026,SATGURU,DRC/26/INV/017359,80,,11178427/11185850,,4500822168,,,,PAID,,Facture payée.,paid,paid
+fac-1893,08/06/2026,SATGURU,DRC/26/INV/017360,90,,11178427/11185850,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1894,09/06/2026,SATGURU,DRC/26/INV/017524,155,,11178427,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1895,09/06/2026,SATGURU,DRC/26/INV/017522,95,,11178427,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1896,09/06/2026,SATGURU,DRC/26/INV/017525,155,,11178427/11185850,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1897,09/06/2026,SATGURU,DRC/26/INV/017523,550,,11178427/11185850,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1898,10/06/2026,SATGURU,DRC/26/INV/017310,180,,11178427/11185850,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1899,10/06/2026,SATGURU,DRC/26/INV/017300,540,,11178427/11185850,,4500823949,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1900,31/05/2026,SATGURU,DRC/26/INV/017814,100,,11185854,,4500827274/ 4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1901,09/06/2026,SATGURU,DRC/26/INV/018767,550,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1902,09/06/2026,SATGURU,DRC/26/INV/018707,595,,11186101,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1903,11/06/2026,SATGURU,DRC/26/INV/017812,1729,,11185854,,4500827274/4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1904,12/06/2026,SATGURU,DRC/26/INV/018003,125,,11185854,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1905,13/06/2026,SATGURU,DRC/26/INV/018060,540,,11185854,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1906,13/06/2026,SATGURU,DRC/26/INV/018058,1190,,11185854,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1907,13/06/2026,SATGURU,DRC/26/INV/018042,595,,11185854,,4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1908,13/06/2026,SATGURU,DRC/26/INV/018059,295,,11185854,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1909,13/06/2026,SATGURU,DRC/26/INV/018057,1190,,11185854,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1910,15/06/2026,SATGURU,DRC/26/INV/018161,110,,11185854,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1911,15/06/2026,SATGURU,DRC/26/INV/018160,50,,,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1912,18/06/2026,SATGURU,DRC/26/INV/018508,135,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1913,18/06/2026,SATGURU,DRC/26/INV/018522,133.04,,,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1914,18/06/2026,SATGURU,DRC/26/INV/018428,590,,,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1915,18/06/2026,SATGURU,DRC/26/INV/018527,100,,11186101/11185854,,4500827227/4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1916,18/06/2026,SATGURU,DRC/26/INV/018333,4935,,11185854,,4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1917,18/06/2026,SATGURU,DRC/26/INV/018525,100,,11185854,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1918,18/06/2026,SATGURU,DRC/26/INV/018523,1759,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1919,18/06/2026,SATGURU,DRC/26/INV/018528,300,,11186101/11185854,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1920,18/06/2026,SATGURU,DRC/26/INV/018507,980,,,,4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1921,18/06/2026,SATGURU,DRC/26/INV/018521,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1922,18/06/2026,SATGURU,DRC/26/INV/018425,295,,,,4500827274,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1923,18/06/2026,SATGURU,DRC/26/INV/018332,1870,,11185854,,4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1924,18/06/2026,SATGURU,DRC/26/INV/018524,200,,11185854,,4500827273,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1925,18/06/2026,SATGURU,DRC/26/INV/018529,100,,11186101/11185854,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1926,19/06/2026,SATGURU,DRC/26/INV/018633,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1927,19/06/2026,SATGURU,DRC/26/INV/018641,840,,11186101/11185854,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1928,19/06/2026,SATGURU,DRC/26/INV/018634,827.08,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1929,19/06/2026,SATGURU,DRC/26/INV/018605,150,,11186101,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1930,19/06/2026,SATGURU,DRC/26/INV/018632,396.04,,11186101,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1931,19/06/2026,SATGURU,DRC/26/INV/018640,1680,,11186101,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1932,20/06/2026,SATGURU,DRC/26/INV/018872,100,,11186101,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1933,20/06/2026,SATGURU,DRC/26/INV/018790,70,,11186101,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1934,20/06/2026,SATGURU,DRC/26/INV/018877,511,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1935,20/06/2026,SATGURU,DRC/26/INV/018788,60,,11186101,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1936,20/06/2026,SATGURU,DRC/26/INV/018875,100,,11186101,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1937,20/06/2026,SATGURU,DRC/26/INV/018880,310,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1938,20/06/2026,SATGURU,DRC/26/INV/018786,10,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1939,20/06/2026,SATGURU,DRC/26/INV/018873,100,,11186101,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1940,20/06/2026,SATGURU,DRC/26/INV/018878,155,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1941,20/06/2026,SATGURU,DRC/26/INV/018789,60,,11186101,,4500827227,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1942,20/06/2026,SATGURU,DRC/26/INV/018876,200,,11186101,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1943,20/06/2026,SATGURU,DRC/26/INV/018881,1085,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1944,20/06/2026,SATGURU,DRC/26/INV/018787,260,,11186101,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-1945,20/06/2026,SATGURU,DRC/26/INV/018874,100,,11186101,,4500827225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-1946,20/06/2026,SATGURU,DRC/26/INV/018879,155,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1947,22/06/2026,SATGURU,DRC/26/INV/018937,285.26,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1948,22/06/2026,SATGURU,DRC/26/INV/018930,200,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1949,22/06/2026,SATGURU,DRC/26/INV/018935,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1950,22/06/2026,SATGURU,DRC/26/INV/018933,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1951,22/06/2026,SATGURU,DRC/26/INV/018938,200,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1952,22/06/2026,SATGURU,DRC/26/INV/018931,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1953,22/06/2026,SATGURU,DRC/26/INV/018936,391.27,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1954,22/06/2026,SATGURU,DRC/26/INV/018934,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1955,22/06/2026,SATGURU,DRC/26/INV/018932,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1956,23/06/2026,SATGURU,DRC/26/INV/019006,1050,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1957,23/06/2026,SATGURU,DRC/26/INV/018995,1490,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1958,23/06/2026,SATGURU,DRC/26/INV/019010,1722,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1959,23/06/2026,SATGURU,DRC/26/INV/019020,200,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1960,23/06/2026,SATGURU,DRC/26/INV/019025,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1961,23/06/2026,SATGURU,DRC/26/INV/019019,520,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1962,23/06/2026,SATGURU,DRC/26/INV/019007,423.39,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1963,23/06/2026,SATGURU,DRC/26/INV/019023,125.61,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1964,23/06/2026,SATGURU,DRC/26/INV/019028,150,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1965,23/06/2026,SATGURU,DRC/26/INV/018996,1490,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1966,23/06/2026,SATGURU,DRC/26/INV/019015,838,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1967,23/06/2026,SATGURU,DRC/26/INV/019026,146,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1968,23/06/2026,SATGURU,DRC/26/INV/019027,300,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1969,23/06/2026,SATGURU,DRC/26/INV/019008,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1970,23/06/2026,SATGURU,DRC/26/INV/019024,136,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1971,23/06/2026,SATGURU,DRC/26/INV/018997,1490,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1972,23/06/2026,SATGURU,DRC/26/INV/019016,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1973,23/06/2026,SATGURU,DRC/26/INV/019022,100,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1974,24/06/2026,SATGURU,DRC/26/INV/019228,210,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1975,25/06/2026,SATGURU,DRC/26/INV/019318,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1976,25/06/2026,SATGURU,DRC/26/INV/019324,260,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1977,25/06/2026,SATGURU,DRC/26/INV/019667,740,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1978,25/06/2026,SATGURU,DRC/26/INV/019322,70,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1979,25/06/2026,SATGURU,DRC/26/INV/019256,280,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1980,25/06/2026,SATGURU,DRC/26/INV/019319,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1981,25/06/2026,SATGURU,DRC/26/INV/019666,740,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1982,25/06/2026,SATGURU,DRC/26/INV/019320,160,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1983,25/06/2026,SATGURU,DRC/26/INV/019255,280,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1984,28/06/2026,SATGURU,DRC/26/INV/019650,70,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1985,28/06/2026,SATGURU,DRC/26/INV/019649,80,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1986,30/06/2026,SATGURU,DRC/26/INV/020109,260,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1987,30/06/2026,SATGURU,DRC/26/INV/020105,190,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1988,30/06/2026,SATGURU,DRC/26/INV/019677,290,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1989,30/06/2026,SATGURU,DRC/26/INV/020103,15,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1990,30/06/2026,SATGURU,DRC/26/INV/020110,90,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1991,30/06/2026,SATGURU,DRC/26/INV/020104,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1992,30/06/2026,SATGURU,DRC/26/INV/020111,285,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1993,30/06/2026,SATGURU,DRC/26/INV/020102,60,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1994,01/07/2026,SATGURU,DRC/26/INV/019920,366,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1995,01/07/2026,SATGURU,DRC/26/INV/019919,310,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1996,02/07/2026,SATGURU,DRC/26/INV/020130,1200,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-1997,09/05/2026,BLUE BERRY,A10,95,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-1998,11/05/2026,BLUE BERRY,A11,630,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-1999,14/05/2026,BLUE BERRY,A12,460,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-2000,15/05/2026,BLUE BERRY,A13,3000,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-2001,16/05/2026,BLUE BERRY,A14,5730,,11180912,,4500823956,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2002,17/05/2026,BLUE BERRY,A15,850,,11180912,,4500823956,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2003,17/05/2026,BLUE BERRY,A16,960,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-2004,18/05/2026,BLUE BERRY,A17,540,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-2005,22/05/2026,BLUE BERRY,A18,245,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-2006,25/05/2026,BLUE BERRY,A19,1420,,11180912,,4500823956,,,,PAID,,Facture payée.,paid,paid
+fac-2007,29/05/2026,BLUE BERRY,A20,3794,,11180912/11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2008,29/05/2026,BLUE BERRY,A21,7836,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2009,29/05/2026,BLUE BERRY,A22,3272,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2010,30/05/2026,BLUE BERRY,A23,2208,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2011,01/06/2026,BLUE BERRY,A24,300,,11180916,,4500823960,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2012,03/06/2026,BLUE BERRY,A25,3994,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2013,03/06/2026,BLUE BERRY,A26,1698,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2014,04/06/2026,BLUE BERRY,A27,294,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2015,05/06/2026,BLUE BERRY,A28,2565,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2016,06/06/2026,BLUE BERRY,A29,896,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2017,10/06/2026,BLUE BERRY,A30,780,,11180916,,4500823959,,,,PAID,,Facture payée.,paid,paid
+fac-2018,16/06/2026,BLUE BERRY,A31,876,,11180916,,4500823959,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2019,17/06/2026,BLUE BERRY,A32,219,,,,,,,,PAID,,Facture payée.,paid,paid
+fac-2020,17/06/2026,BLUE BERRY,A33,1212,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2021,17/06/2026,BLUE BERRY,A34,680,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2022,21/06/2026,BLUE BERRY,A35,292,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2023,24/06/2026,BLUE BERRY,A36,230,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2024,26/06/2026,BLUE BERRY,A37,294,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2025,11/07/2026,BLUE BERRY,A38,1402,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2026,11/07/2026,BLUE BERRY,A39,796,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2027,19/07/2026,BLUE BERRY,A40,4907,,11185761,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2028,04/11/2025,CITY BOND,INV NO - 3245,290,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2029,23/12/2025,CITY BOND,INV NO - 1000A,400,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2030,23/12/2025,CITY BOND,INV NO - 1000B,1200,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2031,14/01/2026,CITY BOND,INV NO - 10416,1024,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2032,22/01/2026,CITY BOND,INV NO - 10531,180,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2033,25/01/2026,CITY BOND,INV NO - 10582,600,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2034,25/01/2026,CITY BOND,INV NO - 10583,285,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2035,28/01/2026,CITY BOND,INV NO - 10614,160,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2036,29/01/2026,CITY BOND,INV NO - 10653,3853,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2037,17/02/2026,CITY BOND,INV NO - 1056A,986,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2038,23/02/2026,CITY BOND,INV NO - 11045,566,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2039,10/03/2026,CITY BOND,INV NO - 11248,594,,,,,,,,,,Reçue — en attente du PR.,unpaid,unpaid
+fac-2040,19/03/2026,CITY BOND,INV NO - 11386,180,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2041,25/06/2026,CITY BOND,INV NO - 12798,7420,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2042,26/06/2026,CITY BOND,INV NO - 12803,510,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2043,26/06/2026,CITY BOND,INV NO - 12808,300,,11181604,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2044,27/06/2026,CITY BOND,INV NO - 12820,230,,11183958,,4500827229,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2045,03/07/2026,CITY BOND,INV NO - 12907,9420,,11183958,,4500827230,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2046,03/07/2026,CITY BOND,INV NO - 12910,3550,,11183958,,4500827229,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2047,03/07/2026,CITY BOND,INV NO - 12911,1892,,11183958,,4500827229,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2048,03/07/2026,CITY BOND,INV NO - 12912,1856,,11183958,,4500827230,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2049,08/07/2026,CITY BOND,INV NO - 12978,650,,11183958,,4500827230,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2050,09/07/2026,CITY BOND,INV NO - 13017,1956,,11185472,,4500827276,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2051,09/07/2026,CITY BOND,INV NO - 13018,1350,,11185472,,4500827276,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2052,14/07/2026,CITY BOND,INV NO - 13078,615,,11185472,,4500827276,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2053,15/07/2026,CITY BOND,INV NO - 13099,300,,11185472,,4500827276,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2054,08/09/2022,Vivi Palace,Facture n 059/2022,52.5,,10894938,,4500758257,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2055,09/09/2022,Vivi Palace,Facture n 061/2022,52.5,,10894938,,4500758257,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2056,12/09/2022,Vivi Palace,Facture n 066/2022,52.5,,10894938,,4500758257,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2057,13/09/2022,Vivi Palace,Facture n 068/2022,52.5,,10894938,,4500758257,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2058,14/09/2022,Vivi Palace,Facture n 070/2022,52.5,,10894938,,4500758257,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2059,24/10/2024,Vivi Palace,Facture n 050/2024,1795.5,,10906990,,4500764738,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2060,05/11/2024,Vivi Palace,Facture n 051/2024,2271.37,,10906995,,4500764741,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2061,15/01/2025,Vivi Palace,Facture n 001/2025,200,,10923198,,4500770944,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2062,24/02/2025,Vivi Palace,Facture n 009/2025,1973.48,,10950146,,4500776235,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2063,05/10/2024,vivi Palace,Facture n 043/2024,2664,,10902900,,4500787478,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2064,12/11/2025,vivi Palace,Facture n 056/2025,611.95,,11139951,,4500803076,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2065,25/05/2025,vivi Palace,Facture n 555/2025,314.16,,11141865,,4500803265,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2066,19/12/2025,vivi Palace,Facture n 069/2025,884.8199999999999,,11150346,,4500810314,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2067,25/02/2026,vivi Palace,Facture n 014/2026,237.1108695652174,,11157941,,4500812526,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2068,25/02/2026,vivi Palace,Facture n 013/2026,293.4782608695652,,11157941,,4500812526,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2069,25/02/2026,vivi Palace,Facture n 012/2026,299.05434782608694,,11157941,,4500812526,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2070,14/04/2026,vivi Palace,Facture n 028/2026,3111.8599999999997,,11163908,,4500816003,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2071,14/04/2026,Vivi Palace,Facture n 027/2026,234.7826086956522,,11164222,,4500816146,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2072,17/03/2026,Vivi Palace,Facture n 023/2026,293.4782608695652,,11164223,,4500816149,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2073,16/03/2026,Vivi Palace,Facture n 022/2026,310.3141304347826,,11164224,,4500816150,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2074,12/03/2026,vivi Palace,Facture n 021/2026,298.3695652173913,,11164225,,4500816152,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2075,07/05/2026,vivi Palace,Facture n 040/2026,1672.69,,11173960,,4500820132,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2076,25/04/2026,Vivi Palace,Facture n 039/2026,3146.01,,11173959,,4500820603,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2077,29/05/2026,Cler Kiasungwa,Facture n 16/CLERK/2026,924.77,,11185464,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2078,29/06/2026,Cler Kiasungwa,Facture n 22/CLERK/2026,924.77,,11185465,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2079,29/07/2026,Cler Kiasungwa,Facture n 25/CLERK/2026,924.77,,11188151,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2080,20/07/2026,Art Parfait,Facture n 0010/DG/PM/20260717,6230.18,,11185847,,4500826036,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2081,17/07/2026,Art Parfait,Facture n 0011/DG/PM/20260720,500,,11185847,,4500826036,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2082,26/07/2026,Flat Hotel Mont Sinai,Facture n 064/26,400,,11187027,,4500827261,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2083,06/08/2026,Kikotech,Facture n 216/2026,400,,11188891,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2084,06/08/2026,Kikotech,Facture n 218/2026,400,,11188892,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2085,09/06/2026,Useforce,Facture Proforma n 11/2026,1070,,11188893,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2086,09/08/2026,Kikotech,Proforma n 220/2026,500,,11189737,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2087,06/08/2026,Kikotech,Proforma n 217b/2026,850,,11189738,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2088,11/08/2026,MD Service,Facture n 004/MDS-PPC/07/26,38645,,11189781,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2089,12/08/2026,Flat Hotel Mont Sinai,Facture n 068/26,560,,11189934,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2090,15/05/2026,Flat Hotel Mont Sinai,Facture n 037/26,530,,11172488,,4500820111,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2091,20/05/2026,Flat Hotel Mont Sinai,Facture n 038/26,240,,11172490,,4500820111,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2092,18/06/2026,Flat Hotel Mont Sinai,Facture n 047/26,100,,11179454,,4500824092,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2093,16/06/2026,Flat Hotel Mont Sinai,Facture n 043/26,1560,,11179455,,4500823625,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2094,01/07/2026,Flat Hotel Mont Sinai,Facture n 055/26,1120,,11181605,,4500824667,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2095,02/07/2026,Flat Hotel Mont Sinai,Facture n 056/26 6,120,,11181606,,4500824536,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2096,20/07/2026,Gringo Services,Facture n FC/CD02015819/1-10/2026,9690,,11187028,,4500826846,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2097,06/03/2026,FEDYZA,Facture n 013/Top K/Fedyza/02/026,9,,11159991,,4500813225,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2098,06/05/2026,FEDYZA,Facture n 020/Top K/Fedyza/04/026,1200,,11173812,,4500820101,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2099,06/05/2026,FEDYZA,Facture n 021/Top K/Fedyza/04/026,730,,11173812,,4500820101,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2100,06/05/2026,FEDYZA,Facture n 024/Top K/Fedyza/04/026,80,,11173812,,4500820101,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2101,06/05/2026,FEDYZA,Facture n 022/TOP K/FEDYZA/04/26,10,,11173813,,4500820096,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2102,06/05/2026,FEDYZA,Facture n 023/Top K/Fedyza/04/2026,42,,11173814,,4500821535,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2103,02/04/2026,FEDYZA,Facture n 015/Top K/Fedyza/03/2026,1116,,11173815,,4500820095,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2104,02/04/2026,FEDYZA,Facture n 016/Top K/Fedyza/03/2026,630,,11173815,,4500820095,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2105,02/04/2026,FEDYZA,Facture n 018/Top K/Fedyza/03/2026,9,,11173815,,4500820095,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2106,02/03/2026,FEDYZA,Facture n 017/Top K/Fedyza/03/2026,9,,11173815,,4500820095,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2107,02/06/2026,FEDYZA,Facture n 003/Top K/Fedyza/01/2026,1200,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2108,02/06/2026,FEDYZA,Facture n 004/Top K/Fedyza/01/2026,1116,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2109,02/06/2026,FEDYZA,Facture n 005/Top K/Fedyza/01/2026,90,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2110,02/06/2026,FEDYZA,Facture n 006/Top K/Fedyza/01/2026,729,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2111,02/06/2026,FEDYZA,Facture n 007/Top K/Fedyza/01/2026,63,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2112,02/06/2026,FEDYZA,Facture n 008/Top K/Fedyza/01/2026,39,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2113,02/06/2026,FEDYZA,Facture n 009/Top K/Fedyza/01/2026,150,,11173818,,4500820094,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2114,02/04/2026,FEDYZA,Facture n 019/Top K/Fedyza/03/2026,45,,11173956,,4500821218,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2115,02/06/2026,FEDYZA,Facture n 025/Top K/Fedyza/05/2026,1240,,11175284,,4500820774,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2116,02/06/2026,FEDYZA,Facture n 026/Top K/Fedyza/05/2026,930,,11175284,,4500820774,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2117,02/06/2026,FEDYZA,Facture n 027/Top K/Fedyza/05/2026,390,,11175284,,4500820774,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2118,02/06/2026,FEDYZA,Facture n 029/Top K/Fedyza/05/2026,28,,11175284,,4500820774,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2119,06/03/2026,FEDYZA,Facture n 014/Top K/Fedyza/02/2026,10,,11179453,,4500823425,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2120,06/07/2026,FEDYZA,Facture n 030/top k/fedyza/06/2026,1200,,11184722,,4500827422,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2121,06/07/2026,FEDYZA,Facture n 031/top k/fedyza/06/2026,900,,11184722,,4500827422,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2122,06/07/2026,FEDYZA,Facture n 032/top k/fedyza/06/2026,20,,11184722,,4500827422,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2123,06/07/2026,FEDYZA,Facture n 033/top k/fedyza/06/2026,20,,11184722,,4500827422,,,,,,Au PO — en attente de paiement.,unpaid,unpaid
+fac-2124,10/08/2026,FEDYZA,Facture n 034/top k/fedyza/07/2026,1240,,11190166,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2125,10/08/2026,FEDYZA,Facture n 035/top k/fedyza/07/2026,930,,11190174,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2126,10/08/2026,FEDYZA,Facture n 036/top k/fedyza/07/2026,250,,11190175,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2127,10/08/2026,FEDYZA,Facture n 037/top k/fedyza/07/2026,75,,11190176,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2128,14/08/2026,Kikotech,Proforma n 230/2026,250,,11191011,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2129,16/08/2026,Gtrams,Devis 002,500,,11191037,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2130,23/07/2026,MD Service,Facture n 001/MDS-PPC/07/26,85906.31,,11191038,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2131,23/07/2026,MD Service,Facture n 003/MDS-PPC/07/26,22449.56,,11191039,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2132,04/08/2026,MD Service,Facture n 005/MDS-PPC/07/26,2512,,11191041,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2133,25/07/2026,MD Service,Facture n 002/MDS-PPC/07/26,24562,,11191075,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2134,03/07/2026,Crafod,Facture n 42/WBD/FBB/2026,600,,11182646,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2135,19/08/2026,Canal Plus,Facture n 1049032623,1809.6,,11191510,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2136,24/08/2026,Kikotech - Transport,Proforma n 238/2026,400,,11192564,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2137,24/08/2026,Kikotech - Transport,Proforma n 239/2026,187.6,,11192567,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2138,20/08/2026,KIKOTECH,Proforma n 235/2026,22335.6,,11192718,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2139,27/08/2026,Kikotech - Transport,Proforma n 242/2026,250,,11193102,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2140,07/09/2026,Mwinda,Devis ; 010/IG/026,58873,,11195358,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2141,09/09/2026,Kikotech - Transport,Proforma n 230/2026,400,,11195692,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2142,09/09/2026,Kikotech - Transport,Proforma n 249/2026,250,,11195695,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2143,08/09/2026,Jalingo,Facture Proforma n 83/2026,128,,11196634,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2144,11/09/2026,Flat Hotel Mont Sinai,Facture n 090/26,100,,11197059,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2145,23/09/2026,Ets Favour,Facture n 09/09/EF/2026,305,,11198697,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2146,23/09/2026,Flat hotel Mont Sinai,Facture n 096/26,330,,11198699,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2147,23/09/2026,Gringo,FACTURE N FC/CD02015819/1-13/2026,9690,,11198707,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2148,23/09/2026,Kikotech,Proforma n 261/2026,122.3,,11198717,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2149,23/09/2026,Kikotech - Transport,Proforma n 262/2026,400,,11198719,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2150,23/09/2026,Cler Kiasungwa - Village,Facture n 28/CLERK/2026,924.77,,11198722,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2151,23/09/2026,Fedyza,Facture n 038/Top K/Fedyza/08/2026,1240,,11198748,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2152,23/09/2026,Fedyza,Facture n 040/Top K/Fedyza/08/2026,450,,11198748,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2153,23/09/2026,Fedyza,Facture n 041/Top K/Fedyza/08/2026,15,,11198748,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2154,23/09/2026,Fedyza,Facture n 042/Top K/Fedyza/08/2026,375,,11198748,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2155,23/09/2026,Fedyza,Facture n 039/Top K/Fedyza/08/2026,930,,11198758,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2156,07/10/2026,Cler Kiasungwa - Village,Facture n 31/clerk/2026,924.77,,11201450,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2157,05/10/2026,Kikotech,Proforma n 274/2026,22336,,11201470,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2158,09/09/2026,kikotech,Proforma n 254/2026,21504,,11201476,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2159,05/10/2026,Kikotech - Transport,Proforma n 273b/2026,850,,11201477,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2160,08/10/2026,Flat Hotel Mont Sinai,Facture n 121/26,480,,11204209,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2161,23/10/2026,Aquafina,Fact 4677,15750000,,11204677,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2162,21/10/2026,Kikotech - Transport,Proforma n 287/2026,464,,11205446,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2163,30/09/2026,Capital HR,Facture n° FC/CD02002360/1120/ 2026,21757.41,,11205643,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2164,30/09/2026,Capital HR,Facture n° FC/CD02002360/1120/2026,52941.52,,11205645,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2165,28/10/2026,Capital HR,Facture n° FC/CD02002360/1-125/2026,23980.32,,11206102,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2166,23/08/2026,MD Service Permenant,Fact n 001/MDS - PPC/08/26,100961,,11207030,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2167,25/08/2026,MD Service Journaliers,FACT N° 002/MDS-PPC/08/26,13415,,11207031,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2168,15/08/2026,MD Services Kinshasa,FACT N° 003/MDS-PPC/08/26,23314,,11207034,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2169,09/09/2026,MD Service,Fact n 004/MDS-PPC/08/26,43417,,11207035,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2170,28/08/2026,MD Service,FACT N° 005/MDS-PPC/08/26,1544,,11207036,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2171,15/08/2026,MD Service,FACT N° 006/MDS-PPC/08/26,2248,,11207037,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2172,01/09/2026,MD Service Permenant,FACT N° 001/MDS-PPC/09/26,102579.75,,11207038,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2173,28/08/2026,MD Service Journaliers,FACT N° 002/MDS-PPC/09/26,10163,,11207039,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2174,01/09/2026,MD Services Kinshasa,FACT N° 002/MDS-PPC/09/26,33579,,11207040,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2175,14/09/2026,MD Service Journaliers,FACT N° 005/MDS-PPC/09/26,944,,11207041,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2176,02/11/2026,Capital HR-Transport,Facture n° FC/CD02002360/1136/ 2026,9240,,11207565,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2177,02/11/2026,Capital HR-Transport,Facture n° FC/CD02002360/1137/ 2026,8400,,11207571,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2178,30/10/2026,Cler Kiasungwa - Village,Facture n 35/CLERK/2026,936,,11208486,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2179,22/10/2026,Gringo,Facture n° FC/CD02015819/1-20/2026,9690,,11208642,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2180,03/11/2026,Capital HR,Facture n° FC/CD02002360/1138/ 2026,82155.78,,11208675,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2181,03/11/2026,Capital HR,Facture n° FC/CD02002360/1138/2026,26946.6,,11208676,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2182,04/11/2026,Jalingo,FACTURE PROFORMA N°96/2026,115.2,,11208677,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2183,04/11/2026,Kikotech,PROFORMA N° 301/2026,21491.2,,11208678,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2184,26/10/2026,Flat Hotel Mont Sinai,FACTURE N° 501/26,240,,11209008,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2185,06/11/2026,Ets Tabernacle,Facture N-1512/11/RDC/TI,1567.5,,11209132,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2186,06/11/2026,Capital HR,Facture n° FC/CD02002360/1121/2026/Facture n° FC/CD02002360/1142/2026,38483.46,,11209901,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2187,01/09/2026,MD Services Kinshasa,FACT N° 004/MDS-PPC/09/26,934,,11209902,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid
+fac-2188,15/11/2026,MD Service,FACT N° 007/MDS-PPC/06/26,14000,,11209903,,,,,,,,Au PR — en attente du PO.,unpaid,unpaid

@@ -1,0 +1,22 @@
+﻿id,name,code,active
+dept-audit,Audit,Audit,true
+dept-engineering,Engineering,Engineering,true
+dept-finance,Finance,Finance,true
+dept-human-resources,Human Resources,Human Resources,true
+dept-legal,Legal,Legal,true
+dept-logistic,Logistic,Logistic,true
+dept-md-office,MD Office,MD Office,true
+dept-mining,Mining,Mining,true
+dept-optimization,Optimization,Optimization,true
+dept-procurement,Procurement,Procurement,true
+dept-production,Production,Production,true
+dept-quality-assurance,Quality Assurance,Quality Assurance,true
+dept-sales-and-marketing,Sales and Marketing,Sales and Marketing,true
+dept-she,SHE,SHE,true
+dept-supply-chain,Supply Chain,Supply Chain,false
+dept-transport-and-transit,Transport and Transit,Transport and Transit,true
+dept-administration,Administration,Administration,false
+dept-packaging-and-logistics,Packaging and Logistics,Packaging and Logistics,false
+dept-sales-cec,Sales_CEC,Sales_CEC,false
+dept-risk-environment,Risk & Environment,Risk & Environment,false
+dept-sales-logistics,Sales & Logistics,Sales & Logistics,false
