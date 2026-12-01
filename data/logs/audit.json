@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002676",
+      "at": "2026-12-01T15:13:42.285Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 163/12/2026",
+      "details": "Fichier Formulaire d'autorisation de voyage - EWULI SUKA Carine.docx (travel-authorization)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002675",
       "at": "2026-12-01T15:13:28.259Z",
       "userId": "Marie.Yowali",
@@ -1269412,5 +1269427,5 @@
       }
     }
   ],
-  "nextSeq": 2676
+  "nextSeq": 2677
 }
