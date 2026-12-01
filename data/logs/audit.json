@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002672",
+      "at": "2026-12-01T14:40:11.172Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "employees",
+      "moduleLabel": "Employés",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export employés (EMPLOYEES_HR_2026-12-01.xlsx)",
+      "details": "Fichier Excel exporté : EMPLOYEES_HR_2026-12-01.xlsx",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002671",
       "at": "2026-12-01T11:55:57.663Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1269215,5 +1269230,5 @@
       }
     }
   ],
-  "nextSeq": 2672
+  "nextSeq": 2673
 }
