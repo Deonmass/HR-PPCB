@@ -164,7 +164,18 @@
       "tripDays": 5,
       "totalBudget": 0,
       "recordId": "cr-1796114139581"
+    },
+    {
+      "rowIndex": 24,
+      "date": "2026-12-01",
+      "ref": "PPCB-DOC-HR-KN 162/12/2026",
+      "employee": "LISANGOLA YOWALI Marie-Josee (70000021)",
+      "department": "Human Resources — Facilities Officer",
+      "travelDates": "02/12/2026 → 10/12/2026",
+      "tripDays": 9,
+      "totalBudget": 0,
+      "recordId": "cr-1796114392396"
     }
   ],
-  "nextRowIndex": 24
+  "nextRowIndex": 25
 }
