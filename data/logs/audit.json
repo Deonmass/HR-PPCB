@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "id": "log-002661",
+      "at": "2026-12-01T08:26:48.508Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "error",
+      "actionLabel": "Erreur",
+      "summary": "Indiquez le nom de chaque personne",
+      "details": "Échec génération documents voyage: Indiquez le nom de chaque personne",
+      "undoable": false,
+      "undone": false,
+      "error": {
+        "message": "Indiquez le nom de chaque personne",
+        "stack": "Error: Indiquez le nom de chaque personne\n    at ad (/var/task/.next/server/chunks/7980.js:1:19964)\n    at /var/task/.next/server/chunks/7980.js:1:15670",
+        "path": "/api/travel/cash-requests/generate",
+        "method": "POST"
+      }
+    },
+    {
       "id": "log-002660",
       "at": "2026-12-01T08:21:49.236Z",
       "userId": "admin",
@@ -1268430,5 +1268451,5 @@
       }
     }
   ],
-  "nextSeq": 2661
+  "nextSeq": 2662
 }
