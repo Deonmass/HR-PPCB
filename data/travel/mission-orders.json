@@ -6715,6 +6715,29 @@
       "recordId": "cr-1796207312930",
       "source": "app",
       "createdAt": "2026-12-02T10:28:33.983Z"
+    },
+    {
+      "id": "mo-cr-1796207414753",
+      "site": "zamba",
+      "sr": "059",
+      "registerDate": "2026-12-02",
+      "missionRef": "PPCB-DOC-HR-ZA/050/12/2026",
+      "matricule": "70000112",
+      "employeeName": "ADHULE NYADRIA JOEL ; BABALA MATWAN ANTOINE ; BADIBANGA MUTSHIPAYI Leon",
+      "category": "",
+      "title": "Safety Manager",
+      "purpose": "Mission de service à Matadi - Depot des courriers de taxe",
+      "destination": "Kinshasa",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-04",
+      "returnDate": "2026-12-05",
+      "days": 2,
+      "type": "",
+      "amount": 1059.9,
+      "observation": "",
+      "recordId": "cr-1796207414753",
+      "source": "app",
+      "createdAt": "2026-12-02T10:30:15.726Z"
     }
   ]
 }
