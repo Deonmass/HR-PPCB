@@ -1,6 +1,306 @@
 {
   "entries": [
     {
+      "id": "log-002689",
+      "at": "2026-12-02T10:30:16.422Z",
+      "userId": "berth.lubenzo",
+      "userName": "Berth Lubenzo",
+      "userEmail": "Berth.Lubenzo@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796207414753",
+      "summary": "Génération documents voyage PPCB-DOC-HR-ZA/050/12/2026",
+      "details": "Documents générés (SSE) pour ADHULE NYADRIA JOEL (PPCB-DOC-HR-ZA/050/12/2026)",
+      "after": {
+        "id": "cr-1796207414753",
+        "type": "cash-request",
+        "createdAt": "2026-12-02T10:30:15.726Z",
+        "missionRef": "PPCB-DOC-HR-ZA/050/12/2026",
+        "employeeMatricule": "70000112",
+        "employeeName": "ADHULE NYADRIA JOEL",
+        "employeeDepartment": "SHE",
+        "costCenter": "KM5711",
+        "requestorLine": "ADHULE NYADRIA JOEL (70000112)        Department : SHE        Coast center : KM5711",
+        "objet": "Mission de service à Matadi - Depot des courriers de taxe",
+        "requestDate": "2026-12-02",
+        "travel": {
+          "position": "Safety Manager",
+          "department": "SHE",
+          "tripPurpose": "Mission de service à Matadi - Depot des courriers de taxe",
+          "costCenter": "KM5711",
+          "documentDate": "2026-12-02",
+          "departureDate": "2026-12-04",
+          "departurePlace": "Zamba",
+          "destinationPlace": "Kinshasa",
+          "returnDate": "2026-12-05",
+          "peopleCount": 3,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "ADHULE NYADRIA JOEL",
+          "budgetLines": [
+            {
+              "label": "Food allowance",
+              "amount": 49.95
+            },
+            {
+              "label": "Trip allowance",
+              "amount": 50
+            },
+            {
+              "label": "Transport (if required)",
+              "amount": 10
+            }
+          ],
+          "budgetPeople": [
+            {
+              "name": "ADHULE NYADRIA JOEL",
+              "matricule": "70000112",
+              "budgetLines": [
+                {
+                  "label": "Food allowance",
+                  "amount": 49.95
+                },
+                {
+                  "label": "Trip allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Transport (if required)",
+                  "amount": 10
+                }
+              ]
+            },
+            {
+              "name": "BABALA MATWAN ANTOINE",
+              "matricule": "70000291",
+              "budgetLines": [
+                {
+                  "label": "Accommodation ( Required)",
+                  "amount": 100
+                },
+                {
+                  "label": "Food allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Trip allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Transport (if required)",
+                  "amount": 10
+                },
+                {
+                  "label": "Airport Tax ( If required)",
+                  "amount": 0
+                },
+                {
+                  "label": "Toll ( if required)",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "name": "BADIBANGA MUTSHIPAYI Leon",
+              "matricule": "70000244",
+              "budgetLines": [
+                {
+                  "label": "Accommodation ( Required)",
+                  "amount": 100
+                },
+                {
+                  "label": "Food allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Trip allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Transport (if required)",
+                  "amount": 10
+                },
+                {
+                  "label": "Airport Tax ( If required)",
+                  "amount": 0
+                },
+                {
+                  "label": "Toll ( if required)",
+                  "amount": 0
+                }
+              ]
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "zamba",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "collectif",
+          "missionPeople": [
+            {
+              "name": "ADHULE NYADRIA JOEL",
+              "matricule": "70000112",
+              "position": "Responsable sécurité"
+            },
+            {
+              "name": "BABALA MATWAN ANTOINE",
+              "matricule": "70000291",
+              "position": "Assistant(e) de direction"
+            },
+            {
+              "name": "BADIBANGA MUTSHIPAYI Leon",
+              "matricule": "70000244",
+              "position": "Process Operator"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "",
+            "description": "ADHULE NYADRIA JOEL",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "1",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 99.9
+          },
+          {
+            "ref": "2",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "3",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 20
+          },
+          {
+            "ref": "",
+            "description": "BABALA MATWAN ANTOINE",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "4",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 200
+          },
+          {
+            "ref": "5",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "6",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "7",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 20
+          },
+          {
+            "ref": "8",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "9",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "",
+            "description": "BADIBANGA MUTSHIPAYI Leon",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "10",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 200
+          },
+          {
+            "ref": "11",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "12",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "13",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 20
+          },
+          {
+            "ref": "14",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "15",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 1059.9,
+        "fileName": "Cash Request - ADHULE NYADRIA JOEL (1).xlsx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - ADHULE NYADRIA JOEL (1).xlsx",
+        "files": [
+          {
+            "type": "cash-request",
+            "fileName": "Cash Request - ADHULE NYADRIA JOEL (1).xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - ADHULE NYADRIA JOEL (1).xlsx"
+          },
+          {
+            "type": "trip-budget",
+            "fileName": "TRIP BUDGET FORM - ADHULE NYADRIA JOEL (1).xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/TRIP BUDGET FORM - ADHULE NYADRIA JOEL (1).xlsx"
+          },
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - ADHULE NYADRIA JOEL (1).docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - ADHULE NYADRIA JOEL (1).docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002688",
       "at": "2026-12-02T10:29:19.271Z",
       "userId": "berth.lubenzo",
@@ -1270454,5 +1270754,5 @@
       }
     }
   ],
-  "nextSeq": 2689
+  "nextSeq": 2690
 }
