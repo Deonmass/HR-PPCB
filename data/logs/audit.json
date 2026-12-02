@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "id": "log-002684",
+      "at": "2026-12-02T10:28:06.491Z",
+      "userId": "berth.lubenzo",
+      "userName": "Berth Lubenzo",
+      "userEmail": "Berth.Lubenzo@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "error",
+      "actionLabel": "Erreur",
+      "summary": "Destination requise",
+      "details": "Échec génération documents voyage: Destination requise",
+      "undoable": false,
+      "undone": false,
+      "error": {
+        "message": "Destination requise",
+        "stack": "Error: Destination requise\n    at ad (/var/task/.next/server/chunks/7980.js:1:19823)\n    at /var/task/.next/server/chunks/7980.js:1:15670",
+        "path": "/api/travel/cash-requests/generate",
+        "method": "POST"
+      }
+    },
+    {
       "id": "log-002683",
       "at": "2026-12-02T10:16:57.298Z",
       "userId": "berth.lubenzo",
@@ -1270088,5 +1270109,5 @@
       }
     }
   ],
-  "nextSeq": 2684
+  "nextSeq": 2685
 }
