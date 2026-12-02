@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002688",
+      "at": "2026-12-02T10:29:19.271Z",
+      "userId": "berth.lubenzo",
+      "userName": "Berth Lubenzo",
+      "userEmail": "Berth.Lubenzo@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-ZA/050/12/2026",
+      "details": "Fichier Ordre de mission - ADHULE NYADRIA JOEL.docx (mission-order)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002687",
       "at": "2026-12-02T10:29:05.735Z",
       "userId": "berth.lubenzo",
@@ -1270439,5 +1270454,5 @@
       }
     }
   ],
-  "nextSeq": 2688
+  "nextSeq": 2689
 }
