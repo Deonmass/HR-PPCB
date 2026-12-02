@@ -175,7 +175,18 @@
       "tripDays": 9,
       "totalBudget": 0,
       "recordId": "cr-1796114392396"
+    },
+    {
+      "rowIndex": 26,
+      "date": "2026-12-02",
+      "ref": "PPCB-DOC-HR-ZA/050/12/2026",
+      "employee": "ADHULE NYADRIA JOEL (70000112)",
+      "department": "SHE — Safety Manager",
+      "travelDates": "04/12/2026 → 05/12/2026",
+      "tripDays": 2,
+      "totalBudget": 1059.9,
+      "recordId": "cr-1796207312930"
     }
   ],
-  "nextRowIndex": 26
+  "nextRowIndex": 27
 }
