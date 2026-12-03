@@ -16263,7 +16263,26 @@
       "commentaire": "Au PR — en attente du PO.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2217",
+      "date": "02/12/2026",
+      "societe": "Kikotech",
+      "facture": "PROFORMA N° 325/2026",
+      "montant": 24325.43,
+      "echeance": "",
+      "pr": "11212739",
+      "datePr": "",
+      "po": "",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PR — en attente du PO.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2217
+  "nextFactureSeq": 2218
 }
