@@ -1,6 +1,46 @@
 {
   "entries": [
     {
+      "id": "log-002703",
+      "at": "2026-12-03T11:05:39.302Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "travel.mission.kinshasa",
+      "moduleLabel": "Ordre de mission — Kinshasa",
+      "action": "delete",
+      "actionLabel": "Suppression",
+      "entityType": "travel.mission-order",
+      "entityId": "mo-cr-1796137970442",
+      "summary": "Suppression ordre de mission PPCB-DOC-HR-KN 163/12/2026",
+      "details": "Ordre de mission PPCB-DOC-HR-KN 163/12/2026 (EWULI SUKA Carine) supprimé.",
+      "after": {
+        "id": "mo-cr-1796137970442",
+        "site": "kinshasa",
+        "sr": "163",
+        "registerDate": "2026-12-01",
+        "missionRef": "PPCB-DOC-HR-KN 163/12/2026",
+        "matricule": "70000265",
+        "employeeName": "EWULI SUKA Carine",
+        "category": "",
+        "title": "Head of Human Resources",
+        "purpose": "Reunion mensuelle",
+        "destination": "Zamba",
+        "transportMeans": "Routier (Route)",
+        "departureDate": "2026-12-02",
+        "returnDate": "2026-12-04",
+        "days": 3,
+        "type": "",
+        "amount": 630,
+        "observation": "",
+        "recordId": "cr-1796137970442",
+        "source": "app",
+        "createdAt": "2026-12-01T15:12:51.454Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002702",
       "at": "2026-12-03T11:02:17.151Z",
       "userId": "Marie.Yowali",
@@ -1271279,5 +1271319,5 @@
       }
     }
   ],
-  "nextSeq": 2703
+  "nextSeq": 2704
 }
