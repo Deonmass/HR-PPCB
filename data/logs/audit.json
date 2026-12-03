@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002694",
+      "at": "2026-12-03T10:22:45.249Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion Marie.Yowali@ppcdrc.cd",
+      "details": "Connexion de Marie Yowali (Marie.Yowali@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002693",
       "at": "2026-12-03T09:54:22.182Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1270856,5 +1270871,5 @@
       }
     }
   ],
-  "nextSeq": 2694
+  "nextSeq": 2695
 }
