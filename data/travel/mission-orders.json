@@ -6738,6 +6738,29 @@
       "recordId": "cr-1796207414753",
       "source": "app",
       "createdAt": "2026-12-02T10:30:15.726Z"
+    },
+    {
+      "id": "mo-cr-1796293577318",
+      "site": "kinshasa",
+      "sr": "164",
+      "registerDate": "2026-12-03",
+      "missionRef": "PPCB-DOC-HR-KN 174/12/2026",
+      "matricule": "70000265",
+      "employeeName": "EWULI SUKA Carine",
+      "category": "",
+      "title": "Head of Human Resources",
+      "purpose": "Visite Mensuelle",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-02",
+      "returnDate": "2026-12-04",
+      "days": 3,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796293577318",
+      "source": "app",
+      "createdAt": "2026-12-03T10:26:17.961Z"
     }
   ]
 }
