@@ -186,7 +186,18 @@
       "tripDays": 2,
       "totalBudget": 1059.9,
       "recordId": "cr-1796207312930"
+    },
+    {
+      "rowIndex": 27,
+      "date": "2026-12-03",
+      "ref": "PPCB-DOC-HR-KN 174/12/2026",
+      "employee": "EWULI SUKA Carine (70000265)",
+      "department": "Human Resources — Head of Human Resources",
+      "travelDates": "02/12/2026 → 04/12/2026",
+      "tripDays": 3,
+      "totalBudget": 0,
+      "recordId": "cr-1796293577318"
     }
   ],
-  "nextRowIndex": 27
+  "nextRowIndex": 28
 }
