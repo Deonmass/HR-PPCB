@@ -6761,6 +6761,29 @@
       "recordId": "cr-1796293577318",
       "source": "app",
       "createdAt": "2026-12-03T10:26:17.961Z"
+    },
+    {
+      "id": "mo-cr-1796295536154",
+      "site": "kinshasa",
+      "sr": "165",
+      "registerDate": "2026-12-03",
+      "missionRef": "PPCB-DOC-HR-KN 174/12/2026",
+      "matricule": "70000296",
+      "employeeName": "BOOKE BASA MICHAEL",
+      "category": "",
+      "title": "Head of Supply Chain",
+      "purpose": "Visite Mensuelle",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-02",
+      "returnDate": "2026-12-04",
+      "days": 3,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796295536154",
+      "source": "app",
+      "createdAt": "2026-12-03T10:58:56.739Z"
     }
   ]
 }
