@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002707",
+      "at": "2026-12-03T12:14:10.765Z",
+      "userId": "Kiesse.Banguli@ppcdrc.cd",
+      "userName": "Kiesse Banguli",
+      "userEmail": "Kiesse.Banguli@ppcdrc.cd",
+      "module": "employes.airtime",
+      "moduleLabel": "Airtime",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export Excel Airtime (174 PPC, 24 contractants)",
+      "details": "Export Excel Airtime (174 PPC, 24 contractants)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002706",
       "at": "2026-12-03T12:12:10.814Z",
       "userId": "Kiesse.Banguli@ppcdrc.cd",
@@ -1271486,5 +1271501,5 @@
       }
     }
   ],
-  "nextSeq": 2707
+  "nextSeq": 2708
 }
