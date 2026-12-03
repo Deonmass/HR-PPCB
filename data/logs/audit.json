@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "log-002708",
+      "at": "2026-12-03T15:07:36.124Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 1 facture(s)",
+      "details": "Création lot de 1 facture(s)",
+      "after": [
+        {
+          "id": "fac-2217",
+          "date": "02/12/2026",
+          "societe": "Kikotech",
+          "facture": "PROFORMA N° 325/2026",
+          "montant": 24325.43,
+          "echeance": "",
+          "pr": "11212739",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002707",
       "at": "2026-12-03T12:14:10.765Z",
       "userId": "Kiesse.Banguli@ppcdrc.cd",
@@ -1271501,5 +1271537,5 @@
       }
     }
   ],
-  "nextSeq": 2708
+  "nextSeq": 2709
 }
