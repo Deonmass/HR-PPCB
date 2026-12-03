@@ -1,6 +1,93 @@
 {
   "entries": [
     {
+      "id": "log-002699",
+      "at": "2026-12-03T11:00:57.378Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796295656110",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 174/12/2026",
+      "details": "Documents générés (SSE) pour ZAKUANI BAHATI BENNY (PPCB-DOC-HR-KN 174/12/2026)",
+      "after": {
+        "id": "cr-1796295656110",
+        "type": "cash-request",
+        "createdAt": "2026-12-03T11:00:56.664Z",
+        "missionRef": "PPCB-DOC-HR-KN 174/12/2026",
+        "employeeMatricule": "70000177",
+        "employeeName": "ZAKUANI BAHATI BENNY",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8711",
+        "requestorLine": "ZAKUANI BAHATI BENNY (70000177)        Department : Human Resources        Coast center : KC8711",
+        "objet": "Visite Mensuelle",
+        "requestDate": "2026-12-03",
+        "travel": {
+          "position": "Talent & Development Manager",
+          "department": "Human Resources",
+          "tripPurpose": "Visite Mensuelle",
+          "costCenter": "KC8711",
+          "documentDate": "2026-12-03",
+          "departureDate": "2026-12-02",
+          "departurePlace": "",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-04",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "KAHASHA MBASHA PATRICK",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "ZAKUANI BAHATI BENNY",
+              "matricule": "70000177",
+              "position": "Talent & Development Manager"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - ZAKUANI BAHATI BENNY.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - ZAKUANI BAHATI BENNY.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - ZAKUANI BAHATI BENNY.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - ZAKUANI BAHATI BENNY.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002698",
       "at": "2026-12-03T10:59:16.524Z",
       "userId": "Marie.Yowali",
@@ -1271075,5 +1271162,5 @@
       }
     }
   ],
-  "nextSeq": 2699
+  "nextSeq": 2700
 }
