@@ -6784,6 +6784,29 @@
       "recordId": "cr-1796295536154",
       "source": "app",
       "createdAt": "2026-12-03T10:58:56.739Z"
+    },
+    {
+      "id": "mo-cr-1796295656110",
+      "site": "kinshasa",
+      "sr": "166",
+      "registerDate": "2026-12-03",
+      "missionRef": "PPCB-DOC-HR-KN 174/12/2026",
+      "matricule": "70000177",
+      "employeeName": "ZAKUANI BAHATI BENNY",
+      "category": "",
+      "title": "Talent & Development Manager",
+      "purpose": "Visite Mensuelle",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-02",
+      "returnDate": "2026-12-04",
+      "days": 3,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796295656110",
+      "source": "app",
+      "createdAt": "2026-12-03T11:00:56.664Z"
     }
   ]
 }
