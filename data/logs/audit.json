@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002742",
+      "at": "2026-12-07T12:44:35.300Z",
+      "userId": "Charite.Tshimanga@ppcdrc.cd",
+      "userName": "Charite Tshimanga",
+      "userEmail": "Charite.Tshimanga@ppcdrc.cd",
+      "module": "employes.postes",
+      "moduleLabel": "employes.postes",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export effectifs par poste (POSTES_EFFECTIFS_2026-12-07.xlsx)",
+      "details": "Export effectifs par poste (POSTES_EFFECTIFS_2026-12-07.xlsx)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002741",
       "at": "2026-12-07T12:35:41.855Z",
       "userId": "admin",
@@ -1272816,5 +1272831,5 @@
       }
     }
   ],
-  "nextSeq": 2742
+  "nextSeq": 2743
 }
