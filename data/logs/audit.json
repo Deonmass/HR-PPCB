@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "log-002720",
+      "at": "2026-12-07T08:47:24.800Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "import",
+      "actionLabel": "Import",
+      "summary": "Import HS bulk semaine 3",
+      "details": "Import HS bulk semaine 3",
+      "after": {
+        "results": [
+          {
+            "department": "Quality Assurance",
+            "status": "imported",
+            "imported": 2,
+            "skipped": 0
+          }
+        ],
+        "importedMatriculeKeys": {},
+        "totalImported": 2,
+        "totalSkipped": 0
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002719",
       "at": "2026-12-07T08:45:51.381Z",
       "userId": "admin",
@@ -1271986,5 +1272014,5 @@
       }
     }
   ],
-  "nextSeq": 2720
+  "nextSeq": 2721
 }
