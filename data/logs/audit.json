@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002751",
+      "at": "2026-12-07T18:43:41.246Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "employees",
+      "moduleLabel": "Employés",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export employés (EMPLOYEES_HR_2026-12-07.xlsx)",
+      "details": "Fichier Excel exporté : EMPLOYEES_HR_2026-12-07.xlsx",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002750",
       "at": "2026-12-07T18:36:48.827Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2098452,5 +2098467,5 @@
       }
     }
   ],
-  "nextSeq": 2751
+  "nextSeq": 2752
 }
