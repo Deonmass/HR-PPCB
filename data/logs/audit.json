@@ -1,6 +1,31 @@
 {
   "entries": [
     {
+      "id": "log-002710",
+      "at": "2026-12-07T08:16:45.147Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Période timesheet 12/2026 : 2026-11-16 → 2026-12-15",
+      "details": "Période timesheet 12/2026 : 2026-11-16 → 2026-12-15",
+      "after": {
+        "activeStart": "2026-11-16",
+        "activeEnd": "2026-12-15"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "activeStart": "2026-11-16",
+        "activeEnd": "2026-12-15"
+      }
+    },
+    {
       "id": "log-002709",
       "at": "2026-12-03T15:09:45.504Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1271573,5 +1271598,5 @@
       }
     }
   ],
-  "nextSeq": 2710
+  "nextSeq": 2711
 }
