@@ -7009,6 +7009,23 @@
           },
           "updatedAt": "2026-12-07T08:26:20.658Z",
           "updatedBy": "admin"
+        },
+        "Supply Chain::2": {
+          "weekIndex": 2,
+          "department": "Supply Chain",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.57,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-07T08:28:48.993Z",
+          "updatedBy": "admin"
         }
       }
     }
