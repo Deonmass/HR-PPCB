@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002734",
+      "at": "2026-12-07T11:27:17.392Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.assign",
+      "moduleLabel": "Village — Affectations",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Affectation 70000099 → maison 61",
+      "details": "Affectation 70000099 → maison 61",
+      "after": {
+        "id": 63,
+        "matricule": "70000099",
+        "pactilis": "163995",
+        "statut": "Employé",
+        "sexe": "M",
+        "nom": "DIMENENE LUZAYADIO PAMPHIL",
+        "localisation": "Zamba",
+        "numeroVilla": "61",
+        "typeMaison": "Twins",
+        "dateEntreeVillage": "2026-12-04",
+        "dateNaissance": "28/05/1972",
+        "age": 54,
+        "compositionFamille": 1,
+        "enfants": 4,
+        "total": 6,
+        "commentaires": "",
+        "lienDocument": "",
+        "employeNom": "DIMENENE LUZAYADIO PAMPHIL",
+        "departement": "Production"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "matricule": "70000099",
+        "numeroVilla": "61",
+        "ancienNumero": ""
+      }
+    },
+    {
       "id": "log-002733",
       "at": "2026-12-07T11:11:18.887Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1272566,5 +1272607,5 @@
       }
     }
   ],
-  "nextSeq": 2734
+  "nextSeq": 2735
 }
