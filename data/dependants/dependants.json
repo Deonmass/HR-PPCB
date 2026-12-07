@@ -1332,8 +1332,8 @@
       "sexe": "M",
       "nom": "DIMENENE LUZAYADIO PAMPHIL",
       "localisation": "Zamba",
-      "numeroVilla": "",
-      "typeMaison": "",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
       "dateNaissance": "28/05/1972",
       "age": 54,
       "compositionFamille": 1,
@@ -1342,7 +1342,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-07-28T09:40:39.809Z"
+      "updatedAt": "2026-12-07T11:27:08.850Z",
+      "dateEntreeVillage": "2026-12-04"
     },
     {
       "id": 64,
@@ -1353,8 +1354,8 @@
       "sexe": "F",
       "nom": "MUIMPE-TSHIANANGA Tressy",
       "localisation": "Zamba",
-      "numeroVilla": "",
-      "typeMaison": "",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
       "dateNaissance": "14/05/1987",
       "age": 39,
       "compositionFamille": null,
@@ -1363,7 +1364,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-07-28T09:40:39.809Z"
+      "updatedAt": "2026-12-07T11:27:08.850Z",
+      "dateEntreeVillage": "2026-12-04"
     },
     {
       "id": 65,
@@ -1374,8 +1376,8 @@
       "sexe": "F",
       "nom": "LUZAYADIO DIAVEWA EMMANUELLA",
       "localisation": "Zamba",
-      "numeroVilla": "",
-      "typeMaison": "",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
       "dateNaissance": "28/05/2018",
       "age": 8,
       "compositionFamille": null,
@@ -1384,7 +1386,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-07-28T09:40:39.809Z"
+      "updatedAt": "2026-12-07T11:27:08.850Z",
+      "dateEntreeVillage": "2026-12-04"
     },
     {
       "id": 66,
@@ -1395,8 +1398,8 @@
       "sexe": "F",
       "nom": "DIZAYAKENE LUZAYADIO CHRISTIANA",
       "localisation": "Zamba",
-      "numeroVilla": "",
-      "typeMaison": "",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
       "dateNaissance": "01/04/2008",
       "age": 18,
       "compositionFamille": null,
@@ -1405,7 +1408,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-07-28T09:40:39.809Z"
+      "updatedAt": "2026-12-07T11:27:08.850Z",
+      "dateEntreeVillage": "2026-12-04"
     },
     {
       "id": 67,
@@ -1416,8 +1420,8 @@
       "sexe": "F",
       "nom": "DIMENENE LUZAYADIO PRÉFERÉE",
       "localisation": "Zamba",
-      "numeroVilla": "",
-      "typeMaison": "",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
       "dateNaissance": "19/03/2021",
       "age": 5,
       "compositionFamille": null,
@@ -1426,7 +1430,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-07-28T09:40:39.809Z"
+      "updatedAt": "2026-12-07T11:27:08.850Z",
+      "dateEntreeVillage": "2026-12-04"
     },
     {
       "id": 68,
@@ -1437,8 +1442,8 @@
       "sexe": "F",
       "nom": "LUZAYADIO IMMACULE",
       "localisation": "Zamba",
-      "numeroVilla": "",
-      "typeMaison": "",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
       "dateNaissance": "11/07/2010",
       "age": 16,
       "compositionFamille": null,
@@ -1447,7 +1452,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-07-28T09:40:39.809Z"
+      "updatedAt": "2026-12-07T11:27:08.850Z",
+      "dateEntreeVillage": "2026-12-04"
     },
     {
       "id": 69,
