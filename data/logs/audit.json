@@ -1,6 +1,58 @@
 {
   "entries": [
     {
+      "id": "log-002740",
+      "at": "2026-12-07T12:35:06.885Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement HS semaine 0 — MD Office (12/2026)",
+      "details": "Enregistrement HS semaine 0 — MD Office (12/2026)",
+      "after": {
+        "weekIndex": 0,
+        "department": "MD Office",
+        "weekFromTo": "du 09/11/2026 au 16/11/2026",
+        "locked": false,
+        "entries": {
+          "70000302": {
+            "matricule": "70000302",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 10.5,
+            "night": 3.2
+          },
+          "70000304": {
+            "matricule": "70000304",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 10.5,
+            "night": 3.5
+          },
+          "70000305": {
+            "matricule": "70000305",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 5,
+            "night": 0
+          }
+        },
+        "updatedAt": "2026-12-07T12:35:01.230Z",
+        "updatedBy": "admin"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "MD Office",
+        "weekIndex": 0
+      }
+    },
+    {
       "id": "log-002739",
       "at": "2026-12-07T12:31:18.915Z",
       "userId": "admin",
@@ -1272712,5 +1272764,5 @@
       }
     }
   ],
-  "nextSeq": 2740
+  "nextSeq": 2741
 }
