@@ -1,6 +1,107 @@
 {
   "entries": [
     {
+      "id": "log-002744",
+      "at": "2026-12-07T13:19:21.903Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement HS semaine 1 — Engineering (12/2026)",
+      "details": "Enregistrement HS semaine 1 — Engineering (12/2026)",
+      "after": {
+        "weekIndex": 1,
+        "department": "Engineering",
+        "weekFromTo": "du 16/11/2026 au 23/11/2026",
+        "locked": false,
+        "entries": {
+          "70000052": {
+            "matricule": "70000052",
+            "ot13": 2,
+            "ot16": 2.278,
+            "ot2": 0,
+            "night": 0
+          },
+          "70000079": {
+            "matricule": "70000079",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 10.551,
+            "night": 0
+          },
+          "70000104": {
+            "matricule": "70000104",
+            "ot13": 2,
+            "ot16": 10.762,
+            "ot2": 0,
+            "night": 0
+          },
+          "70000115": {
+            "matricule": "70000115",
+            "ot13": 4,
+            "ot16": 19.616,
+            "ot2": 0,
+            "night": 0
+          },
+          "70000116": {
+            "matricule": "70000116",
+            "ot13": 2.452,
+            "ot16": 10.662,
+            "ot2": 0,
+            "night": 2.452
+          },
+          "70000215": {
+            "matricule": "70000215",
+            "ot13": 2,
+            "ot16": 8.661,
+            "ot2": 18.801,
+            "night": 0
+          },
+          "70000227": {
+            "matricule": "70000227",
+            "ot13": 4,
+            "ot16": 4,
+            "ot2": 0,
+            "night": 3
+          },
+          "70000232": {
+            "matricule": "70000232",
+            "ot13": 2,
+            "ot16": 1.129,
+            "ot2": 17.459,
+            "night": 0
+          },
+          "70000306": {
+            "matricule": "70000306",
+            "ot13": 2,
+            "ot16": 4.089,
+            "ot2": 0,
+            "night": 0
+          },
+          "70000309": {
+            "matricule": "70000309",
+            "ot13": 2,
+            "ot16": 2.588,
+            "ot2": 13.061,
+            "night": 0
+          }
+        },
+        "updatedAt": "2026-12-07T13:19:18.039Z",
+        "updatedBy": "admin"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Engineering",
+        "weekIndex": 1
+      }
+    },
+    {
       "id": "log-002743",
       "at": "2026-12-07T13:19:03.580Z",
       "userId": "admin",
@@ -1272869,5 +1272970,5 @@
       }
     }
   ],
-  "nextSeq": 2744
+  "nextSeq": 2745
 }
