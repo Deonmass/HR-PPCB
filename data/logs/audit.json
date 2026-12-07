@@ -1,6 +1,93 @@
 {
   "entries": [
     {
+      "id": "log-002747",
+      "at": "2026-12-07T14:31:28.088Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement HS semaine 0 — Engineering (12/2026)",
+      "details": "Enregistrement HS semaine 0 — Engineering (12/2026)",
+      "after": {
+        "weekIndex": 0,
+        "department": "Engineering",
+        "weekFromTo": "du 09/11/2026 au 16/11/2026",
+        "locked": false,
+        "entries": {
+          "70000052": {
+            "matricule": "70000052",
+            "ot13": 2,
+            "ot16": 5.013,
+            "ot2": 0,
+            "night": 5.982
+          },
+          "70000088": {
+            "matricule": "70000088",
+            "ot13": 2,
+            "ot16": 7.17,
+            "ot2": 0,
+            "night": 2.086
+          },
+          "70000115": {
+            "matricule": "70000115",
+            "ot13": 2,
+            "ot16": 1.713,
+            "ot2": 10.241,
+            "night": 5.713
+          },
+          "70000116": {
+            "matricule": "70000116",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 8.108,
+            "night": 0
+          },
+          "70000229": {
+            "matricule": "70000229",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 14.15,
+            "night": 0
+          },
+          "70000261": {
+            "matricule": "70000261",
+            "ot13": 2,
+            "ot16": 9.152,
+            "ot2": 0,
+            "night": 0
+          },
+          "70000284": {
+            "matricule": "70000284",
+            "ot13": 4,
+            "ot16": 6.723,
+            "ot2": 0,
+            "night": 12.723
+          },
+          "70000309": {
+            "matricule": "70000309",
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 4.129,
+            "night": 0
+          }
+        },
+        "updatedAt": "2026-12-07T14:31:21.866Z",
+        "updatedBy": "admin"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Engineering",
+        "weekIndex": 0
+      }
+    },
+    {
       "id": "log-002746",
       "at": "2026-12-07T14:08:02.705Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1273086,5 +1273173,5 @@
       }
     }
   ],
-  "nextSeq": 2747
+  "nextSeq": 2748
 }
