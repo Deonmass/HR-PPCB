@@ -72,10 +72,10 @@
       {
         "id": "p-61",
         "house": "61",
-        "name": "Mechanical Vulcanizer",
-        "matricule": "",
+        "name": "Dimenene Luzayadio Pamphil",
+        "matricule": "70000099",
         "purpose": "Position to be filled",
-        "badge": "role"
+        "badge": "proposal"
       },
       {
         "id": "p-mtgzp6ic-h91c",
@@ -91,7 +91,7 @@
         "name": "Mechanical Foreman",
         "matricule": "",
         "purpose": "",
-        "badge": "proposal"
+        "badge": "role"
       },
       {
         "id": "p-mtgzz4k7-bqxl",
@@ -107,6 +107,22 @@
         "name": "Production Superintendent",
         "matricule": "",
         "purpose": "",
+        "badge": "role"
+      },
+      {
+        "id": "p-mxd6nmfq-p4b2",
+        "house": "15",
+        "name": "",
+        "matricule": "",
+        "purpose": "",
+        "badge": "role"
+      },
+      {
+        "id": "p-mxd6ycrn-7vg7",
+        "house": "50",
+        "name": "Massadi Gedeon Gedeon",
+        "matricule": "70000308",
+        "purpose": "",
         "badge": "proposal"
       }
     ]
@@ -115,5 +131,5 @@
     "kicker": "PPC · VILLAGE",
     "message": "Thank You"
   },
-  "updatedAt": "2026-08-31T08:55:38.698Z"
+  "updatedAt": "2026-12-07T11:34:11.008Z"
 }
