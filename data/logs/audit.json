@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002729",
+      "at": "2026-12-07T10:45:07.313Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.compilation",
+      "moduleLabel": "Timesheet — Compilation",
+      "action": "other",
+      "actionLabel": "Autre",
+      "summary": "Ajout compilation OT 12/2026 — 1 agent(s)",
+      "details": "70000302",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002728",
       "at": "2026-12-07T10:20:13.264Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1272445,5 +1272460,5 @@
       }
     }
   ],
-  "nextSeq": 2729
+  "nextSeq": 2730
 }
