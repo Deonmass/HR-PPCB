@@ -7234,6 +7234,23 @@
           },
           "updatedAt": "2026-12-07T08:47:19.853Z",
           "updatedBy": "admin"
+        },
+        "Production::2": {
+          "weekIndex": 2,
+          "department": "Production",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 2,
+              "ot16": 2.171,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-07T09:17:47.286Z",
+          "updatedBy": "admin"
         }
       }
     }
