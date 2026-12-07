@@ -928,6 +928,7 @@
       "grade": "C3",
       "jobTitle": "Supply Chain Officer",
       "localisation": "Lubudi",
+      "service": "",
       "company": "PPC Barnet DRC Manufacturing",
       "centreCout": "DL5110",
       "appointmentDate": "01/12/2025",
@@ -951,7 +952,7 @@
       "dureeContratMois": 24,
       "periodeEssaiMois": 5,
       "dateFinPeriodeEssai": "01/05/2026",
-      "dateFinContrat": "01/12/2027",
+      "dateFinContrat": "27/11/2026",
       "raisonExit": "NA",
       "essaiActions": "The Interim approvisal evaluation to be sent",
       "essaiResponsable": "Site Manager",
@@ -964,9 +965,9 @@
       "datePassageCdi": "",
       "cnss": "1199046614B",
       "nif": "F2593526S",
+      "telephone": "858579182",
       "createdAt": "2026-07-28T09:40:37.715Z",
-      "updatedAt": "2026-09-28T12:52:15.317Z",
-      "telephone": "858579182"
+      "updatedAt": "2026-12-07T10:17:39.197Z"
     },
     {
       "id": "550069ce-b57e-439b-8f29-023fc20b696e",
