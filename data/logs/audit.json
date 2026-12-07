@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002746",
+      "at": "2026-12-07T14:08:02.705Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion Serge.Muakasa@ppcdrc.cd",
+      "details": "Connexion de Serge Muakasa (Serge.Muakasa@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002745",
       "at": "2026-12-07T13:19:42.882Z",
       "userId": "admin",
@@ -1273071,5 +1273086,5 @@
       }
     }
   ],
-  "nextSeq": 2746
+  "nextSeq": 2747
 }
