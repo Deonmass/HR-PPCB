@@ -7026,6 +7026,23 @@
           },
           "updatedAt": "2026-12-07T08:28:48.993Z",
           "updatedBy": "admin"
+        },
+        "Quality Assurance::1": {
+          "weekIndex": 1,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.014,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-07T08:29:57.514Z",
+          "updatedBy": "admin"
         }
       }
     }
