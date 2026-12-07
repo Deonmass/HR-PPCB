@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002724",
+      "at": "2026-12-07T09:43:40.013Z",
+      "userId": "Charite.Tshimanga@ppcdrc.cd",
+      "userName": "Charite Tshimanga",
+      "userEmail": "Charite.Tshimanga@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion Charite.Tshimanga@ppcdrc.cd",
+      "details": "Connexion de Charite Tshimanga (Charite.Tshimanga@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002723",
       "at": "2026-12-07T09:33:04.111Z",
       "userId": "admin",
@@ -1272098,5 +1272113,5 @@
       }
     }
   ],
-  "nextSeq": 2724
+  "nextSeq": 2725
 }
