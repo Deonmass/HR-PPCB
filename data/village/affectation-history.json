@@ -142,6 +142,17 @@
       "ancienNumero": "",
       "raison": "Changement",
       "commentaire": ""
+    },
+    {
+      "date": "04/12/2026 11:27",
+      "action": "Affecter",
+      "matricule": "70000099",
+      "nom": "DIMENENE LUZAYADIO PAMPHIL",
+      "numeroVilla": "61",
+      "typeMaison": "Twins",
+      "ancienNumero": "",
+      "raison": "",
+      "commentaire": ""
     }
   ]
 }
