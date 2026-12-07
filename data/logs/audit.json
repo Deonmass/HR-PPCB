@@ -1,6 +1,44 @@
 {
   "entries": [
     {
+      "id": "log-002743",
+      "at": "2026-12-07T13:19:03.580Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement HS semaine 3 — Engineering (12/2026)",
+      "details": "Enregistrement HS semaine 3 — Engineering (12/2026)",
+      "after": {
+        "weekIndex": 3,
+        "department": "Engineering",
+        "weekFromTo": "du 30/11/2026 au 07/12/2026",
+        "locked": false,
+        "entries": {
+          "70000227": {
+            "matricule": "70000227",
+            "ot13": 2,
+            "ot16": 7,
+            "ot2": 9,
+            "night": 3
+          }
+        },
+        "updatedAt": "2026-12-07T13:18:58.077Z",
+        "updatedBy": "admin"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Engineering",
+        "weekIndex": 3
+      }
+    },
+    {
       "id": "log-002742",
       "at": "2026-12-07T12:44:35.300Z",
       "userId": "Charite.Tshimanga@ppcdrc.cd",
@@ -1272831,5 +1272869,5 @@
       }
     }
   ],
-  "nextSeq": 2743
+  "nextSeq": 2744
 }
