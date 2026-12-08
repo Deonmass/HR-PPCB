@@ -493,6 +493,90 @@ function addAllocationCriteriaBox(
   });
 }
 
+function groupKimpeseByDepartment(
+  agents: ReturnType<typeof buildZambaAgentsFromEmployees>,
+  dependants: Dependant[],
+): Array<{ departement: string; agents: number; personnes: number }> {
+  const personnesByMat = new Map<string, number>();
+  for (const item of dependants) {
+    const matricule = item.matricule.trim();
+    if (!matricule) continue;
+    personnesByMat.set(matricule, (personnesByMat.get(matricule) ?? 0) + 1);
+  }
+  const grouped = new Map<string, { agents: number; personnes: number }>();
+  for (const agent of agents) {
+    const departement = agent.departement.trim() || 'Non renseigné';
+    const current = grouped.get(departement) ?? { agents: 0, personnes: 0 };
+    current.agents += 1;
+    current.personnes += personnesByMat.get(agent.matricule.trim()) ?? 0;
+    grouped.set(departement, current);
+  }
+  return [...grouped.entries()]
+    .map(([departement, value]) => ({ departement, agents: value.agents, personnes: value.personnes }))
+    .sort((a, b) => b.agents - a.agents || a.departement.localeCompare(b.departement, 'fr'));
+}
+
+async function addKimpeseDepartmentSlide(
+  pptx: PptxGenJS,
+  deck: VillagePresentation,
+  agents: ReturnType<typeof buildZambaAgentsFromEmployees>,
+  dependants: Dependant[],
+): Promise<void> {
+  const rows = groupKimpeseByDepartment(agents, dependants);
+  const s = pptx.addSlide();
+  await paintSlideCanvas(s);
+  addChrome(s, 'By department — Kimpese', deck.period, undefined, deck.chromeKicker);
+  s.addText('Agents without a house in the village', {
+    x: 0.4, y: 0.82, w: 8, h: 0.24,
+    fontSize: 12, color: PPC.muted, fontFace: FONT,
+  });
+  s.addText(`${agents.length} agents`, {
+    x: 8.5, y: 0.82, w: 4.4, h: 0.24,
+    fontSize: 12, bold: true, color: PPC.ink, fontFace: FONT, align: 'right',
+  });
+
+  const header = [
+    headerCell('Department', { align: 'left' }),
+    headerCell('Agents'),
+    headerCell('With family'),
+  ];
+  const body = rows.map((row, i) => {
+    const fill = i % 2 === 0 ? PPC.white : PPC.panel;
+    return [
+      bodyCell(enLabel(row.departement), fill, { bold: true, align: 'left' }),
+      bodyCell(String(row.agents), fill, { bold: true }),
+      bodyCell(String(row.personnes), fill),
+    ];
+  });
+  const totalAgents = rows.reduce((sum, row) => sum + row.agents, 0);
+  const totalPersonnes = rows.reduce((sum, row) => sum + row.personnes, 0);
+  body.push([
+    bodyCell('Total', PPC.redSoft, { bold: true, align: 'left' }),
+    bodyCell(String(totalAgents), PPC.redSoft, { bold: true, color: PPC.red }),
+    bodyCell(String(totalPersonnes), PPC.redSoft, { bold: true, color: PPC.red }),
+  ]);
+  if (!rows.length) {
+    body.splice(0, body.length, [
+      bodyCell('No agent in Kimpese', PPC.white, { align: 'left' }),
+      bodyCell('—', PPC.white),
+      bodyCell('—', PPC.white),
+    ]);
+  }
+
+  const rowH = Math.min(0.36, 5.5 / Math.max(2, body.length + 1));
+  s.addTable([header, ...body], {
+    x: 0.4,
+    y: 1.18,
+    w: 12.53,
+    colW: [7.2, 2.5, 2.83],
+    border: TABLE_BORDER,
+    fontFace: FONT,
+    valign: 'middle',
+    fontSize: 12,
+    rowH,
+  });
+}
+
 async function addEmptyHousesSlide(
   pptx: PptxGenJS,
   deck: VillagePresentation,
@@ -743,7 +827,7 @@ export async function buildVillagePptxBuffer(
   const deck = presentation ?? defaultVillagePresentation(employees);
   const stats = buildVillageDashboardStats(employees, dependants, maisons, tailles);
   const zamba = buildZambaAgentsFromEmployees(employees, dependants);
-  const { village } = splitVillageKimpese(zamba);
+  const { village, kimpese } = splitVillageKimpese(zamba);
   const occupancy = buildMaisonOccupancy(maisons, tailles, village, dependants);
 
   const pptx = new PptxGenJS();
@@ -754,6 +838,7 @@ export async function buildVillagePptxBuffer(
 
   await addCoverSlide(pptx, deck);
   await addDashboardSlide(pptx, deck, stats);
+  await addKimpeseDepartmentSlide(pptx, deck, kimpese, dependants);
   await addEmptyHousesSlide(pptx, deck, occupancy, tailles);
   await addProposalsSlide(pptx, deck, occupancy, tailles);
   await addThankYouSlide(pptx, deck);

@@ -21766,8 +21766,8 @@ html:not([data-theme='light']) .project-picker-list {
 .village-dashboard-tab {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  flex: none;
+  min-height: auto;
   gap: 0;
 }
 
@@ -21849,13 +21849,145 @@ html:not([data-theme='light']) .project-picker-list {
 }
 
 .village-dept-duo {
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  flex: none;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  align-items: stretch;
+}
+
+.village-dashboard-tab > .village-maison-type-panel {
+  height: auto;
+  overflow: visible;
+}
+
+.village-dashboard-tab .village-dept-duo .village-par-taille-panel {
+  height: 100%;
+  align-self: stretch;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.village-dashboard-tab .village-par-taille-scroll,
+.village-dashboard-tab .village-dept-taille-scroll {
+  flex: none;
+  min-height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.village-dashboard-tab .village-dept-taille-table th,
+.village-dashboard-tab .village-dept-taille-table td,
+.village-dashboard-tab .village-par-taille-table th,
+.village-dashboard-tab .village-par-taille-table td,
+.village-dashboard-tab .village-dept-taille-table th.num,
+.village-dashboard-tab .village-dept-taille-table td.num {
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.village-dashboard-tab .village-dept-taille-table th.num {
+  vertical-align: bottom;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  line-height: 1.15;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table th,
+.village-dashboard-tab .village-dept-duo .village-dept-kimpese-table th {
+  text-transform: none;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-scroll {
+  overflow: visible;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) th:first-child,
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) td:first-child {
+  width: 28%;
+  min-width: 0;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) th.num,
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) td.num {
+  width: auto;
+  min-width: 0;
 }
 
 .village-dept-kimpese-table th.num,
 .village-dept-kimpese-table td.num {
   width: 7.5rem;
   text-align: right;
+}
+
+.dashboard-list-modal.village-drilldown-modal {
+  width: min(1100px, 96vw);
+  max-width: min(1100px, 96vw);
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table {
+  table-layout: auto;
+  width: 100%;
+  min-width: 760px;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th,
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(1),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(1) {
+  width: 2.5rem;
+  max-width: 2.8rem;
+  white-space: nowrap;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(2),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(2) {
+  width: 7.2rem;
+  white-space: nowrap;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(3),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(3) {
+  width: 36%;
+  min-width: 14rem;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(4),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(4),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(5),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(5) {
+  width: 5.5rem;
+  white-space: nowrap;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(8),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(8),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(9),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(9) {
+  width: auto;
+  max-width: none;
 }
 
 .village-par-taille-panel {
@@ -41540,8 +41672,18 @@ html:not([data-theme='light']) .village-eligibilite-modal .village-eligibilite-t
 
 .village-eligibilite-modal .village-eligibilite-table {
   table-layout: fixed;
-  width: max(100%, 1220px);
-  min-width: 1220px;
+  width: max(100%, 1360px);
+  min-width: 1360px;
+}
+
+.village-eligibilite-modal .village-eligibilite-table th.village-eligibilite-col-dept,
+.village-eligibilite-modal .village-eligibilite-table td.village-eligibilite-col-dept {
+  width: 8.5rem;
+  min-width: 7rem;
+  white-space: normal;
+  word-break: break-word;
+  overflow: visible;
+  text-overflow: unset;
 }
 
 .village-eligibilite-modal .village-eligibilite-table th,

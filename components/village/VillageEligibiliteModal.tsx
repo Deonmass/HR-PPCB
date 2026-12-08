@@ -187,7 +187,7 @@ export default function VillageEligibiliteModal({ open, onClose }: Props) {
   const [search, setSearch] = useState('');
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
-  const [sortKey, setSortKey] = useState<SortKey>('nom');
+  const [sortKey, setSortKey] = useState<SortKey>('departement');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
   const [colFilters, setColFilters] = useState<Record<FilterKey, string[]>>(EMPTY_FILTERS);
   const [familyPanel, setFamilyPanel] = useState<{
@@ -629,12 +629,17 @@ export default function VillageEligibiliteModal({ open, onClose }: Props) {
                     selected={colFilters.fonction}
                     onChange={setColFilter('fonction')}
                     className="village-eligibilite-col-fonction"
-                    extraFilter={{
-                      label: 'Dépt',
-                      values: filterValues.departement,
-                      selected: colFilters.departement,
-                      onChange: setColFilter('departement'),
-                    }}
+                  />
+                  <FilterSortTh
+                    label="Département"
+                    column="departement"
+                    sortKey={sortKey}
+                    sortDir={sortDir}
+                    onSortDir={onSortDir}
+                    values={filterValues.departement}
+                    selected={colFilters.departement}
+                    onChange={setColFilter('departement')}
+                    className="village-eligibilite-col-dept"
                   />
                   <FilterSortTh
                     label="Grade"
@@ -709,16 +714,12 @@ export default function VillageEligibiliteModal({ open, onClose }: Props) {
                       </div>
                     </td>
                     <td className="village-eligibilite-col-fonction">
-                      <div className="village-eligibilite-fonction-cell">
-                        <span className="village-eligibilite-fonction-label" title={row.fonction}>
-                          {row.fonction}
-                        </span>
-                        {row.departement && row.departement !== '—' ? (
-                          <span className="village-eligibilite-dept-badge" title={row.departement}>
-                            {row.departement}
-                          </span>
-                        ) : null}
-                      </div>
+                      <span className="village-eligibilite-fonction-label" title={row.fonction}>
+                        {row.fonction}
+                      </span>
+                    </td>
+                    <td className="village-eligibilite-col-dept" title={row.departement}>
+                      {row.departement}
                     </td>
                     <td className="village-eligibilite-col-grade">{row.grade}</td>
                     <td
