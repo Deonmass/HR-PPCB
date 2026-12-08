@@ -35,7 +35,8 @@
         "name": "Fred Moleka Gbanga",
         "matricule": "70000109",
         "purpose": "Proposed assignment",
-        "badge": "proposal"
+        "postes": "",
+        "badge": "relocalisation"
       },
       {
         "id": "p-6",
@@ -43,7 +44,8 @@
         "name": "Ngoyi Muikulu Marcel",
         "matricule": "70000091",
         "purpose": "To be housed",
-        "badge": "proposal"
+        "postes": "",
+        "badge": "relocalisation"
       },
       {
         "id": "p-26b",
@@ -51,15 +53,17 @@
         "name": "Blanchard Muzo Nkiene",
         "matricule": "70000306",
         "purpose": "Proposed assignment",
-        "badge": "proposal"
+        "postes": "",
+        "badge": "affectation"
       },
       {
         "id": "p-45",
         "house": "45",
-        "name": "Guest house",
+        "name": "",
         "matricule": "",
         "purpose": "Overflow when the guest house is full",
-        "badge": "role"
+        "postes": "Guest house",
+        "badge": "affectation"
       },
       {
         "id": "p-mtgzp6ic-h91c",
@@ -67,15 +71,17 @@
         "name": "Muba Kayembe Jeremie",
         "matricule": "70000030",
         "purpose": "",
-        "badge": "proposal"
+        "postes": "",
+        "badge": "relocalisation"
       },
       {
         "id": "p-mtgzt2e9-085x",
         "house": "72",
-        "name": "Mechanical Foreman",
+        "name": "",
         "matricule": "",
         "purpose": "",
-        "badge": "role"
+        "postes": "Mechanical Foreman",
+        "badge": "affectation"
       },
       {
         "id": "p-mtgzz4k7-bqxl",
@@ -83,23 +89,26 @@
         "name": "Bompeta Mpingo Erick",
         "matricule": "70000205",
         "purpose": "",
-        "badge": "proposal"
+        "postes": "",
+        "badge": "affectation"
       },
       {
         "id": "p-mth0034g-nwy3",
         "house": "31",
-        "name": "Production Superintendent",
+        "name": "",
         "matricule": "",
         "purpose": "",
-        "badge": "role"
+        "postes": "Production Superintendent",
+        "badge": "affectation"
       },
       {
         "id": "p-mxd6nmfq-p4b2",
         "house": "15",
-        "name": "Warehouse Admin",
+        "name": "",
         "matricule": "",
         "purpose": "",
-        "badge": "role"
+        "postes": "Warehouse Admin",
+        "badge": "affectation"
       },
       {
         "id": "p-mxd6ycrn-7vg7",
@@ -107,7 +116,8 @@
         "name": "Massadi Gedeon Gedeon",
         "matricule": "70000308",
         "purpose": "",
-        "badge": "proposal"
+        "postes": "",
+        "badge": "affectation"
       }
     ]
   },
@@ -115,5 +125,5 @@
     "kicker": "PPC · VILLAGE",
     "message": "Thank You"
   },
-  "updatedAt": "2026-12-08T07:28:08.439Z"
+  "updatedAt": "2026-12-08T08:29:15.755Z"
 }
