@@ -6830,6 +6830,29 @@
       "recordId": "cr-1796297368087",
       "source": "app",
       "createdAt": "2026-12-03T11:29:28.768Z"
+    },
+    {
+      "id": "mo-cr-1796722110251",
+      "site": "kinshasa",
+      "sr": "169",
+      "registerDate": "2026-12-08",
+      "missionRef": "PPCB-DOC-HR-KN 263/12/2026",
+      "matricule": "70000256",
+      "employeeName": "KAHASHA MBASHA PATRICK",
+      "category": "",
+      "title": "Managing Director",
+      "purpose": "Visite Mensuelle",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-08",
+      "returnDate": "2026-12-11",
+      "days": 4,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796722110251",
+      "source": "app",
+      "createdAt": "2026-12-08T09:28:30.792Z"
     }
   ]
 }
