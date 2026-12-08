@@ -230,7 +230,18 @@
       "tripDays": 4,
       "totalBudget": 0,
       "recordId": "cr-1796727285805"
+    },
+    {
+      "rowIndex": 31,
+      "date": "2026-12-08",
+      "ref": "PPCB-DOC-HR-KN 265/12/2026",
+      "employee": "MUZILA EBALOSONG Papy (70000297)",
+      "department": "Sales and Marketing — Marketing Manager",
+      "travelDates": "30/11/2026 → 04/12/2026",
+      "tripDays": 5,
+      "totalBudget": 0,
+      "recordId": "cr-1796737334837"
     }
   ],
-  "nextRowIndex": 31
+  "nextRowIndex": 32
 }
