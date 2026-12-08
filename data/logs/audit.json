@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002768",
+      "at": "2026-12-08T08:29:23.065Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.maisons",
+      "moduleLabel": "Village — Maisons",
+      "action": "other",
+      "actionLabel": "Autre",
+      "summary": "Enregistrement présentation village",
+      "details": "Enregistrement présentation village",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002767",
       "at": "2026-12-08T08:25:49.826Z",
       "userId": "admin",
@@ -2098919,5 +2098934,5 @@
       }
     }
   ],
-  "nextSeq": 2768
+  "nextSeq": 2769
 }
