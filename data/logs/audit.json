@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002756",
+      "at": "2026-12-08T06:48:58.512Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.assign",
+      "moduleLabel": "Village — Affectations",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Affectation 70000091 → maison 72",
+      "details": "Affectation 70000091 → maison 72",
+      "after": {
+        "id": 390,
+        "matricule": "70000091",
+        "pactilis": "164341",
+        "statut": "Employé",
+        "sexe": "M",
+        "nom": "NGOYI MUIKULU MARCEL",
+        "localisation": "Zamba",
+        "numeroVilla": "72",
+        "typeMaison": "Twins",
+        "dateEntreeVillage": "2021-12-08",
+        "dateNaissance": "05/10/1974",
+        "age": 51,
+        "compositionFamille": 1,
+        "enfants": 2,
+        "total": 4,
+        "commentaires": "",
+        "lienDocument": "",
+        "employeNom": "NGOYI MUIKULU MARCEL",
+        "departement": "Engineering"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "matricule": "70000091",
+        "numeroVilla": "72",
+        "ancienNumero": "6"
+      }
+    },
+    {
       "id": "log-002755",
       "at": "2026-12-08T06:47:44.279Z",
       "userId": "admin",
@@ -2098553,5 +2098594,5 @@
       }
     }
   ],
-  "nextSeq": 2756
+  "nextSeq": 2757
 }
