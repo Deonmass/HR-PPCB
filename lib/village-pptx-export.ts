@@ -15,6 +15,7 @@ import {
   resolveMaisonTypeLabel,
   splitVillageKimpese,
 } from './village-agents';
+import { buildKimpeseEligibiliteRows } from './village-eligibilite-build';
 import type { VillagePresentation } from './village-presentation';
 import { defaultVillagePresentation, DEFAULT_ALLOCATION_CRITERIA } from './village-presentation';
 import { formatRate, ratioToRate } from './format-rate';
@@ -577,6 +578,80 @@ async function addKimpeseDepartmentSlide(
   });
 }
 
+async function addEligibiliteSlide(
+  pptx: PptxGenJS,
+  deck: VillagePresentation,
+  employees: Employee[],
+  dependants: Dependant[],
+): Promise<void> {
+  const rows = buildKimpeseEligibiliteRows(employees, dependants, { entries: {} })
+    .slice()
+    .sort((a, b) =>
+      a.departement.localeCompare(b.departement, 'fr')
+      || a.nom.localeCompare(b.nom, 'fr'),
+    );
+  const pageSize = 16;
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+
+  for (let page = 0; page < pages; page += 1) {
+    const s = pptx.addSlide();
+    await paintSlideCanvas(s);
+    const suffix = pages > 1 ? ` (${page + 1}/${pages})` : '';
+    addChrome(s, `Éligibilité au village${suffix}`, deck.period, undefined, deck.chromeKicker);
+    s.addText('Agents à Kimpese', {
+      x: 0.4, y: 0.82, w: 8, h: 0.24,
+      fontSize: 12, color: PPC.muted, fontFace: FONT,
+    });
+    s.addText(`${rows.length} agents`, {
+      x: 8.5, y: 0.82, w: 4.4, h: 0.24,
+      fontSize: 12, bold: true, color: PPC.ink, fontFace: FONT, align: 'right',
+    });
+
+    const header = [
+      headerCell('Nom', { align: 'left' }),
+      headerCell('Fonction', { align: 'left' }),
+      headerCell('Dép.', { align: 'left' }),
+      headerCell('Grade'),
+      headerCell('Ancienneté'),
+      headerCell('Dépendants'),
+    ];
+    const slice = rows.slice(page * pageSize, (page + 1) * pageSize);
+    const body = slice.map((row, i) => {
+      const fill = i % 2 === 0 ? PPC.white : PPC.panel;
+      return [
+        bodyCell(row.nom || '—', fill, { bold: true, align: 'left' }),
+        bodyCell(row.fonction || '—', fill, { align: 'left' }),
+        bodyCell(enLabel(row.departement), fill, { align: 'left' }),
+        bodyCell(row.grade || '—', fill),
+        bodyCell(row.anciennete || '—', fill),
+        bodyCell(String(row.dependantsCount), fill, { bold: true }),
+      ];
+    });
+    if (!body.length) {
+      body.push([
+        bodyCell('Aucun agent à Kimpese', PPC.white, { align: 'left' }),
+        bodyCell('—', PPC.white),
+        bodyCell('—', PPC.white),
+        bodyCell('—', PPC.white),
+        bodyCell('—', PPC.white),
+        bodyCell('—', PPC.white),
+      ]);
+    }
+
+    s.addTable([header, ...body], {
+      x: 0.4,
+      y: 1.16,
+      w: 12.53,
+      colW: [2.7, 3.15, 2.35, 0.95, 1.7, 1.68],
+      border: TABLE_BORDER,
+      fontFace: FONT,
+      valign: 'middle',
+      fontSize: 10,
+      rowH: 0.32,
+    });
+  }
+}
+
 async function addEmptyHousesSlide(
   pptx: PptxGenJS,
   deck: VillagePresentation,
@@ -697,7 +772,15 @@ async function addProposalsSlide(
 
   const items = deck.proposals.items.length
     ? deck.proposals.items
-    : [{ id: 'empty', house: '—', name: 'No proposal', matricule: '', purpose: '', badge: 'proposal' as const }];
+    : [{
+        id: 'empty',
+        house: '—',
+        name: 'No proposal',
+        matricule: '',
+        purpose: '',
+        postes: '',
+        badge: 'affectation' as const,
+      }];
   const startY = deck.proposals.note ? 1.08 : 0.92;
   const available = 7.22 - startY;
   const rowH = Math.min(0.82, available / Math.max(items.length, 1));
@@ -714,10 +797,18 @@ async function addProposalsSlide(
     const status = occupantNow
       ? `Currently: ${formatDisplayName(occupantNow.nom)}`
       : 'Currently vacant';
-    const roleOnly = spec.badge === 'role';
-    const name = spec.name || '—';
-    const matricule = roleOnly ? '' : spec.matricule;
-    const job = spec.purpose;
+    const agentName = spec.matricule ? (spec.name || '—') : '';
+    const postes = String(spec.postes || '').trim();
+    const title = agentName || postes || spec.name || '—';
+    const matricule = spec.matricule;
+    const meta = [
+      spec.purpose,
+      matricule ? `ID ${matricule}` : '',
+      agentName && postes ? `Postes : ${postes}` : '',
+    ]
+      .filter(Boolean)
+      .join('  ·  ');
+    const isMove = spec.badge === 'relocalisation';
 
     s.addShape('roundRect', {
       x: 0.4, y, w: cardW, h: Math.max(0.62, rowH - 0.08),
@@ -738,41 +829,36 @@ async function addProposalsSlide(
       align: 'center', valign: 'middle',
     });
 
-    s.addText(name, {
-      x: 1.85, y: y + 0.08, w: 6.4, h: 0.26,
+    s.addText(title, {
+      x: 1.85, y: y + 0.08, w: 5.55, h: 0.26,
       fontSize: 14, bold: true, color: PPC.ink, fontFace: FONT_TITLE,
     });
-    s.addText(
-      [job, matricule ? `ID ${matricule}` : '']
-        .filter(Boolean)
-        .join('  ·  ') || ' ',
-      {
-        x: 1.85, y: y + 0.34, w: 6.4, h: 0.22,
-        fontSize: 11, color: PPC.muted, fontFace: FONT,
-      },
-    );
+    s.addText(meta || ' ', {
+      x: 1.85, y: y + 0.34, w: 5.55, h: 0.22,
+      fontSize: 11, color: PPC.muted, fontFace: FONT,
+    });
 
     s.addText(enLabel(type), {
-      x: 8.35, y: y + 0.08, w: 2.2, h: 0.26,
+      x: 7.5, y: y + 0.08, w: 2.15, h: 0.26,
       fontSize: 12, bold: true, color: PPC.red, fontFace: FONT, align: 'right',
     });
     s.addText(status, {
-      x: 8.35, y: y + 0.34, w: 2.2, h: 0.22,
+      x: 7.5, y: y + 0.34, w: 2.15, h: 0.22,
       fontSize: 10, color: PPC.muted, fontFace: FONT, align: 'right',
     });
 
-    const badgeFill = roleOnly ? PPC.warningSoft : PPC.infoSoft;
-    const badgeColor = roleOnly ? PPC.warning : PPC.info;
-    const badgeLabel = roleOnly ? 'Role / use' : 'Proposal';
+    const badgeFill = isMove ? PPC.warningSoft : PPC.infoSoft;
+    const badgeColor = isMove ? PPC.warning : PPC.info;
+    const badgeLabel = isMove ? 'Relocalisation' : 'Affectation';
     s.addShape('roundRect', {
-      x: 10.7, y: y + 0.16, w: 2.05, h: 0.32,
+      x: 9.8, y: y + 0.16, w: 2.95, h: 0.32,
       fill: { color: badgeFill },
       line: { color: badgeFill },
       rectRadius: 0.06,
     });
     s.addText(badgeLabel, {
-      x: 10.7, y: y + 0.16, w: 2.05, h: 0.32,
-      fontSize: 10, bold: true, color: badgeColor, fontFace: FONT,
+      x: 9.8, y: y + 0.16, w: 2.95, h: 0.32,
+      fontSize: 11, bold: true, color: badgeColor, fontFace: FONT,
       align: 'center', valign: 'middle',
     });
   });
@@ -839,6 +925,7 @@ export async function buildVillagePptxBuffer(
   await addCoverSlide(pptx, deck);
   await addDashboardSlide(pptx, deck, stats);
   await addKimpeseDepartmentSlide(pptx, deck, kimpese, dependants);
+  await addEligibiliteSlide(pptx, deck, employees, dependants);
   await addEmptyHousesSlide(pptx, deck, occupancy, tailles);
   await addProposalsSlide(pptx, deck, occupancy, tailles);
   await addThankYouSlide(pptx, deck);

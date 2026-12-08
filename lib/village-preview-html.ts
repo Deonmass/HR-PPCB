@@ -295,7 +295,15 @@ function renderProposals(
 ): string {
   const items = deck.proposals.items.length
     ? deck.proposals.items
-    : [{ id: 'empty', house: '—', name: 'No proposal', matricule: '', purpose: '', badge: 'proposal' as const }];
+    : [{
+        id: 'empty',
+        house: '—',
+        name: 'No proposal',
+        matricule: '',
+        purpose: '',
+        postes: '',
+        badge: 'affectation' as const,
+      }];
   const cards = items
     .map((spec) => {
       const maison = findMaison(occupancy, spec.house);
@@ -307,21 +315,28 @@ function renderProposals(
       const status = occupantNow
         ? `Currently: ${formatDisplayName(occupantNow.nom)}`
         : 'Currently vacant';
-      const roleOnly = spec.badge === 'role';
-      const meta = [spec.purpose, !roleOnly && spec.matricule ? `ID ${spec.matricule}` : '']
+      const agentName = spec.matricule ? spec.name : '';
+      const postes = String(spec.postes || '').trim();
+      const title = agentName || postes || spec.name || '—';
+      const isMove = spec.badge === 'relocalisation';
+      const meta = [
+        spec.purpose,
+        spec.matricule ? `ID ${spec.matricule}` : '',
+        agentName && postes ? `Postes : ${postes}` : '',
+      ]
         .filter(Boolean)
         .join('  ·  ');
       return `<article class="proposal">
         <span class="house">${esc(houseLabel)}</span>
         <div class="who">
-          <strong>${esc(spec.name || '—')}</strong>
+          <strong>${esc(title)}</strong>
           <span>${esc(meta || ' ')}</span>
         </div>
         <div class="meta">
           <strong>${esc(enLabel(type))}</strong>
           <span>${esc(status)}</span>
         </div>
-        <span class="tag ${roleOnly ? 'role' : 'prop'}">${roleOnly ? 'Role / use' : 'Proposal'}</span>
+        <span class="tag ${isMove ? 'role' : 'prop'}">${isMove ? 'Relocalisation' : 'Affectation'}</span>
       </article>`;
     })
     .join('');
@@ -510,7 +525,7 @@ export function buildVillagePreviewHtml(
   .proposal-list { display: flex; flex-direction: column; gap: 5px; overflow: auto; min-height: 0; flex: 1; }
   .proposal {
     display: grid;
-    grid-template-columns: 72px 1fr 160px 92px;
+    grid-template-columns: 72px 1fr 150px 118px;
     gap: 8px;
     align-items: center;
     background: #fff;
