@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002774",
+      "at": "2026-12-08T10:21:31.253Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.maisons",
+      "moduleLabel": "Village — Maisons",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export Excel éligibilité village (35 agents, 135 lignes famille, 1255ms)",
+      "details": "Export Excel éligibilité village (35 agents, 135 lignes famille, 1255ms)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002773",
       "at": "2026-12-08T10:16:30.371Z",
       "userId": "admin",
@@ -2099916,5 +2099931,5 @@
       }
     }
   ],
-  "nextSeq": 2774
+  "nextSeq": 2775
 }
