@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002775",
+      "at": "2026-12-08T10:22:07.079Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.maisons",
+      "moduleLabel": "Village — Maisons",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export village (VILLAGE_KIMPESE_2026-12-08.xlsx)",
+      "details": "Fichier Excel exporté : VILLAGE_KIMPESE_2026-12-08.xlsx",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002774",
       "at": "2026-12-08T10:21:31.253Z",
       "userId": "admin",
@@ -2099931,5 +2099946,5 @@
       }
     }
   ],
-  "nextSeq": 2775
+  "nextSeq": 2776
 }
