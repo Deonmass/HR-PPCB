@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002792",
+      "at": "2026-12-08T14:55:36.395Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 264/12/2026",
+      "details": "Fichier TRIP BUDGET FORM - KILENDA BANGI ALI.xlsx (trip-budget)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002791",
       "at": "2026-12-08T14:55:18.306Z",
       "userId": "Marie.Yowali",
@@ -2107440,5 +2107455,5 @@
       }
     }
   ],
-  "nextSeq": 2792
+  "nextSeq": 2793
 }
