@@ -106,7 +106,6 @@ export function buildEligibiliteRowsFromAgents(
 /** Base + détail famille pour export Excel (uniquement les agents fournis). */
 export function buildEligibiliteFamilyExport(
   rows: VillageEligibiliteRow[],
-  dependants: Dependant[],
 ): {
   base: Array<{
     matricule: string;
@@ -125,27 +124,16 @@ export function buildEligibiliteFamilyExport(
     age: string;
   }>;
 } {
-  const wanted = new Set(
-    rows.map((r) => String(r.matricule || '').trim()).filter(Boolean),
-  );
-  const groups = buildFamilyGroups(dependants).filter((g) =>
-    wanted.has(String(g.matricule || '').trim()),
-  );
-  const byMatGroup = new Map(
-    groups.map((g) => [String(g.matricule || '').trim(), g] as const),
-  );
-
   const base = rows.map((row) => {
     const mat = String(row.matricule || '').trim();
-    const group = byMatGroup.get(mat);
-    const famille = group?.famille ?? [];
+    const famille = row.famille ?? [];
     return {
       matricule: mat,
       nom: row.nom,
       dependantsCount: famille.length,
       enfantsCount: famille.filter((m) => isChildStatut(m.statut)).length,
       dependantsNames: famille
-        .map((m) => formatDisplayName(m.nom))
+        .map((m) => m.nom)
         .filter(Boolean)
         .join(' ; '),
     };
@@ -153,8 +141,7 @@ export function buildEligibiliteFamilyExport(
 
   const detail = rows.flatMap((row) => {
     const mat = String(row.matricule || '').trim();
-    const group = byMatGroup.get(mat);
-    const famille = group?.famille ?? [];
+    const famille = row.famille ?? [];
     if (famille.length === 0) {
       return [
         {

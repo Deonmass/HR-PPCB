@@ -446,7 +446,7 @@ export default function VillageEligibiliteModal({ open, onClose }: Props) {
     if (!canExport) return;
     setExporting(true);
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 10_000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 120_000);
     try {
       if (dirty && canEdit) {
         const res = await fetch('/api/village/eligibilite', {

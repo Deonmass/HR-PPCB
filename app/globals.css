@@ -21843,8 +21843,19 @@ html:not([data-theme='light']) .project-picker-list {
   flex-shrink: 0;
 }
 
-.village-dashboard-tab > .village-tables-duo {
+.village-dashboard-tab > .village-tables-duo,
+.village-dashboard-tab > .village-maison-type-panel {
   margin-top: 0.85rem;
+}
+
+.village-dept-duo {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+}
+
+.village-dept-kimpese-table th.num,
+.village-dept-kimpese-table td.num {
+  width: 7.5rem;
+  text-align: right;
 }
 
 .village-par-taille-panel {

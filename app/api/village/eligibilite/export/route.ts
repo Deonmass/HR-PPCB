@@ -14,7 +14,7 @@ import {
 import { readVillageEligibilite } from '@/lib/village-eligibilite-store';
 
 export const runtime = 'nodejs';
-export const maxDuration = 10;
+export const maxDuration = 60;
 
 const VIEW = [
   { menuId: 'village.maisons', action: 'view' as const },
@@ -49,10 +49,7 @@ export async function GET() {
       dependantsData.dependants,
       data,
     );
-    const { base, detail } = buildEligibiliteFamilyExport(
-      rows,
-      dependantsData.dependants,
-    );
+    const { base, detail } = buildEligibiliteFamilyExport(rows);
     const buffer = await buildVillageEligibiliteWorkbookBuffer(rows, base, detail);
     const filename = villageEligibiliteExportFilename();
     const elapsed = Date.now() - started;
