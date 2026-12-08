@@ -54,28 +54,12 @@
         "badge": "proposal"
       },
       {
-        "id": "p-28b",
-        "house": "Studio 28B",
-        "name": "Archipp Mulenda",
-        "matricule": "70000270",
-        "purpose": "Proposed assignment",
-        "badge": "proposal"
-      },
-      {
         "id": "p-45",
         "house": "45",
         "name": "Guest house",
         "matricule": "",
         "purpose": "Overflow when the guest house is full",
         "badge": "role"
-      },
-      {
-        "id": "p-61",
-        "house": "61",
-        "name": "Dimenene Luzayadio Pamphil",
-        "matricule": "70000099",
-        "purpose": "Position to be filled",
-        "badge": "proposal"
       },
       {
         "id": "p-mtgzp6ic-h91c",
@@ -112,7 +96,7 @@
       {
         "id": "p-mxd6nmfq-p4b2",
         "house": "15",
-        "name": "",
+        "name": "Warehouse Admin",
         "matricule": "",
         "purpose": "",
         "badge": "role"
@@ -131,5 +115,5 @@
     "kicker": "PPC · VILLAGE",
     "message": "Thank You"
   },
-  "updatedAt": "2026-12-07T11:36:27.335Z"
+  "updatedAt": "2026-12-08T07:28:08.439Z"
 }
