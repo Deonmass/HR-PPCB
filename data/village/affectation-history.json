@@ -175,6 +175,17 @@
       "ancienNumero": "6",
       "raison": "0",
       "commentaire": ""
+    },
+    {
+      "date": "08/12/2026 06:50",
+      "action": "Liberer",
+      "matricule": "70000205",
+      "nom": "BOMPETA MPINGO ERICK",
+      "numeroVilla": "",
+      "typeMaison": "Twins",
+      "ancienNumero": "25",
+      "raison": "",
+      "commentaire": ""
     }
   ]
 }
