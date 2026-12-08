@@ -4,6 +4,7 @@ import { readEmployees } from '@/lib/employees-json-store';
 import { checkAnyPermission } from '@/lib/require-permission';
 import { normalizeVillagePresentation } from '@/lib/village-presentation';
 import { readVillagePresentation } from '@/lib/village-presentation-store';
+import { buildKimpeseEligibiliteRows } from '@/lib/village-eligibilite-build';
 import { buildVillagePreviewHtml } from '@/lib/village-preview-html';
 import {
   buildMaisonOccupancy,
@@ -47,11 +48,30 @@ async function previewHtml(rawPresentation?: unknown) {
     village,
     dependantsData.dependants,
   );
+  const eligibilite = buildKimpeseEligibiliteRows(
+    employees,
+    dependantsData.dependants,
+    { entries: {} },
+  )
+    .slice()
+    .sort((a, b) =>
+      a.departement.localeCompare(b.departement, 'fr')
+      || a.nom.localeCompare(b.nom, 'fr'),
+    )
+    .map((row) => ({
+      nom: row.nom,
+      fonction: row.fonction,
+      departement: row.departement,
+      grade: row.grade,
+      anciennete: row.anciennete,
+      dependantsCount: row.dependantsCount,
+    }));
   const html = buildVillagePreviewHtml(
     presentation,
     stats,
     occupancy,
     catalog.tailles,
+    eligibilite,
   );
   return new NextResponse(html, {
     headers: {
