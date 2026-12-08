@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002793",
+      "at": "2026-12-08T14:55:53.591Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 264/12/2026",
+      "details": "Fichier Formulaire d'autorisation de voyage - KILENDA BANGI ALI.docx (travel-authorization)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002792",
       "at": "2026-12-08T14:55:36.395Z",
       "userId": "Marie.Yowali",
@@ -2107455,5 +2107470,5 @@
       }
     }
   ],
-  "nextSeq": 2793
+  "nextSeq": 2794
 }
