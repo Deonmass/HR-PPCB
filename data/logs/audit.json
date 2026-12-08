@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002769",
+      "at": "2026-12-08T08:38:06.271Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.maisons",
+      "moduleLabel": "Village — Maisons",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export présentation village (VILLAGE_MAISONS_2026-12-08.pptx)",
+      "details": "Fichier PowerPoint exporté : VILLAGE_MAISONS_2026-12-08.pptx",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002768",
       "at": "2026-12-08T08:29:23.065Z",
       "userId": "admin",
@@ -2098934,5 +2098949,5 @@
       }
     }
   ],
-  "nextSeq": 2769
+  "nextSeq": 2770
 }
