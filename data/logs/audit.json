@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002758",
+      "at": "2026-12-08T06:51:21.610Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.assign",
+      "moduleLabel": "Village — Affectations",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Affectation 70000030 → maison 25",
+      "details": "Affectation 70000030 → maison 25",
+      "after": {
+        "id": 335,
+        "matricule": "70000030",
+        "pactilis": "164290",
+        "statut": "Employé",
+        "sexe": "M",
+        "nom": "MUBA KAYEMBE JEREMIE",
+        "localisation": "Zamba",
+        "numeroVilla": "25",
+        "typeMaison": "Twins",
+        "dateEntreeVillage": "2020-12-08",
+        "dateNaissance": "10/08/1989",
+        "age": 36,
+        "compositionFamille": 1,
+        "enfants": 2,
+        "total": 4,
+        "commentaires": "",
+        "lienDocument": "",
+        "employeNom": "MUBA KAYEMBE JEREMIE",
+        "departement": "Production"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "matricule": "70000030",
+        "numeroVilla": "25",
+        "ancienNumero": "20"
+      }
+    },
+    {
       "id": "log-002757",
       "at": "2026-12-08T06:50:16.260Z",
       "userId": "admin",
@@ -2098635,5 +2098676,5 @@
       }
     }
   ],
-  "nextSeq": 2758
+  "nextSeq": 2759
 }
