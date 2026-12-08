@@ -6876,6 +6876,29 @@
       "recordId": "cr-1796727285805",
       "source": "app",
       "createdAt": "2026-12-08T10:54:46.388Z"
+    },
+    {
+      "id": "mo-cr-1796737334837",
+      "site": "kinshasa",
+      "sr": "171",
+      "registerDate": "2026-12-08",
+      "missionRef": "PPCB-DOC-HR-KN 265/12/2026",
+      "matricule": "70000297",
+      "employeeName": "MUZILA EBALOSONG Papy",
+      "category": "",
+      "title": "Marketing Manager",
+      "purpose": "Visite Clients et reunions",
+      "destination": "Angola",
+      "transportMeans": "Aérien (Avion)",
+      "departureDate": "2026-11-30",
+      "returnDate": "2026-12-04",
+      "days": 5,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796737334837",
+      "source": "app",
+      "createdAt": "2026-12-08T13:42:15.473Z"
     }
   ]
 }
