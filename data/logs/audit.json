@@ -1,6 +1,93 @@
 {
   "entries": [
     {
+      "id": "log-002777",
+      "at": "2026-12-08T10:54:49.463Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796727285805",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 264/12/2026",
+      "details": "Documents générés (SSE) pour KILENDA BANGI ALI (PPCB-DOC-HR-KN 264/12/2026)",
+      "after": {
+        "id": "cr-1796727285805",
+        "type": "cash-request",
+        "createdAt": "2026-12-08T10:54:46.388Z",
+        "missionRef": "PPCB-DOC-HR-KN 264/12/2026",
+        "employeeMatricule": "70000176",
+        "employeeName": "KILENDA BANGI ALI",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8710",
+        "requestorLine": "KILENDA BANGI ALI (70000176)        Department : Human Resources        Coast center : KC8710",
+        "objet": "Visite Mensuelle",
+        "requestDate": "2026-12-08",
+        "travel": {
+          "position": "Driver",
+          "department": "Human Resources",
+          "tripPurpose": "Visite Mensuelle",
+          "costCenter": "KC8710",
+          "documentDate": "2026-12-08",
+          "departureDate": "2026-12-08",
+          "departurePlace": "",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-11",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "KILENDA BANGI ALI",
+              "matricule": "70000176",
+              "position": "Driver"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - KILENDA BANGI ALI.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - KILENDA BANGI ALI.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - KILENDA BANGI ALI.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - KILENDA BANGI ALI.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002776",
       "at": "2026-12-08T10:26:26.882Z",
       "userId": "admin",
@@ -2099961,5 +2100048,5 @@
       }
     }
   ],
-  "nextSeq": 2777
+  "nextSeq": 2778
 }
