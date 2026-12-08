@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002755",
+      "at": "2026-12-08T06:47:44.279Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.assign",
+      "moduleLabel": "Village — Affectations",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Affectation 70000109 → maison 31",
+      "details": "Affectation 70000109 → maison 31",
+      "after": {
+        "id": 309,
+        "matricule": "70000109",
+        "pactilis": "164261",
+        "statut": "Employé",
+        "sexe": "M",
+        "nom": "MOLEKA GBANGA FRED",
+        "localisation": "Zamba",
+        "numeroVilla": "31",
+        "typeMaison": "Twins",
+        "dateEntreeVillage": "2020-12-08",
+        "dateNaissance": "18/07/1990",
+        "age": 36,
+        "compositionFamille": 1,
+        "enfants": 5,
+        "total": 7,
+        "commentaires": "",
+        "lienDocument": "",
+        "employeNom": "MOLEKA GBANGA FRED",
+        "departement": "Engineering"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "matricule": "70000109",
+        "numeroVilla": "31",
+        "ancienNumero": "5"
+      }
+    },
+    {
       "id": "log-002754",
       "at": "2026-12-08T06:40:18.957Z",
       "userId": "admin",
@@ -2098512,5 +2098553,5 @@
       }
     }
   ],
-  "nextSeq": 2755
+  "nextSeq": 2756
 }
