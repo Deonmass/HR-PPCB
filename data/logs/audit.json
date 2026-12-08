@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002762",
+      "at": "2026-12-08T07:37:57.826Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxee04qb-2lyupp",
+      "summary": "Cas santé — VANGU VANGU · PALUDISME SIMPLE",
+      "details": "Cas santé — VANGU VANGU · PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-mxee04qb-2lyupp",
+        "date": "2026-12-04",
+        "nom": "VANGU",
+        "postnom": "VANGU",
+        "sexe": "F",
+        "age": 35,
+        "typeMalade": "EPOUSE",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN  , ANTI PYRETIQUE INJECTABLE ET BUVABLE ,MULTIVIT COMPRIME ET SERUM ORALVITAMINE EN SIROP",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-08T07:37:54.419Z",
+        "updatedAt": "2026-12-08T07:37:54.419Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002761",
       "at": "2026-12-08T07:35:03.224Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2098748,5 +2098790,5 @@
       }
     }
   ],
-  "nextSeq": 2762
+  "nextSeq": 2763
 }
