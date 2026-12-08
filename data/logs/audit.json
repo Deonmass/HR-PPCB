@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002761",
+      "at": "2026-12-08T07:35:03.224Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxedwdlm-lw292o",
+      "summary": "Cas santé — MUSAKO KINZONZOLI MOISE · HYPERTENSION ARTERIELLE",
+      "details": "Cas santé — MUSAKO KINZONZOLI MOISE · HYPERTENSION ARTERIELLE",
+      "after": {
+        "id": "sante-mxedwdlm-lw292o",
+        "date": "2026-12-04",
+        "nom": "MUSAKO",
+        "postnom": "KINZONZOLI MOISE",
+        "sexe": "M",
+        "age": 32,
+        "typeMalade": "AGENT",
+        "pathologie": "HYPERTENSION ARTERIELLE",
+        "traitement": "Serum physiologique et 2 ampoules de vitamine c",
+        "reference": "IME",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000083",
+        "employeeNom": "MUSAKO KINZONZOLI MOISE",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-08T07:34:59.290Z",
+        "updatedAt": "2026-12-08T07:34:59.290Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002760",
       "at": "2026-12-08T07:33:17.327Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2098706,5 +2098748,5 @@
       }
     }
   ],
-  "nextSeq": 2761
+  "nextSeq": 2762
 }
