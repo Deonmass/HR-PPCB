@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002757",
+      "at": "2026-12-08T06:50:16.260Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.assign",
+      "moduleLabel": "Village — Affectations",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Libération logement 70000205",
+      "details": "Libération logement 70000205",
+      "after": {
+        "id": 55,
+        "matricule": "70000205",
+        "pactilis": "163983",
+        "statut": "Employé",
+        "sexe": "M",
+        "nom": "BOMPETA MPINGO ERICK",
+        "localisation": "Zamba",
+        "numeroVilla": "",
+        "typeMaison": "",
+        "dateEntreeVillage": "",
+        "dateNaissance": "01/06/1991",
+        "age": 35,
+        "compositionFamille": 1,
+        "enfants": 0,
+        "total": 2,
+        "commentaires": "",
+        "lienDocument": "",
+        "employeNom": "BOMPETA MPINGO ERICK",
+        "departement": "Sales and Marketing"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "matricule": "70000205",
+        "numeroVilla": "",
+        "ancienNumero": "25"
+      }
+    },
+    {
       "id": "log-002756",
       "at": "2026-12-08T06:48:58.512Z",
       "userId": "admin",
@@ -2098594,5 +2098635,5 @@
       }
     }
   ],
-  "nextSeq": 2757
+  "nextSeq": 2758
 }
