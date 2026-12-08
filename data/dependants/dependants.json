@@ -15395,6 +15395,27 @@
       "lienDocument": "",
       "createdAt": "2026-10-27T07:14:18.076Z",
       "updatedAt": "2026-10-27T09:47:26.987Z"
+    },
+    {
+      "id": 740,
+      "employeeId": "8b95fe26-5b1c-4777-9460-cb991edf6b84",
+      "matricule": "70000311",
+      "pactilis": "",
+      "statut": "Employé",
+      "sexe": "F",
+      "nom": "KADIMA MPINGA MINOU Fleur",
+      "localisation": "HQ",
+      "numeroVilla": "",
+      "typeMaison": "",
+      "dateNaissance": "10/10/1994",
+      "age": 32,
+      "compositionFamille": 0,
+      "enfants": 0,
+      "total": 1,
+      "commentaires": "",
+      "lienDocument": "",
+      "createdAt": "2026-12-08T12:57:54.773Z",
+      "updatedAt": "2026-12-08T12:57:54.773Z"
     }
   ]
 }
