@@ -5039,6 +5039,34 @@
       },
       "createdAt": "2026-10-27T07:14:12.536Z",
       "updatedAt": "2026-12-01T10:22:18.206Z"
+    },
+    {
+      "id": "1ec515e3-ff49-4c77-80fc-97fb62d64690",
+      "employeeId": "8b95fe26-5b1c-4777-9460-cb991edf6b84",
+      "matricule": "70000311",
+      "documents": {
+        "Copie carte electeur passeport": "N",
+        "2 Photos passeport": "N",
+        "Acte de mariage": "N",
+        "Acte certificat naissance enfants": "N",
+        "Extrait casier judiciaire": "N",
+        "Attestation fin service": "N",
+        "Diplome releve notes": "N",
+        "Certificat residence expat": "N",
+        "Aptitude physique": "N",
+        "Curriculum vitae": "N",
+        "No CNSS": "N",
+        "RRF": "N",
+        "References recues": "N",
+        "Fiche induction": "N",
+        "Accuse reception code conduite": "N",
+        "IT arrival form": "N",
+        "SAP input form": "N",
+        "Contrat travail Onem": "N",
+        "Contrat Bail village PPC": "N"
+      },
+      "createdAt": "2026-12-08T12:57:47.671Z",
+      "updatedAt": "2026-12-08T12:57:47.671Z"
     }
   ]
 }
