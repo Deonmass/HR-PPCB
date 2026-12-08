@@ -1,6 +1,153 @@
 {
   "entries": [
     {
+      "id": "log-002790",
+      "at": "2026-12-08T14:55:02.135Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796741698188",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 264/12/2026",
+      "details": "Documents générés (SSE) pour KILENDA BANGI ALI (PPCB-DOC-HR-KN 264/12/2026)",
+      "after": {
+        "id": "cr-1796741698188",
+        "type": "cash-request",
+        "createdAt": "2026-12-08T14:54:58.996Z",
+        "missionRef": "PPCB-DOC-HR-KN 264/12/2026",
+        "employeeMatricule": "70000176",
+        "employeeName": "KILENDA BANGI ALI",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8710",
+        "requestorLine": "KILENDA BANGI ALI (70000176)        Department : Human Resources        Coast center : KC8710",
+        "objet": "Reunion mensuelle",
+        "requestDate": "2026-12-08",
+        "travel": {
+          "position": "Driver",
+          "department": "Human Resources",
+          "tripPurpose": "Reunion mensuelle",
+          "costCenter": "KC8710",
+          "documentDate": "2026-12-08",
+          "departureDate": "2026-12-09",
+          "departurePlace": "KINSHASA",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-11",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "Accommodation ( Required)",
+              "amount": 0
+            },
+            {
+              "label": "Food allowance",
+              "amount": 50
+            },
+            {
+              "label": "Trip allowance",
+              "amount": 50
+            },
+            {
+              "label": "Transport (if required)",
+              "amount": 10
+            },
+            {
+              "label": "Airport Tax ( If required)",
+              "amount": 0
+            },
+            {
+              "label": "Toll ( if required)",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "KILENDA BANGI ALI",
+              "matricule": "70000176",
+              "position": "Driver"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "2",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 150
+          },
+          {
+            "ref": "3",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 150
+          },
+          {
+            "ref": "4",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 30
+          },
+          {
+            "ref": "5",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "6",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 330,
+        "fileName": "Cash Request - KILENDA BANGI ALI.xlsx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - KILENDA BANGI ALI.xlsx",
+        "files": [
+          {
+            "type": "cash-request",
+            "fileName": "Cash Request - KILENDA BANGI ALI.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - KILENDA BANGI ALI.xlsx"
+          },
+          {
+            "type": "trip-budget",
+            "fileName": "TRIP BUDGET FORM - KILENDA BANGI ALI.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/TRIP BUDGET FORM - KILENDA BANGI ALI.xlsx"
+          },
+          {
+            "type": "travel-authorization",
+            "fileName": "Formulaire d'autorisation de voyage - KILENDA BANGI ALI.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Formulaire d'autorisation de voyage - KILENDA BANGI ALI.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002789",
       "at": "2026-12-08T13:42:36.513Z",
       "userId": "Marie.Yowali",
@@ -2107278,5 +2107425,5 @@
       }
     }
   ],
-  "nextSeq": 2790
+  "nextSeq": 2791
 }
