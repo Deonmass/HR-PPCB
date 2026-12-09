@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002824",
+      "at": "2026-12-09T12:39:36.578Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-129",
+      "summary": "Voyage PVC-0129 SENDA BAKOMISA Zamba Kinshasa Zamba",
+      "details": "Voyage PVC-0129 SENDA BAKOMISA Zamba Kinshasa Zamba",
+      "after": {
+        "id": "pvc-129",
+        "numero": "PVC-0129",
+        "date": "2026-12-04",
+        "voyageur": "SENDA BAKOMISA",
+        "voyageurMatricule": "CHRS_PPC0114",
+        "departement": "Human Resources",
+        "centreCout": "KM5413",
+        "destination": "Zamba Kinshasa Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 2,
+        "coutHotel": 200,
+        "categorieHotel": "Hotel platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 200,
+        "createdAt": "2026-12-09T12:39:33.060Z",
+        "updatedAt": "2026-12-09T12:39:33.060Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002823",
       "at": "2026-12-09T12:38:23.517Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109289,5 +2109330,5 @@
       }
     }
   ],
-  "nextSeq": 2824
+  "nextSeq": 2825
 }
