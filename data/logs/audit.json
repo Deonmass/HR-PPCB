@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002828",
+      "at": "2026-12-09T12:49:05.913Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-132",
+      "summary": "Voyage PVC-0132 MUZILA EBALOSONG Papy Kinshasa Luanda Kinshasa",
+      "details": "Voyage PVC-0132 MUZILA EBALOSONG Papy Kinshasa Luanda Kinshasa",
+      "after": {
+        "id": "pvc-132",
+        "numero": "PVC-0132",
+        "date": "2026-11-27",
+        "voyageur": "MUZILA EBALOSONG Papy",
+        "voyageurMatricule": "70000297",
+        "departement": "Sales and Marketing",
+        "centreCout": "KC6310",
+        "destination": "Kinshasa Luanda Kinshasa",
+        "ticketAvion": 1194,
+        "visaVolant": 150,
+        "lettreLegaliser": 0,
+        "goPass": 55,
+        "transfert": 60,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 1459,
+        "createdAt": "2026-12-09T12:49:00.360Z",
+        "updatedAt": "2026-12-09T12:49:00.360Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002827",
       "at": "2026-12-09T12:44:54.920Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109477,5 +2109518,5 @@
       }
     }
   ],
-  "nextSeq": 2828
+  "nextSeq": 2829
 }
