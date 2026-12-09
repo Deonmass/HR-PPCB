@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002835",
+      "at": "2026-12-09T13:10:48.757Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-139",
+      "summary": "Voyage PVC-0139 MOLONGA LYONGA ANDREW Kinshasa Douala",
+      "details": "Voyage PVC-0139 MOLONGA LYONGA ANDREW Kinshasa Douala",
+      "after": {
+        "id": "pvc-139",
+        "numero": "PVC-0139",
+        "date": "2026-12-09",
+        "voyageur": "MOLONGA LYONGA ANDREW",
+        "voyageurMatricule": "70000252",
+        "departement": "MD Office",
+        "centreCout": "KM5410",
+        "destination": "Kinshasa Douala",
+        "ticketAvion": 0,
+        "visaVolant": 1132,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 1132,
+        "createdAt": "2026-12-09T13:10:42.680Z",
+        "updatedAt": "2026-12-09T13:10:42.680Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002834",
       "at": "2026-12-09T12:57:42.771Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109764,5 +2109805,5 @@
       }
     }
   ],
-  "nextSeq": 2835
+  "nextSeq": 2836
 }
