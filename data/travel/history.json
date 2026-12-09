@@ -241,7 +241,18 @@
       "tripDays": 5,
       "totalBudget": 0,
       "recordId": "cr-1796737334837"
+    },
+    {
+      "rowIndex": 32,
+      "date": "2026-12-09",
+      "ref": "PPCB-DOC-HR-KN 266/12/2026",
+      "employee": "ZODULUA GADUA Jean Jacques (70000009)",
+      "department": "Human Resources — Driver",
+      "travelDates": "10/12/2026 → 10/12/2026",
+      "tripDays": 1,
+      "totalBudget": 210,
+      "recordId": "cr-1796810180869"
     }
   ],
-  "nextRowIndex": 32
+  "nextRowIndex": 33
 }
