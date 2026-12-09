@@ -1,6 +1,93 @@
 {
   "entries": [
     {
+      "id": "log-002806",
+      "at": "2026-12-09T10:11:39.746Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796811096263",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 270/12/2026",
+      "details": "Documents générés (SSE) pour SAMBA LUINDA HONORE (PPCB-DOC-HR-KN 270/12/2026)",
+      "after": {
+        "id": "cr-1796811096263",
+        "type": "cash-request",
+        "createdAt": "2026-12-09T10:11:36.860Z",
+        "missionRef": "PPCB-DOC-HR-KN 270/12/2026",
+        "employeeMatricule": "70000130",
+        "employeeName": "SAMBA LUINDA HONORE",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8710",
+        "requestorLine": "SAMBA LUINDA HONORE (70000130)        Department : Human Resources        Coast center : KC8710",
+        "objet": "Accompagné  Maître Biyou à Zamba",
+        "requestDate": "2026-12-09",
+        "travel": {
+          "position": "Driver",
+          "department": "Human Resources",
+          "tripPurpose": "Accompagné  Maître Biyou à Zamba",
+          "costCenter": "KC8710",
+          "documentDate": "2026-12-09",
+          "departureDate": "2026-12-10",
+          "departurePlace": "",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-11",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "SAMBA LUINDA HONORE",
+              "matricule": "70000130",
+              "position": "Driver"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - SAMBA LUINDA HONORE.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - SAMBA LUINDA HONORE.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - SAMBA LUINDA HONORE.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - SAMBA LUINDA HONORE.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002805",
       "at": "2026-12-09T10:08:27.227Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108382,5 +2108469,5 @@
       }
     }
   ],
-  "nextSeq": 2806
+  "nextSeq": 2807
 }
