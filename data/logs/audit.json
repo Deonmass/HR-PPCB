@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002803",
+      "at": "2026-12-09T10:05:53.426Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 268/12/2026",
+      "details": "Fichier TRIP BUDGET FORM - SAMBA LUINDA HONORE.xlsx (trip-budget)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002802",
       "at": "2026-12-09T10:05:35.589Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108215,5 +2108230,5 @@
       }
     }
   ],
-  "nextSeq": 2803
+  "nextSeq": 2804
 }
