@@ -1,6 +1,71 @@
 {
   "entries": [
     {
+      "id": "log-002817",
+      "at": "2026-12-09T12:28:24.537Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-124",
+      "summary": "Modification voyage PVC-0124 LUCIO DA CONCEICAO",
+      "details": "Modification voyage PVC-0124 LUCIO DA CONCEICAO",
+      "before": {
+        "id": "pvc-124",
+        "numero": "PVC-0124",
+        "date": "2026-12-09",
+        "voyageur": "LUCIO DA CONCEICAO",
+        "voyageurMatricule": "70000232",
+        "departement": "Engineering",
+        "centreCout": "KM5314",
+        "destination": "Zamba Kinshasa Lubumabshi",
+        "ticketAvion": 630,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 30,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 760,
+        "createdAt": "2026-12-09T12:27:42.921Z",
+        "updatedAt": "2026-12-09T12:27:42.921Z"
+      },
+      "after": {
+        "id": "pvc-124",
+        "numero": "PVC-0124",
+        "date": "2026-12-09",
+        "voyageur": "LUCIO DA CONCEICAO",
+        "voyageurMatricule": "70000232",
+        "departement": "Engineering",
+        "centreCout": "KM5314",
+        "destination": "Zamba Kinshasa Lubumabshi",
+        "ticketAvion": 630,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 30,
+        "transfert": 60,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 820,
+        "createdAt": "2026-12-09T12:27:42.921Z",
+        "updatedAt": "2026-12-09T12:28:18.618Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002816",
       "at": "2026-12-09T12:27:48.492Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108930,5 +2108995,5 @@
       }
     }
   ],
-  "nextSeq": 2817
+  "nextSeq": 2818
 }
