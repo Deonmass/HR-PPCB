@@ -263,7 +263,18 @@
       "tripDays": 1,
       "totalBudget": 210,
       "recordId": "cr-1796810389706"
+    },
+    {
+      "rowIndex": 34,
+      "date": "2026-12-09",
+      "ref": "PPCB-DOC-HR-KN 268/12/2026",
+      "employee": "SAMBA LUINDA HONORE (70000130)",
+      "department": "Human Resources — Driver",
+      "travelDates": "10/12/2026 → 11/12/2026",
+      "tripDays": 2,
+      "totalBudget": 210,
+      "recordId": "cr-1796810731860"
     }
   ],
-  "nextRowIndex": 34
+  "nextRowIndex": 35
 }
