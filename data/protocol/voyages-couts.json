@@ -2749,16 +2749,16 @@
       "visaVolant": 0,
       "lettreLegaliser": 0,
       "goPass": 30,
-      "transfert": 0,
+      "transfert": 60,
       "hotelNuit": 130,
       "nbreNuits": 5,
       "coutHotel": 650,
       "categorieHotel": "Congo Palace de Kisangani",
-      "appartement": 60,
+      "appartement": 0,
       "autresCharges": 0,
       "coutTotal": 1300,
       "createdAt": "2026-11-26T15:18:53.130Z",
-      "updatedAt": "2026-11-26T15:19:41.732Z"
+      "updatedAt": "2026-12-09T12:41:05.573Z"
     },
     {
       "id": "pvc-119",
