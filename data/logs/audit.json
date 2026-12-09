@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002805",
+      "at": "2026-12-09T10:08:27.227Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 269/12/2026",
+      "details": "Fichier Formulaire d'autorisation de voyage - SAMBA LUINDA HONORE.docx (travel-authorization)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002804",
       "at": "2026-12-09T10:08:08.497Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108367,5 +2108382,5 @@
       }
     }
   ],
-  "nextSeq": 2805
+  "nextSeq": 2806
 }
