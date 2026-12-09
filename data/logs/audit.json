@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002836",
+      "at": "2026-12-09T13:12:27.410Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-140",
+      "summary": "Voyage PVC-0140 Boham Ayeche Algerie Zamba",
+      "details": "Voyage PVC-0140 Boham Ayeche Algerie Zamba",
+      "after": {
+        "id": "pvc-140",
+        "numero": "PVC-0140",
+        "date": "2026-12-09",
+        "voyageur": "Boham Ayeche",
+        "voyageurMatricule": "",
+        "departement": "Engineering",
+        "centreCout": "KM5310",
+        "destination": "Algerie Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 350,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 350,
+        "createdAt": "2026-12-09T13:12:19.729Z",
+        "updatedAt": "2026-12-09T13:12:19.729Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002835",
       "at": "2026-12-09T13:10:48.757Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109805,5 +2109846,5 @@
       }
     }
   ],
-  "nextSeq": 2836
+  "nextSeq": 2837
 }
