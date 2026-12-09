@@ -7014,6 +7014,29 @@
       "recordId": "cr-1796811096263",
       "source": "app",
       "createdAt": "2026-12-09T10:11:36.860Z"
+    },
+    {
+      "id": "mo-cr-1796811138676",
+      "site": "kinshasa",
+      "sr": "177",
+      "registerDate": "2026-12-09",
+      "missionRef": "PPCB-DOC-HR-KN 265/12/2026",
+      "matricule": "70000009",
+      "employeeName": "ZODULUA GADUA Jean Jacques",
+      "category": "",
+      "title": "Driver",
+      "purpose": "Accompagner Mme Carine, Mr Benny, Mr Michael a Zamba",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-02",
+      "returnDate": "2026-12-04",
+      "days": 3,
+      "type": "",
+      "amount": 330,
+      "observation": "",
+      "recordId": "cr-1796811138676",
+      "source": "app",
+      "createdAt": "2026-12-09T10:12:19.363Z"
     }
   ]
 }
