@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002814",
+      "at": "2026-12-09T11:39:49.269Z",
+      "userId": "berth.lubenzo",
+      "userName": "Berth Lubenzo",
+      "userEmail": "Berth.Lubenzo@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion Berth.Lubenzo@ppcdrc.cd",
+      "details": "Connexion de Berth Lubenzo (Berth.Lubenzo@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002813",
       "at": "2026-12-09T10:18:51.417Z",
       "userId": "Marie.Yowali",
@@ -2108833,5 +2108848,5 @@
       }
     }
   ],
-  "nextSeq": 2814
+  "nextSeq": 2815
 }
