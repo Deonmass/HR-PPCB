@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002818",
+      "at": "2026-12-09T12:29:38.756Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-125",
+      "summary": "Voyage PVC-0125 MAKENGELE KISAMBU HENOCK Zamba Kinshasa Zamba",
+      "details": "Voyage PVC-0125 MAKENGELE KISAMBU HENOCK Zamba Kinshasa Zamba",
+      "after": {
+        "id": "pvc-125",
+        "numero": "PVC-0125",
+        "date": "2026-12-09",
+        "voyageur": "MAKENGELE KISAMBU HENOCK",
+        "voyageurMatricule": "CHRS_PPC0049",
+        "departement": "Human Resources",
+        "centreCout": "KM5413",
+        "destination": "Zamba Kinshasa Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 100,
+        "createdAt": "2026-12-09T12:29:32.694Z",
+        "updatedAt": "2026-12-09T12:29:32.694Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002817",
       "at": "2026-12-09T12:28:24.537Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108995,5 +2109036,5 @@
       }
     }
   ],
-  "nextSeq": 2818
+  "nextSeq": 2819
 }
