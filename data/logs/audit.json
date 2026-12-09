@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002819",
+      "at": "2026-12-09T12:31:44.433Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-126",
+      "summary": "Voyage PVC-0126 KILONDO WOLENG STEPHANE Zamba Kinshasa Zamba",
+      "details": "Voyage PVC-0126 KILONDO WOLENG STEPHANE Zamba Kinshasa Zamba",
+      "after": {
+        "id": "pvc-126",
+        "numero": "PVC-0126",
+        "date": "2026-12-06",
+        "voyageur": "KILONDO WOLENG STEPHANE",
+        "voyageurMatricule": "70000275",
+        "departement": "Legal",
+        "centreCout": "KC9111",
+        "destination": "Zamba Kinshasa Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 6,
+        "coutHotel": 600,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 600,
+        "createdAt": "2026-12-09T12:31:38.858Z",
+        "updatedAt": "2026-12-09T12:31:38.858Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002818",
       "at": "2026-12-09T12:29:38.756Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109036,5 +2109077,5 @@
       }
     }
   ],
-  "nextSeq": 2819
+  "nextSeq": 2820
 }
