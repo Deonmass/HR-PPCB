@@ -1,6 +1,53 @@
 {
   "entries": [
     {
+      "id": "log-002838",
+      "at": "2026-12-09T13:17:13.960Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "charroi.voyages",
+      "moduleLabel": "Charroi — Voyages",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "charroi.voyage",
+      "entityId": "vyg-050",
+      "summary": "Demande de voyage VYG-0050 KAHASHA MBASHA PATRICK Kinshasa → Zamba (Village)",
+      "details": "Demande de voyage VYG-0050 KAHASHA MBASHA PATRICK Kinshasa → Zamba (Village)",
+      "after": {
+        "id": "vyg-050",
+        "numero": "VYG-0050",
+        "passagerNom": "KAHASHA MBASHA PATRICK",
+        "passagerMatricule": "70000256",
+        "passagerInterne": true,
+        "nombrePersonnes": 1,
+        "depart": "Kinshasa",
+        "destination": "Zamba (Village)",
+        "dateDepart": "2026-12-09",
+        "heureDepart": "05:00",
+        "dateArrivee": "",
+        "heureArrivee": "",
+        "motif": "Mission a Zamba",
+        "notes": "",
+        "status": "demande",
+        "chauffeurNom": "",
+        "chauffeurMatricule": "",
+        "chauffeurInterne": false,
+        "vehiculeMode": "",
+        "vehiculeId": "",
+        "vehiculeLibelle": "",
+        "foodAllowance": 0,
+        "foodForTheRoad": 0,
+        "tollGate": 0,
+        "confirmedAt": "",
+        "completedAt": "",
+        "createdAt": "2026-12-09T13:17:07.319Z",
+        "updatedAt": "2026-12-09T13:17:07.319Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002837",
       "at": "2026-12-09T13:14:29.288Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109887,5 +2109934,5 @@
       }
     }
   ],
-  "nextSeq": 2838
+  "nextSeq": 2839
 }
