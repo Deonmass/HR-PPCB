@@ -2893,16 +2893,16 @@
       "visaVolant": 0,
       "lettreLegaliser": 0,
       "goPass": 30,
-      "transfert": 0,
+      "transfert": 60,
       "hotelNuit": 100,
       "nbreNuits": 1,
       "coutHotel": 100,
       "categorieHotel": "Hotel Platunium",
       "appartement": 0,
       "autresCharges": 0,
-      "coutTotal": 760,
+      "coutTotal": 820,
       "createdAt": "2026-12-09T12:27:42.921Z",
-      "updatedAt": "2026-12-09T12:27:42.921Z"
+      "updatedAt": "2026-12-09T12:28:18.618Z"
     }
   ],
   "nextSeq": 125
