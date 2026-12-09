@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002845",
+      "at": "2026-12-09T19:08:18.389Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxgi3rrb-pa7rbu",
+      "summary": "Cas santé — BASAKUMUNA LUZOLO · ANNOREXIE",
+      "details": "Cas santé — BASAKUMUNA LUZOLO · ANNOREXIE",
+      "after": {
+        "id": "sante-mxgi3rrb-pa7rbu",
+        "date": "2026-12-08",
+        "nom": "BASAKUMUNA",
+        "postnom": "LUZOLO",
+        "sexe": "F",
+        "age": 6,
+        "typeMalade": "ENFANT",
+        "pathologie": "ANNOREXIE",
+        "traitement": "MULTIVIT SIROP",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000015",
+        "employeeNom": "LUZOLO NSEMBOLO THOMAS",
+        "dependantId": 238,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-09T19:08:15.047Z",
+        "updatedAt": "2026-12-09T19:08:15.047Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002844",
       "at": "2026-12-09T13:29:38.972Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2110336,5 +2110378,5 @@
       }
     }
   ],
-  "nextSeq": 2845
+  "nextSeq": 2846
 }
