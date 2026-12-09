@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002832",
+      "at": "2026-12-09T12:55:17.310Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-136",
+      "summary": "Voyage PVC-0136 MANSIAMINA DIANLEMVO PATIENCE Lubumabshi Kinshasa",
+      "details": "Voyage PVC-0136 MANSIAMINA DIANLEMVO PATIENCE Lubumabshi Kinshasa",
+      "after": {
+        "id": "pvc-136",
+        "numero": "PVC-0136",
+        "date": "2026-11-28",
+        "voyageur": "MANSIAMINA DIANLEMVO PATIENCE",
+        "voyageurMatricule": "70000216",
+        "departement": "Engineering",
+        "centreCout": "KM5310",
+        "destination": "Lubumabshi Kinshasa",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 70,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 170,
+        "createdAt": "2026-12-09T12:55:10.882Z",
+        "updatedAt": "2026-12-09T12:55:10.882Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002831",
       "at": "2026-12-09T12:53:36.679Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109641,5 +2109682,5 @@
       }
     }
   ],
-  "nextSeq": 2832
+  "nextSeq": 2833
 }
