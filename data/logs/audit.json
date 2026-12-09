@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002812",
+      "at": "2026-12-09T10:18:32.319Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 265/12/2026",
+      "details": "Fichier TRIP BUDGET FORM - ZODULUA GADUA Jean Jacques.xlsx (trip-budget)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002811",
       "at": "2026-12-09T10:18:15.877Z",
       "userId": "Marie.Yowali",
@@ -2108803,5 +2108818,5 @@
       }
     }
   ],
-  "nextSeq": 2812
+  "nextSeq": 2813
 }
