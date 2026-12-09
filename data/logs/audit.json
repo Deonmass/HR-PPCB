@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002815",
+      "at": "2026-12-09T12:24:26.943Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-123",
+      "summary": "Voyage PVC-0123 MUSAKO KINZONZOLI MOISE Zamba Matadi Zamba",
+      "details": "Voyage PVC-0123 MUSAKO KINZONZOLI MOISE Zamba Matadi Zamba",
+      "after": {
+        "id": "pvc-123",
+        "numero": "PVC-0123",
+        "date": "2026-12-09",
+        "voyageur": "MUSAKO KINZONZOLI MOISE",
+        "voyageurMatricule": "70000083",
+        "departement": "Quality Assurance",
+        "centreCout": "KM5510",
+        "destination": "Zamba Matadi Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 3,
+        "coutHotel": 300,
+        "categorieHotel": "Hotel Fortune Matadi",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 300,
+        "createdAt": "2026-12-09T12:24:20.640Z",
+        "updatedAt": "2026-12-09T12:24:20.640Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002814",
       "at": "2026-12-09T11:39:49.269Z",
       "userId": "berth.lubenzo",
@@ -2108848,5 +2108889,5 @@
       }
     }
   ],
-  "nextSeq": 2815
+  "nextSeq": 2816
 }
