@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002796",
+      "at": "2026-12-09T09:56:42.501Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 266/12/2026",
+      "details": "Fichier Cash Request - ZODULUA GADUA Jean Jacques.xlsx (cash-request)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002795",
       "at": "2026-12-09T09:56:24.616Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2107622,5 +2107637,5 @@
       }
     }
   ],
-  "nextSeq": 2796
+  "nextSeq": 2797
 }
