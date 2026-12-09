@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002823",
+      "at": "2026-12-09T12:38:23.517Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-128",
+      "summary": "Voyage PVC-0128 KANAHUNA LUZAYADIO MIRTHA Zamba Kinshasa Zamba",
+      "details": "Voyage PVC-0128 KANAHUNA LUZAYADIO MIRTHA Zamba Kinshasa Zamba",
+      "after": {
+        "id": "pvc-128",
+        "numero": "PVC-0128",
+        "date": "2026-12-04",
+        "voyageur": "KANAHUNA LUZAYADIO MIRTHA",
+        "voyageurMatricule": "70000101",
+        "departement": "Finance",
+        "centreCout": "KC8411",
+        "destination": "Zamba Kinshasa Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 2,
+        "coutHotel": 200,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 200,
+        "createdAt": "2026-12-09T12:38:17.219Z",
+        "updatedAt": "2026-12-09T12:38:17.219Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002822",
       "at": "2026-12-09T12:34:30.721Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109248,5 +2109289,5 @@
       }
     }
   ],
-  "nextSeq": 2823
+  "nextSeq": 2824
 }
