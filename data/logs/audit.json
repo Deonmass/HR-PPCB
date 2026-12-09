@@ -1,6 +1,153 @@
 {
   "entries": [
     {
+      "id": "log-002808",
+      "at": "2026-12-09T10:12:22.525Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796811138676",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 265/12/2026",
+      "details": "Documents générés (SSE) pour ZODULUA GADUA Jean Jacques (PPCB-DOC-HR-KN 265/12/2026)",
+      "after": {
+        "id": "cr-1796811138676",
+        "type": "cash-request",
+        "createdAt": "2026-12-09T10:12:19.363Z",
+        "missionRef": "PPCB-DOC-HR-KN 265/12/2026",
+        "employeeMatricule": "70000009",
+        "employeeName": "ZODULUA GADUA Jean Jacques",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8710",
+        "requestorLine": "ZODULUA GADUA Jean Jacques (70000009)        Department : Human Resources        Coast center : KC8710",
+        "objet": "Accompagner Mme Carine, Mr Benny, Mr Michael a Zamba",
+        "requestDate": "2026-12-09",
+        "travel": {
+          "position": "Driver",
+          "department": "Human Resources",
+          "tripPurpose": "Accompagner Mme Carine, Mr Benny, Mr Michael a Zamba",
+          "costCenter": "KC8710",
+          "documentDate": "2026-12-09",
+          "departureDate": "2026-12-02",
+          "departurePlace": "KINSHASA",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-04",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "Accommodation ( Required)",
+              "amount": 0
+            },
+            {
+              "label": "Food allowance",
+              "amount": 50
+            },
+            {
+              "label": "Trip allowance",
+              "amount": 50
+            },
+            {
+              "label": "Transport (if required)",
+              "amount": 10
+            },
+            {
+              "label": "Airport Tax ( If required)",
+              "amount": 0
+            },
+            {
+              "label": "Toll ( if required)",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "ZODULUA GADUA Jean Jacques",
+              "matricule": "70000009",
+              "position": "Driver"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "2",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 150
+          },
+          {
+            "ref": "3",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 150
+          },
+          {
+            "ref": "4",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 30
+          },
+          {
+            "ref": "5",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "6",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 330,
+        "fileName": "Cash Request - ZODULUA GADUA Jean Jacques.xlsx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - ZODULUA GADUA Jean Jacques.xlsx",
+        "files": [
+          {
+            "type": "cash-request",
+            "fileName": "Cash Request - ZODULUA GADUA Jean Jacques.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Cash Request - ZODULUA GADUA Jean Jacques.xlsx"
+          },
+          {
+            "type": "trip-budget",
+            "fileName": "TRIP BUDGET FORM - ZODULUA GADUA Jean Jacques.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/TRIP BUDGET FORM - ZODULUA GADUA Jean Jacques.xlsx"
+          },
+          {
+            "type": "travel-authorization",
+            "fileName": "Formulaire d'autorisation de voyage - ZODULUA GADUA Jean Jacques.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Formulaire d'autorisation de voyage - ZODULUA GADUA Jean Jacques.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002807",
       "at": "2026-12-09T10:11:58.383Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108484,5 +2108631,5 @@
       }
     }
   ],
-  "nextSeq": 2808
+  "nextSeq": 2809
 }
