@@ -6991,6 +6991,29 @@
       "recordId": "cr-1796810884699",
       "source": "app",
       "createdAt": "2026-12-09T10:08:05.320Z"
+    },
+    {
+      "id": "mo-cr-1796811096263",
+      "site": "kinshasa",
+      "sr": "176",
+      "registerDate": "2026-12-09",
+      "missionRef": "PPCB-DOC-HR-KN 270/12/2026",
+      "matricule": "70000130",
+      "employeeName": "SAMBA LUINDA HONORE",
+      "category": "",
+      "title": "Driver",
+      "purpose": "Accompagné  Maître Biyou à Zamba",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-10",
+      "returnDate": "2026-12-11",
+      "days": 2,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796811096263",
+      "source": "app",
+      "createdAt": "2026-12-09T10:11:36.860Z"
     }
   ]
 }
