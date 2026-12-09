@@ -1,6 +1,143 @@
 {
   "entries": [
     {
+      "id": "log-002802",
+      "at": "2026-12-09T10:05:35.589Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1796810731860",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 268/12/2026",
+      "details": "Documents générés (SSE) pour SAMBA LUINDA HONORE (PPCB-DOC-HR-KN 268/12/2026)",
+      "after": {
+        "id": "cr-1796810731860",
+        "type": "cash-request",
+        "createdAt": "2026-12-09T10:05:32.439Z",
+        "missionRef": "PPCB-DOC-HR-KN 268/12/2026",
+        "employeeMatricule": "70000130",
+        "employeeName": "SAMBA LUINDA HONORE",
+        "employeeDepartment": "Human Resources",
+        "costCenter": "KC8710",
+        "requestorLine": "SAMBA LUINDA HONORE (70000130)        Department : Human Resources        Coast center : KC8710",
+        "objet": "Accompagné de Maître Biyou à Zamba",
+        "requestDate": "2026-12-09",
+        "travel": {
+          "position": "Driver",
+          "department": "Human Resources",
+          "tripPurpose": "Accompagné de Maître Biyou à Zamba",
+          "costCenter": "KC8710",
+          "documentDate": "2026-12-09",
+          "departureDate": "2026-12-10",
+          "departurePlace": "",
+          "destinationPlace": "",
+          "returnDate": "2026-12-11",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "",
+          "budgetLines": [
+            {
+              "label": "Accommodation ( Required)",
+              "amount": 0
+            },
+            {
+              "label": "Food allowance",
+              "amount": 50
+            },
+            {
+              "label": "Trip allowance",
+              "amount": 50
+            },
+            {
+              "label": "Transport (if required)",
+              "amount": 5
+            },
+            {
+              "label": "Airport Tax ( If required)",
+              "amount": 0
+            },
+            {
+              "label": "Toll ( if required)",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "SAMBA LUINDA HONORE",
+              "matricule": "70000130",
+              "position": "Driver"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "2",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "3",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 100
+          },
+          {
+            "ref": "4",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 10
+          },
+          {
+            "ref": "5",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "6",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 210,
+        "fileName": "TRIP BUDGET FORM - SAMBA LUINDA HONORE.xlsx",
+        "filePath": "/tmp/hr-rh-app/travel/output/TRIP BUDGET FORM - SAMBA LUINDA HONORE.xlsx",
+        "files": [
+          {
+            "type": "trip-budget",
+            "fileName": "TRIP BUDGET FORM - SAMBA LUINDA HONORE.xlsx",
+            "filePath": "/tmp/hr-rh-app/travel/output/TRIP BUDGET FORM - SAMBA LUINDA HONORE.xlsx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002801",
       "at": "2026-12-09T10:02:15.657Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108078,5 +2108215,5 @@
       }
     }
   ],
-  "nextSeq": 2802
+  "nextSeq": 2803
 }
