@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002847",
+      "at": "2026-12-09T19:21:36.134Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxgikvdy-yzuldb",
+      "summary": "Cas santé — ONOSAMBA FALCON · GONFLEMENT DU LEVRE SUPERIUERE",
+      "details": "Cas santé — ONOSAMBA FALCON · GONFLEMENT DU LEVRE SUPERIUERE",
+      "after": {
+        "id": "sante-mxgikvdy-yzuldb",
+        "date": "2026-12-09",
+        "nom": "ONOSAMBA",
+        "postnom": "FALCON",
+        "sexe": "M",
+        "age": 8,
+        "typeMalade": "ENFANT",
+        "pathologie": "GONFLEMENT DU LEVRE SUPERIUERE",
+        "traitement": "Ibuprofene comprime et buccodent",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "ONOSAMBA LUNDI LUND",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-09T19:21:32.902Z",
+        "updatedAt": "2026-12-09T19:21:32.902Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002846",
       "at": "2026-12-09T19:09:29.333Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2110420,5 +2110462,5 @@
       }
     }
   ],
-  "nextSeq": 2847
+  "nextSeq": 2848
 }
