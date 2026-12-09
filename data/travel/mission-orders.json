@@ -6899,6 +6899,29 @@
       "recordId": "cr-1796737334837",
       "source": "app",
       "createdAt": "2026-12-08T13:42:15.473Z"
+    },
+    {
+      "id": "mo-cr-1796810180869",
+      "site": "kinshasa",
+      "sr": "172",
+      "registerDate": "2026-12-10",
+      "missionRef": "PPCB-DOC-HR-KN 266/12/2026",
+      "matricule": "70000009",
+      "employeeName": "ZODULUA GADUA Jean Jacques",
+      "category": "",
+      "title": "Driver",
+      "purpose": "Accompagné de Maître Biyou à Zamba",
+      "destination": "",
+      "transportMeans": "",
+      "departureDate": "2026-12-10",
+      "returnDate": "2026-12-10",
+      "days": 1,
+      "type": "",
+      "amount": 210,
+      "observation": "",
+      "recordId": "cr-1796810180869",
+      "source": "app",
+      "createdAt": "2026-12-09T09:56:21.532Z"
     }
   ]
 }
