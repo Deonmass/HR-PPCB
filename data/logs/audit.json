@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002813",
+      "at": "2026-12-09T10:18:51.417Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 265/12/2026",
+      "details": "Fichier Formulaire d'autorisation de voyage - ZODULUA GADUA Jean Jacques.docx (travel-authorization)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002812",
       "at": "2026-12-09T10:18:32.319Z",
       "userId": "Marie.Yowali",
@@ -2108818,5 +2108833,5 @@
       }
     }
   ],
-  "nextSeq": 2813
+  "nextSeq": 2814
 }
