@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002807",
+      "at": "2026-12-09T10:11:58.383Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Téléchargement document voyage PPCB-DOC-HR-KN 270/12/2026",
+      "details": "Fichier Ordre de mission - SAMBA LUINDA HONORE.docx (mission-order)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002806",
       "at": "2026-12-09T10:11:39.746Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2108469,5 +2108484,5 @@
       }
     }
   ],
-  "nextSeq": 2807
+  "nextSeq": 2808
 }
