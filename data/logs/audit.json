@@ -1,6 +1,47 @@
 {
   "entries": [
     {
+      "id": "log-002830",
+      "at": "2026-12-09T12:52:11.199Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-134",
+      "summary": "Voyage PVC-0134 TENDA DIWASILUA BINGI Zamba Kinshasa Zamba",
+      "details": "Voyage PVC-0134 TENDA DIWASILUA BINGI Zamba Kinshasa Zamba",
+      "after": {
+        "id": "pvc-134",
+        "numero": "PVC-0134",
+        "date": "2026-11-28",
+        "voyageur": "TENDA DIWASILUA BINGI",
+        "voyageurMatricule": "CHRS_PPC0116",
+        "departement": "Human Resources",
+        "centreCout": "KM5413",
+        "destination": "Zamba Kinshasa Zamba",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 3,
+        "coutHotel": 300,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 300,
+        "createdAt": "2026-12-09T12:52:05.089Z",
+        "updatedAt": "2026-12-09T12:52:05.089Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002829",
       "at": "2026-12-09T12:50:22.336Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2109559,5 +2109600,5 @@
       }
     }
   ],
-  "nextSeq": 2830
+  "nextSeq": 2831
 }
