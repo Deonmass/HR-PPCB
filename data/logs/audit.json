@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002445",
+      "at": "2026-12-14T19:58:47.037Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-106",
+      "summary": "Modification voyage PVC-0106 LUCIO DA CONCEICAO",
+      "details": "Modification voyage PVC-0106 LUCIO DA CONCEICAO",
+      "before": {
+        "id": "pvc-106",
+        "numero": "PVC-0106",
+        "date": "2026-12-09",
+        "voyageur": "LUCIO DA CONCEICAO",
+        "voyageurMatricule": "70000232",
+        "departement": "Engineering",
+        "centreCout": "KM5314",
+        "destination": "Kinshasa Lubumbashi Kinshasa",
+        "voyageScope": "national",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 30,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 130,
+        "createdAt": "2026-12-14T19:54:05.473Z",
+        "updatedAt": "2026-12-14T19:54:05.473Z"
+      },
+      "after": {
+        "id": "pvc-106",
+        "numero": "PVC-0106",
+        "date": "2026-12-09",
+        "voyageur": "LUCIO DA CONCEICAO",
+        "voyageurMatricule": "70000232",
+        "departement": "Engineering",
+        "centreCout": "KM5314",
+        "destination": "Kinshasa Lubumbashi Kinshasa",
+        "voyageScope": "national",
+        "ticketAvion": 630,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 30,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 760,
+        "createdAt": "2026-12-14T19:54:05.473Z",
+        "updatedAt": "2026-12-14T19:58:41.638Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002444",
       "at": "2026-12-14T19:54:10.592Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1481850,5 +1481917,5 @@
       }
     }
   ],
-  "nextSeq": 2445
+  "nextSeq": 2446
 }
