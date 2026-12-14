@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002442",
+      "at": "2026-12-14T19:39:31.238Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-105",
+      "summary": "Modification voyage PVC-0105 MOLONGA LYONGA ANDREW",
+      "details": "Modification voyage PVC-0105 MOLONGA LYONGA ANDREW",
+      "before": {
+        "id": "pvc-105",
+        "numero": "PVC-0105",
+        "date": "2026-12-21",
+        "voyageur": "MOLONGA LYONGA ANDREW",
+        "voyageurMatricule": "70000252",
+        "departement": "MD Office",
+        "centreCout": "KM5410",
+        "destination": "Kinshasa Malilia Kinshasa",
+        "voyageScope": "international",
+        "ticketAvion": 2250,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 55,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 10,
+        "coutTotal": 2315,
+        "createdAt": "2026-12-14T19:34:32.094Z",
+        "updatedAt": "2026-12-14T19:34:32.094Z"
+      },
+      "after": {
+        "id": "pvc-105",
+        "numero": "PVC-0105",
+        "date": "2026-12-21",
+        "voyageur": "MOLONGA LYONGA ANDREW",
+        "voyageurMatricule": "70000252",
+        "departement": "MD Office",
+        "centreCout": "KM5410",
+        "destination": "Kinshasa Cameroun Kinshasa",
+        "voyageScope": "international",
+        "ticketAvion": 2250,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 55,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 10,
+        "coutTotal": 2315,
+        "createdAt": "2026-12-14T19:34:32.094Z",
+        "updatedAt": "2026-12-14T19:39:25.283Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002441",
       "at": "2026-12-14T19:34:37.124Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1481726,5 +1481793,5 @@
       }
     }
   ],
-  "nextSeq": 2442
+  "nextSeq": 2443
 }
