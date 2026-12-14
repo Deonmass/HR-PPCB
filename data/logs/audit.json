@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002435",
+      "at": "2026-12-14T17:34:31.692Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-103",
+      "summary": "Voyage PVC-0103 ETEME ABOUDI LOUIS MARIE Kinshasa Cameroon Kinshasa",
+      "details": "Voyage PVC-0103 ETEME ABOUDI LOUIS MARIE Kinshasa Cameroon Kinshasa",
+      "after": {
+        "id": "pvc-103",
+        "numero": "PVC-0103",
+        "date": "2026-05-01",
+        "voyageur": "ETEME ABOUDI LOUIS MARIE",
+        "voyageurMatricule": "70000281",
+        "departement": "Engineering",
+        "centreCout": "KM5310",
+        "destination": "Kinshasa Cameroon Kinshasa",
+        "voyageScope": "national",
+        "ticketAvion": 1528,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 55,
+        "transfert": 60,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 1743,
+        "createdAt": "2026-12-14T17:34:26.798Z",
+        "updatedAt": "2026-12-14T17:34:26.798Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002434",
       "at": "2026-12-14T17:26:52.159Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1260718,5 +1260760,5 @@
       }
     }
   ],
-  "nextSeq": 2435
+  "nextSeq": 2436
 }
