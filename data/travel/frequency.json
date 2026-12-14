@@ -87,10 +87,10 @@
       "id": "freq-2026-09",
       "year": 2026,
       "matricule": "70000252",
-      "nom": "Andrew",
+      "nom": "MOLONGA LYONGA ANDREW",
       "costCenter": "KM5410",
-      "destination": "Cameroun",
-      "totalBillets": 1,
+      "destination": "Cameroun, Philippines",
+      "totalBillets": 2,
       "kind": "agent"
     },
     {
@@ -153,9 +153,9 @@
       "year": 2026,
       "matricule": "70000305",
       "nom": "Patrick Mukendi",
-      "costCenter": "KM5310",
-      "destination": "Lubumbashi",
-      "totalBillets": 1,
+      "costCenter": "KM5310, DL5110",
+      "destination": "Lubumbashi, Kisangani",
+      "totalBillets": 4,
       "kind": "agent"
     },
     {
@@ -286,16 +286,6 @@
       "kind": "agent"
     },
     {
-      "id": "freq-2026-28",
-      "year": 2026,
-      "matricule": "70000305",
-      "nom": "Panda",
-      "costCenter": "DL5110",
-      "destination": "Kisangani",
-      "totalBillets": 3,
-      "kind": "agent"
-    },
-    {
       "id": "freq-2026-29",
       "year": 2026,
       "matricule": "70000303",
@@ -303,16 +293,6 @@
       "costCenter": "DL5110",
       "destination": "Entebe",
       "totalBillets": 3,
-      "kind": "agent"
-    },
-    {
-      "id": "freq-2026-27fb64e5",
-      "year": 2026,
-      "matricule": "70000252",
-      "nom": "MOLONGA LYONGA ANDREW",
-      "costCenter": "KM5410",
-      "destination": "Philippines",
-      "totalBillets": 1,
       "kind": "agent"
     }
   ]

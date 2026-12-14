@@ -20,8 +20,11 @@ import {
   computeCoutHotel,
   computeCoutTotal,
   groupProtocolVoyageCosts,
+  isInterregionalItinerary,
+  parseProtocolVoyageScope,
   type ProtocolVoyageCout,
   type ProtocolVoyageCostNature,
+  type ProtocolVoyageScope,
 } from '@/lib/protocol-voyage-types';
 import { confirmDelete, showError, showSuccess } from '@/lib/swal';
 import type { CostCenterSetting, DepartmentSetting } from '@/lib/auth-types';
@@ -55,7 +58,7 @@ type FormState = {
   categorieHotel: string;
   appartement: string;
   autresCharges: string;
-  voyageScope: 'national' | 'international';
+  voyageScope: ProtocolVoyageScope;
 };
 
 const DRILL_COLUMNS: DashboardListColumn[] = [
@@ -178,7 +181,7 @@ function formFrom(item: ProtocolVoyageCout, employees: Employee[] = []): FormSta
     categorieHotel: item.categorieHotel,
     appartement: text(item.appartement),
     autresCharges: text(item.autresCharges),
-    voyageScope: item.voyageScope === 'international' ? 'international' : 'national',
+    voyageScope: parseProtocolVoyageScope(item.voyageScope, item.destination),
   };
 }
 
@@ -225,7 +228,7 @@ export default function ProtocolVoyagesPage() {
         fetch('/api/settings/departments'),
         fetch('/api/settings/cost-centers'),
         fetch('/api/protocol/voyages/people'),
-        fetch(`/api/protocol/voyages/frequency?year=${new Date().getFullYear()}`),
+        fetch(`/api/protocol/voyages/frequency?year=${year}`),
       ]);
       if (!voyagesRes.ok) throw new Error(await readError(voyagesRes));
       const voyages = (await voyagesRes.json()) as ProtocolVoyageCout[];
@@ -256,7 +259,7 @@ export default function ProtocolVoyagesPage() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [year]);
 
   useEffect(() => {
     void load();
@@ -716,14 +719,13 @@ export default function ProtocolVoyagesPage() {
         {tab === 'frequence' && (
           <ProtocolFrequencyPanel
             year={year}
-            month={month}
             canCreate={canCreate}
             canEdit={canEdit}
             canDelete={canDelete}
             employees={employees}
             dependants={dependants}
             costCenterSuggestions={costCenterSuggestions}
-            voyages={items}
+            voyages={yearItems}
             onEditVoyage={(item) => setForm(formFrom(item, peopleCatalog))}
             onVoyageChanged={() => void load(true)}
           />
@@ -912,11 +914,12 @@ export default function ProtocolVoyagesPage() {
                         value={form.voyageScope}
                         onChange={(event) => setForm({
                           ...form,
-                          voyageScope: event.target.value === 'international' ? 'international' : 'national',
+                          voyageScope: parseProtocolVoyageScope(event.target.value, form.destination),
                         })}
                       >
                         <option value="national">Voyage national</option>
                         <option value="international">Voyage international</option>
+                        <option value="interregional">Voyage interrégional</option>
                       </select>
                     </div>
                     <div className="form-group">
@@ -960,7 +963,21 @@ export default function ProtocolVoyagesPage() {
                     </div>
                     <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                       <label>Destination</label>
-                      <input required value={form.destination} placeholder="Kinshasa - Nairobi - Kinshasa" onChange={(event) => setForm({ ...form, destination: event.target.value })} />
+                      <input
+                        required
+                        value={form.destination}
+                        placeholder="Kinshasa - Nairobi - Kinshasa"
+                        onChange={(event) => {
+                          const destination = event.target.value;
+                          setForm({
+                            ...form,
+                            destination,
+                            voyageScope: isInterregionalItinerary(destination)
+                              ? 'interregional'
+                              : form.voyageScope,
+                          });
+                        }}
+                      />
                     </div>
                     <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                       <table className="data-table protocol-voyage-charges">

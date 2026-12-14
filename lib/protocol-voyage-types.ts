@@ -1,3 +1,86 @@
+export type ProtocolVoyageScope = 'national' | 'international' | 'interregional';
+
+const CITY_ALIASES: Record<string, string> = {
+  zamba: 'zamba',
+  zamaba: 'zamba',
+  kinshasa: 'kinshasa',
+  kinhasa: 'kinshasa',
+  kishasa: 'kinshasa',
+  lubumbashi: 'lubumbashi',
+  lubumabshi: 'lubumbashi',
+  lubumbash: 'lubumbashi',
+  lumbubashi: 'lubumbashi',
+  lubudi: 'lubudi',
+  lubdi: 'lubudi',
+  likasi: 'likasi',
+  kolwozi: 'kolwezi',
+  kolwezi: 'kolwezi',
+  colwezi: 'kolwezi',
+};
+
+const INTERREGIONAL_PATTERNS: string[][] = [
+  ['zamba', 'kinshasa', 'zamba'],
+  ['lubumbashi', 'likasi', 'lubudi'],
+  ['lubumbashi', 'kolwezi', 'lubumbashi'],
+  ['lubudi', 'kolwezi'],
+  ['lubudi', 'lubumbashi', 'lubudi'],
+  ['lubudi', 'likasi'],
+];
+
+function itineraryCityToken(value: string): string {
+  const token = value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  return CITY_ALIASES[token] ?? token;
+}
+
+function itineraryContainsPattern(tokens: string[], pattern: string[]): boolean {
+  if (tokens.length < pattern.length) return false;
+  for (let start = 0; start <= tokens.length - pattern.length; start += 1) {
+    if (pattern.every((city, offset) => tokens[start + offset] === city)) return true;
+  }
+  return false;
+}
+
+/** Itinéraires interrégionaux (Katanga / Zamba–Kinshasa), fautes d’orthographe incluses. */
+export function isInterregionalItinerary(destination: string): boolean {
+  const tokens = destination
+    .split(/[^A-Za-z0-9]+/)
+    .map(itineraryCityToken)
+    .filter(Boolean);
+  return INTERREGIONAL_PATTERNS.some((pattern) => itineraryContainsPattern(tokens, pattern));
+}
+
+export function isZambaKinshasaZambaItinerary(destination: string): boolean {
+  return isInterregionalItinerary(destination);
+}
+
+export function parseProtocolVoyageScope(value: unknown, destination = ''): ProtocolVoyageScope {
+  if (isInterregionalItinerary(destination)) return 'interregional';
+  const raw = String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (raw.includes('interregion') || raw.includes('inter-region')) return 'interregional';
+  if (raw === 'international' || raw.includes('internat')) return 'international';
+  return 'national';
+}
+
+export function protocolVoyageScopeLabel(scope: ProtocolVoyageScope | undefined): string {
+  if (scope === 'international') return 'International';
+  if (scope === 'interregional') return 'Interrégional';
+  return 'National';
+}
+
+export function voyageCountsTowardFrequency(
+  scope: ProtocolVoyageScope | undefined,
+  destination = '',
+): boolean {
+  return parseProtocolVoyageScope(scope, destination) !== 'interregional';
+}
+
 export interface ProtocolVoyageCout {
   id: string;
   numero: string;
@@ -7,8 +90,8 @@ export interface ProtocolVoyageCout {
   departement: string;
   centreCout: string;
   destination: string;
-  /** Voyage national (RDC) ou international. */
-  voyageScope?: 'national' | 'international';
+  /** Voyage national, international, ou interrégional (ex. Zamba–Kinshasa–Zamba). */
+  voyageScope?: ProtocolVoyageScope;
   ticketAvion: number;
   visaVolant: number;
   lettreLegaliser: number;

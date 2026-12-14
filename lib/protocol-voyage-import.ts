@@ -2,7 +2,7 @@ import 'server-only';
 
 import * as XLSX from 'xlsx-js-style';
 import { isExpatTicketDestination } from './travel-frequency';
-import type { ProtocolVoyageCoutInput } from './protocol-voyage-types';
+import { parseProtocolVoyageScope, type ProtocolVoyageCoutInput } from './protocol-voyage-types';
 
 function cellText(value: unknown): string {
   if (value == null || value === '') return '';
@@ -128,16 +128,16 @@ export function parseProtocolVoyageImportBuffer(buffer: Buffer): ProtocolVoyageC
     if (!date) continue;
     const destination = cellText(pick(row, idx.destination));
     if (!destination) continue;
+    const parsedScope = parseProtocolVoyageScope(cellText(pick(row, idx.voyageScope)), destination);
     rows.push({
       numero: cellText(pick(row, idx.numero)),
       date,
       voyageur,
       voyageurMatricule: cellText(pick(row, idx.matricule)),
       destination,
-      voyageScope: /internat/i.test(cellText(pick(row, idx.voyageScope)))
-        || isExpatTicketDestination(destination)
+      voyageScope: parsedScope === 'national' && isExpatTicketDestination(destination)
         ? 'international'
-        : 'national',
+        : parsedScope,
       ticketAvion: cellMoney(pick(row, idx.ticketAvion)),
       visaVolant: cellMoney(pick(row, idx.visaVolant)),
       lettreLegaliser: cellMoney(pick(row, idx.lettreLegaliser)),

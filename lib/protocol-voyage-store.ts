@@ -12,6 +12,7 @@ import { canPersistProjectFiles, getWritableDataRoot } from './runtime-mode';
 import {
   computeCoutHotel,
   computeCoutTotal,
+  parseProtocolVoyageScope,
   roundMoney,
   type ProtocolVoyageCout,
   type ProtocolVoyageCoutInput,
@@ -104,7 +105,7 @@ function normalize(input: ProtocolVoyageCoutInput, seq: number, timestamps?: { c
     departement: str(input.departement),
     centreCout: str(input.centreCout),
     destination,
-    voyageScope: str(input.voyageScope) === 'international' ? 'international' : 'national',
+    voyageScope: parseProtocolVoyageScope(input.voyageScope, destination),
     ticketAvion,
     visaVolant,
     lettreLegaliser,
@@ -148,10 +149,13 @@ async function readStore(): Promise<ProtocolVoyagesStore> {
     }))
     : [];
   const maxSeq = voyages.reduce((max, item) => Math.max(max, parseSeq(item.id) ?? 0), 0);
-  return {
+  const store = {
     voyages,
     nextSeq: Math.max(Number(raw.nextSeq) || 1, maxSeq + 1),
   };
+  const scopeChanged = voyages.some((item, index) => item.voyageScope !== (raw.voyages?.[index]?.voyageScope));
+  if (scopeChanged) await writeStore(store);
+  return store;
 }
 
 async function writeStore(store: ProtocolVoyagesStore): Promise<void> {

@@ -87,6 +87,101 @@ export function extractMatriculeFromEmployeeLine(employee: string): string {
   return match?.[1]?.trim() ?? '';
 }
 
+export function splitFrequencyLabels(value: string): string[] {
+  return value.split(/[,;/|]+/).map((part) => part.trim()).filter(Boolean);
+}
+
+export function joinFrequencyLabels(...values: string[]): string {
+  const seen = new Set<string>();
+  const labels: string[] = [];
+  for (const value of values) {
+    for (const part of splitFrequencyLabels(value)) {
+      const key = normalizeTravelPersonKey(part);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      labels.push(part);
+    }
+  }
+  return labels.join(', ');
+}
+
+function preferredPersonName(left: string, right: string): string {
+  const a = left.trim();
+  const b = right.trim();
+  if (!a) return b;
+  if (!b) return a;
+  const tokensA = a.split(/\s+/).length;
+  const tokensB = b.split(/\s+/).length;
+  if (tokensB !== tokensA) return tokensB > tokensA ? b : a;
+  return b.length > a.length ? b : a;
+}
+
+export function frequencyPersonMergeKey(row: Pick<TravelFrequencyRow, 'year' | 'kind' | 'matricule' | 'nom' | 'parentId' | 'dependantId'>): string {
+  const kind = row.kind === 'dependant' ? 'dependant' : 'agent';
+  const year = Number(row.year) || 0;
+  if (kind === 'agent') {
+    const matricule = row.matricule.trim().toLowerCase();
+    if (matricule) return `${year}|agent|m:${matricule}`;
+    return `${year}|agent|n:${normalizeTravelPersonKey(row.nom)}`;
+  }
+  const parent = (row.parentId || '').trim().toLowerCase();
+  const dependant = row.dependantId
+    ? `id:${row.dependantId}`
+    : `n:${normalizeTravelPersonKey(row.nom)}`;
+  return `${year}|dependant|${parent}|${dependant}`;
+}
+
+export function mergeFrequencyRowValues(base: TravelFrequencyRow, extra: TravelFrequencyRow): TravelFrequencyRow {
+  const destination = joinFrequencyLabels(base.destination, extra.destination);
+  const destGrew = splitFrequencyLabels(destination).length > splitFrequencyLabels(base.destination).length;
+  return {
+    ...base,
+    nom: preferredPersonName(base.nom, extra.nom),
+    matricule: base.matricule.trim() || extra.matricule.trim(),
+    costCenter: joinFrequencyLabels(base.costCenter, extra.costCenter),
+    destination,
+    totalBillets: destGrew
+      ? base.totalBillets + extra.totalBillets
+      : Math.max(base.totalBillets, extra.totalBillets),
+    parentId: base.parentId || extra.parentId,
+    dependantId: base.dependantId || extra.dependantId,
+  };
+}
+
+/** Une ligne par personne (matricule) : destinations et centres de coût concaténés. */
+export function compactFrequencyRows(rows: TravelFrequencyRow[]): TravelFrequencyRow[] {
+  const redirect = new Map<string, string>();
+  const mergedAgents = new Map<string, TravelFrequencyRow>();
+
+  for (const row of rows) {
+    if (row.kind === 'dependant') continue;
+    const key = frequencyPersonMergeKey(row);
+    const existing = mergedAgents.get(key);
+    if (!existing) {
+      mergedAgents.set(key, { ...row });
+      continue;
+    }
+    redirect.set(row.id, existing.id);
+    mergedAgents.set(key, mergeFrequencyRowValues(existing, row));
+  }
+
+  const seenAgents = new Set<string>();
+  const next: TravelFrequencyRow[] = [];
+  for (const row of rows) {
+    if (row.kind === 'dependant') {
+      const parentId = redirect.get(row.parentId || '') || row.parentId;
+      next.push({ ...row, parentId });
+      continue;
+    }
+    const key = frequencyPersonMergeKey(row);
+    if (seenAgents.has(key)) continue;
+    seenAgents.add(key);
+    const merged = mergedAgents.get(key);
+    if (merged) next.push(merged);
+  }
+  return next;
+}
+
 function isoFromHistoryDate(value: string): string {
   const trimmed = value.trim();
   if (/^\d{4}-\d{2}-\d{2}/.test(trimmed)) return trimmed.slice(0, 10);
@@ -141,13 +236,25 @@ function tokensOverlap(left: string[], right: string[]): number {
   ))).length;
 }
 
+function familyTokens(value: string): string[] {
+  const tokens = nameTokens(value);
+  if (tokens.length <= 1) return tokens;
+  return tokens.slice(0, -1);
+}
+
 export function travelNamesMatch(a: string, b: string): boolean {
   const left = normalizeTravelPersonKey(a.replace(/\s*\([^)]+\)\s*$/, ''));
   const right = normalizeTravelPersonKey(b.replace(/\s*\([^)]+\)\s*$/, ''));
   if (!left || !right) return false;
-  if (left === right || left.includes(right) || right.includes(left)) return true;
-  const overlap = tokensOverlap(nameTokens(a), nameTokens(b));
-  return overlap >= 2 || (overlap === 1 && Math.min(left.length, right.length) >= 5);
+  if (left === right) return true;
+  const tokensA = nameTokens(a);
+  const tokensB = nameTokens(b);
+  if (tokensOverlap(tokensA, tokensB) >= 2) return true;
+  if (tokensA.length >= 2 && right.includes(left)) return true;
+  if (tokensB.length >= 2 && left.includes(right)) return true;
+  if (tokensA.length === 1 && familyTokens(b).some((token) => token === tokensA[0])) return true;
+  if (tokensB.length === 1 && familyTokens(a).some((token) => token === tokensB[0])) return true;
+  return false;
 }
 
 export function frequencyPersonMatchesTrip(
@@ -163,8 +270,8 @@ export function frequencyPersonMatchesTrip(
   }
   const tripMatricule = (trip.matricule || extractMatriculeFromEmployeeLine(trip.employee)).trim();
   const rowMatricule = row.matricule.trim();
-  if (rowMatricule && tripMatricule && rowMatricule.toLowerCase() === tripMatricule.toLowerCase()) {
-    return true;
+  if (rowMatricule && tripMatricule) {
+    return rowMatricule.toLowerCase() === tripMatricule.toLowerCase();
   }
   const names = [row.nom, ...aliases].filter(Boolean);
   return names.some((name) => travelNamesMatch(name, trip.employee));
@@ -217,13 +324,11 @@ function pickFrequencyRowForTrip(
   }
 
   const tripMatricule = (trip.matricule || extractMatriculeFromEmployeeLine(trip.employee)).trim().toLowerCase();
-  const byMatricule = tripMatricule
+  const agents = tripMatricule
     ? candidates.filter((row) => row.kind === 'agent' && row.matricule.trim().toLowerCase() === tripMatricule)
-    : [];
-  const byName = candidates.filter((row) => (
-    row.kind === 'agent' && frequencyPersonMatchesTrip(row, trip, aliasesById.get(row.id))
-  ));
-  const agents = byMatricule.length ? byMatricule : byName;
+    : candidates.filter((row) => (
+      row.kind === 'agent' && frequencyPersonMatchesTrip(row, trip, aliasesById.get(row.id))
+    ));
   if (agents.length === 1) return agents[0];
   if (agents.length > 1) {
     return [...agents].sort((a, b) => {
@@ -241,10 +346,8 @@ export function computeFrequencyUtilise(
   row: TravelFrequencyRow,
   trips: TravelHistoryMatchInput[],
   allRows: TravelFrequencyRow[] = [row],
-  month = 0,
 ): number {
   return trips.reduce((count, trip) => {
-    if (!isDateInYearMonth(trip.date, row.year, month)) return count;
     const match = pickFrequencyRowForTrip(allRows, trip, new Map());
     return count + (match?.id === row.id ? 1 : 0);
   }, 0);
@@ -270,9 +373,8 @@ export function enrichFrequencyRow(
   trips: TravelHistoryMatchInput[],
   allRows: TravelFrequencyRow[] = [row],
   aliasesById?: Map<string, string[]>,
-  month = 0,
 ): TravelFrequencyComputedRow {
-  return enrichFrequencyRows(allRows, trips, aliasesById ?? new Map(), month)
+  return enrichFrequencyRows(allRows, trips, aliasesById ?? new Map())
     .find((item) => item.id === row.id) ?? computedFromUtilise(row, 0);
 }
 
@@ -280,29 +382,24 @@ export function enrichFrequencyRows(
   rows: TravelFrequencyRow[],
   trips: TravelHistoryMatchInput[],
   aliasesById: Map<string, string[]> = new Map(),
-  month = 0,
 ): TravelFrequencyComputedRow[] {
-  const yearTrips = new Map<string, TravelFrequencyTrip[]>(rows.map((row) => [row.id, []]));
-  const periodTrips = new Map<string, TravelFrequencyTrip[]>(rows.map((row) => [row.id, []]));
+  const compacted = compactFrequencyRows(rows);
+  const yearTrips = new Map<string, TravelFrequencyTrip[]>(compacted.map((row) => [row.id, []]));
   for (const trip of trips) {
-    const match = pickFrequencyRowForTrip(rows, trip, aliasesById);
+    const match = pickFrequencyRowForTrip(compacted, trip, aliasesById);
     if (!match) continue;
-    const mapped = tripAsFrequencyTrip(trip);
-    yearTrips.get(match.id)?.push(mapped);
-    if (isDateInYearMonth(trip.date, match.year, month)) {
-      periodTrips.get(match.id)?.push(mapped);
-    }
+    yearTrips.get(match.id)?.push(tripAsFrequencyTrip(trip));
   }
-  return rows.map((row) => {
-    const period = periodTrips.get(row.id) ?? [];
+  return compacted.map((row) => {
     const yearList = yearTrips.get(row.id) ?? [];
+    const utilise = yearList.length;
     return {
       ...row,
-      utilise: period.length,
-      soldes: row.totalBillets - yearList.length,
+      utilise,
+      soldes: row.totalBillets - utilise,
       formuleUtilise: '',
       formuleSoldes: '',
-      trips: period,
+      trips: yearList,
     };
   });
 }

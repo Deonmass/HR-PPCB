@@ -5,6 +5,7 @@ import * as XLSX from 'xlsx-js-style';
 import {
   PROTOCOL_VOYAGE_COST_NATURES,
   buildProtocolVoyageOrgLookup,
+  protocolVoyageScopeLabel,
   type ProtocolVoyageCout,
 } from './protocol-voyage-types';
 
@@ -321,7 +322,7 @@ function buildVoyagesSheet(
       textCell(departmentOf(item).trim(), styleAt(17)),
       textCell(centreCoutOf(item).trim(), styleAt(18)),
       formulaCell(`CHOOSE(MONTH(B${excelRow}),${MONTH_FORMULA_LIST})`, styleAt(19)),
-      textCell(item.voyageScope === 'international' ? 'International' : 'National', styleAt(20)),
+      textCell(protocolVoyageScopeLabel(item.voyageScope), styleAt(20)),
     ]);
   });
 

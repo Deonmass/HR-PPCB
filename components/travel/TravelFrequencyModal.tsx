@@ -162,8 +162,8 @@ export default function TravelFrequencyModal({
         </div>
         <div className="modal-body">
           <p className="form-hint">
-            Le total de billets est le quota annuel (jusqu’à mars {year + 1}). Utilisé et solde
-            sont calculés à partir des voyages Protocol.
+            Une seule ligne par personne : une nouvelle destination met à jour la fiche
+            (destinations séparées par des virgules). Le solde = total billet − utilisé.
           </p>
           <div className="form-group">
             <label>Agent / dépendant</label>

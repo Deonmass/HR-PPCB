@@ -18,10 +18,8 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const yearRaw = Number(searchParams.get('year'));
-    const monthRaw = Number(searchParams.get('month'));
     const year = Number.isInteger(yearRaw) && yearRaw > 2000 ? yearRaw : new Date().getFullYear();
-    const month = Number.isInteger(monthRaw) && monthRaw >= 0 && monthRaw <= 12 ? monthRaw : 0;
-    const data = await readTravelFrequency(year, month);
+    const data = await readTravelFrequency(year);
     return NextResponse.json(data);
   } catch (err) {
     const { status, message } = excelErrorResponse(err);

@@ -33,7 +33,6 @@ function moneyLabel(value: number | undefined): string {
 
 interface Props {
   year: number;
-  month: number;
   canCreate: boolean;
   canEdit: boolean;
   canDelete: boolean;
@@ -47,7 +46,6 @@ interface Props {
 
 export default function ProtocolFrequencyPanel({
   year,
-  month,
   canCreate,
   canEdit,
   canDelete,
@@ -73,7 +71,7 @@ export default function ProtocolFrequencyPanel({
     if (!silent) setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/protocol/voyages/frequency?year=${year}&month=${month}`);
+      const res = await fetch(`/api/protocol/voyages/frequency?year=${year}`);
       const json = await res.json();
       if (!res.ok) {
         setData(null);
@@ -87,7 +85,7 @@ export default function ProtocolFrequencyPanel({
     } finally {
       if (!silent) setLoading(false);
     }
-  }, [month, year]);
+  }, [year]);
 
   useEffect(() => {
     void load();

@@ -11,9 +11,12 @@ import {
 import { canPersistProjectFiles, getWritableDataRoot } from './runtime-mode';
 import { TRAVEL_FREQUENCY_SEED_2026 } from './travel-frequency-seed';
 import {
+  compactFrequencyRows,
   employeeNameForMatricule,
   enrichFrequencyRow,
   enrichFrequencyRows,
+  frequencyPersonMergeKey,
+  mergeFrequencyRowValues,
   travelFrequencyPeriod,
   type TravelFrequencyComputedRow,
   type TravelFrequencyKind,
@@ -21,6 +24,7 @@ import {
   type TravelFrequencyYearData,
   type TravelHistoryMatchInput,
 } from './travel-frequency';
+import { voyageCountsTowardFrequency } from './protocol-voyage-types';
 import { listProtocolVoyages } from './protocol-voyage-store';
 import { readEmployees } from './employees-json-store';
 
@@ -94,8 +98,9 @@ async function readJsonFile(): Promise<TravelFrequencyStoreData> {
 
 async function writeJsonFile(data: TravelFrequencyStoreData): Promise<void> {
   const storePath = resolveStorePath();
+  const payload: TravelFrequencyStoreData = { rows: compactFrequencyRows(data.rows) };
   await fsPromises.mkdir(path.dirname(storePath), { recursive: true });
-  await fsPromises.writeFile(storePath, JSON.stringify(data, null, 2), 'utf8');
+  await fsPromises.writeFile(storePath, JSON.stringify(payload, null, 2), 'utf8');
   await persistDurableFile(DURABLE_TRAVEL_FREQUENCY_KEY, storePath);
 }
 
@@ -113,24 +118,32 @@ async function ensureSeeded(): Promise<TravelFrequencyStoreData> {
     await writeJsonFile(seeded);
     return seeded;
   }
-  return data;
+  const compacted = compactFrequencyRows(data.rows);
+  if (compacted.length !== data.rows.length) {
+    const next = { rows: compacted };
+    await writeJsonFile(next);
+    return next;
+  }
+  return { rows: compacted };
 }
 
 function historyAsMatchInput(): Promise<TravelHistoryMatchInput[]> {
-  return listProtocolVoyages().then((voyages) => voyages.map((item) => ({
-    id: item.id,
-    date: item.date,
-    employee: item.voyageur,
-    matricule: item.voyageurMatricule,
-    destinationPlace: item.destination,
-    isInternationalTravel: item.voyageScope === 'international',
-    departement: item.departement,
-    centreCout: item.centreCout,
-    ticketAvion: item.ticketAvion,
-    coutHotel: item.coutHotel,
-    appartement: item.appartement,
-    coutTotal: item.coutTotal,
-  })));
+  return listProtocolVoyages().then((voyages) => voyages
+    .filter((item) => voyageCountsTowardFrequency(item.voyageScope, item.destination))
+    .map((item) => ({
+      id: item.id,
+      date: item.date,
+      employee: item.voyageur,
+      matricule: item.voyageurMatricule,
+      destinationPlace: item.destination,
+      isInternationalTravel: item.voyageScope === 'international',
+      departement: item.departement,
+      centreCout: item.centreCout,
+      ticketAvion: item.ticketAvion,
+      coutHotel: item.coutHotel,
+      appartement: item.appartement,
+      coutTotal: item.coutTotal,
+    })));
 }
 
 async function frequencyAliases(rows: TravelFrequencyRow[]): Promise<Map<string, string[]>> {
@@ -148,19 +161,17 @@ function enrichRows(
   rows: TravelFrequencyRow[],
   trips: TravelHistoryMatchInput[],
   aliases: Map<string, string[]>,
-  month = 0,
 ) {
-  return enrichFrequencyRows(rows, trips, aliases, month);
+  return enrichFrequencyRows(rows, trips, aliases);
 }
 
 export type { TravelFrequencyYearData } from './travel-frequency';
 
-export async function readTravelFrequency(year?: number, month = 0): Promise<TravelFrequencyYearData> {
+export async function readTravelFrequency(year?: number): Promise<TravelFrequencyYearData> {
   const store = await ensureSeeded();
   const trips = await historyAsMatchInput();
   const years = [...new Set(store.rows.map((row) => row.year))].sort((a, b) => b - a);
   const selected = year && year > 2000 ? year : years[0] ?? new Date().getFullYear();
-  const selectedMonth = month >= 1 && month <= 12 ? month : 0;
   if (!years.includes(selected)) years.unshift(selected);
   const yearRows = store.rows.filter((row) => row.year === selected);
   const aliases = await frequencyAliases(yearRows);
@@ -168,7 +179,7 @@ export async function readTravelFrequency(year?: number, month = 0): Promise<Tra
     year: selected,
     years,
     period: travelFrequencyPeriod(selected),
-    rows: enrichRows(yearRows, trips, aliases, selectedMonth),
+    rows: enrichRows(yearRows, trips, aliases),
   };
 }
 
@@ -185,11 +196,19 @@ export async function createTravelFrequencyRow(
   const store = await ensureSeeded();
   const row = normalizeRow({ ...input, id: `freq-${input.year}-${crypto.randomUUID().slice(0, 8)}` }, input.year);
   if (!row) throw new Error('Nom requis');
-  store.rows.push(row);
+  const key = frequencyPersonMergeKey(row);
+  const existingIndex = store.rows.findIndex((item) => frequencyPersonMergeKey(item) === key);
+  if (existingIndex >= 0 && row.kind === 'agent') {
+    store.rows[existingIndex] = mergeFrequencyRowValues(store.rows[existingIndex], row);
+  } else {
+    store.rows.push(row);
+  }
   await writeJsonFile(store);
+  const saved = compactFrequencyRows(store.rows);
+  const kept = saved.find((item) => frequencyPersonMergeKey(item) === key) ?? row;
   const trips = await historyAsMatchInput();
-  const aliases = await frequencyAliases(store.rows);
-  return enrichFrequencyRow(row, trips, store.rows, aliases, 0);
+  const aliases = await frequencyAliases(saved);
+  return enrichFrequencyRow(kept, trips, saved, aliases);
 }
 
 export async function updateTravelFrequencyRow(
@@ -203,9 +222,13 @@ export async function updateTravelFrequencyRow(
   if (!next) throw new Error('Nom requis');
   store.rows[index] = next;
   await writeJsonFile(store);
+  const saved = compactFrequencyRows(store.rows);
+  const kept = saved.find((item) => item.id === id)
+    ?? saved.find((item) => frequencyPersonMergeKey(item) === frequencyPersonMergeKey(next))
+    ?? next;
   const trips = await historyAsMatchInput();
-  const aliases = await frequencyAliases(store.rows);
-  return enrichFrequencyRow(next, trips, store.rows, aliases, 0);
+  const aliases = await frequencyAliases(saved);
+  return enrichFrequencyRow(kept, trips, saved, aliases);
 }
 
 export async function deleteTravelFrequencyRow(id: string): Promise<void> {
@@ -219,9 +242,6 @@ export async function importTravelFrequencyRows(
   inputs: Array<Partial<TravelFrequencyRow>>,
 ): Promise<{ imported: number; skipped: number }> {
   const store = await ensureSeeded();
-  const keys = new Set(store.rows.map((row) => (
-    `${row.year}|${row.kind}|${row.matricule}|${row.nom}|${row.parentId ?? ''}`.toLowerCase()
-  )));
   let imported = 0;
   let skipped = 0;
   let lastAgentId = '';
@@ -234,13 +254,25 @@ export async function importTravelFrequencyRows(
       skipped += 1;
       continue;
     }
-    const key = `${row.year}|${row.kind}|${row.matricule}|${row.nom}|${row.parentId ?? ''}`.toLowerCase();
-    if (keys.has(key)) {
-      skipped += 1;
+    const key = frequencyPersonMergeKey(row);
+    const existingIndex = store.rows.findIndex((item) => frequencyPersonMergeKey(item) === key);
+    if (existingIndex >= 0) {
+      const before = store.rows[existingIndex];
+      const merged = mergeFrequencyRowValues(before, row);
+      if (
+        merged.destination === before.destination
+        && merged.totalBillets === before.totalBillets
+        && merged.costCenter === before.costCenter
+      ) {
+        skipped += 1;
+      } else {
+        store.rows[existingIndex] = merged;
+        imported += 1;
+      }
+      if (merged.kind === 'agent') lastAgentId = merged.id;
       continue;
     }
     store.rows.push(row);
-    keys.add(key);
     imported += 1;
     if (row.kind === 'agent') lastAgentId = row.id;
   }
