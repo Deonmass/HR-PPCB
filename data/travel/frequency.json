@@ -84,71 +84,6 @@
       "kind": "agent"
     },
     {
-      "id": "freq-2026-09",
-      "year": 2026,
-      "matricule": "70000252",
-      "nom": "MOLONGA LYONGA ANDREW",
-      "costCenter": "KM5410",
-      "destination": "Cameroun, Philippines",
-      "totalBillets": 2,
-      "kind": "agent"
-    },
-    {
-      "id": "freq-2026-10",
-      "year": 2026,
-      "matricule": "",
-      "nom": "Andrew + Epouse",
-      "costCenter": "",
-      "destination": "Cameroun",
-      "totalBillets": 1,
-      "kind": "dependant",
-      "parentId": "freq-2026-09"
-    },
-    {
-      "id": "freq-2026-11",
-      "year": 2026,
-      "matricule": "",
-      "nom": "Andrew fille",
-      "costCenter": "",
-      "destination": "Cameroun",
-      "totalBillets": 1,
-      "kind": "dependant",
-      "parentId": "freq-2026-09"
-    },
-    {
-      "id": "freq-2026-12",
-      "year": 2026,
-      "matricule": "",
-      "nom": "Andrew fille",
-      "costCenter": "",
-      "destination": "Cameroun",
-      "totalBillets": 1,
-      "kind": "dependant",
-      "parentId": "freq-2026-09"
-    },
-    {
-      "id": "freq-2026-13",
-      "year": 2026,
-      "matricule": "",
-      "nom": "Andrew fille",
-      "costCenter": "",
-      "destination": "Cameroun",
-      "totalBillets": 1,
-      "kind": "dependant",
-      "parentId": "freq-2026-09"
-    },
-    {
-      "id": "freq-2026-14",
-      "year": 2026,
-      "matricule": "",
-      "nom": "Andrew fille",
-      "costCenter": "",
-      "destination": "Cameroun",
-      "totalBillets": 1,
-      "kind": "dependant",
-      "parentId": "freq-2026-09"
-    },
-    {
       "id": "freq-2026-15",
       "year": 2026,
       "matricule": "70000305",
@@ -293,6 +228,16 @@
       "costCenter": "DL5110",
       "destination": "Entebe",
       "totalBillets": 3,
+      "kind": "agent"
+    },
+    {
+      "id": "freq-2026-27fb64e5",
+      "year": 2026,
+      "matricule": "70000252",
+      "nom": "MOLONGA LYONGA ANDREW",
+      "costCenter": "KM5410",
+      "destination": "Philippines",
+      "totalBillets": 1,
       "kind": "agent"
     }
   ]
