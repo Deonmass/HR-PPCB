@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002438",
+      "at": "2026-12-14T19:21:55.495Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Fréquence voyage mise à jour — Louis Eteme Marie",
+      "details": "Fréquence voyage mise à jour — Louis Eteme Marie",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002437",
       "at": "2026-12-14T17:52:18.741Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1481639,5 +1481654,5 @@
       }
     }
   ],
-  "nextSeq": 2438
+  "nextSeq": 2439
 }
