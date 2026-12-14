@@ -304,6 +304,16 @@
       "destination": "Entebe",
       "totalBillets": 3,
       "kind": "agent"
+    },
+    {
+      "id": "freq-2026-27fb64e5",
+      "year": 2026,
+      "matricule": "70000252",
+      "nom": "MOLONGA LYONGA ANDREW",
+      "costCenter": "KM5410",
+      "destination": "Philippines",
+      "totalBillets": 1,
+      "kind": "agent"
     }
   ]
 }
