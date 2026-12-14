@@ -2339,6 +2339,151 @@
         }
       ],
       "saveDirectory": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output"
+    },
+    {
+      "id": "cr-1796114023847",
+      "type": "cash-request",
+      "createdAt": "2026-12-01T08:33:43.979Z",
+      "missionRef": "PPCB-DOC-HR-KN 155/12/2026",
+      "employeeMatricule": "70000021",
+      "employeeName": "LISANGOLA YOWALI Marie-Josee",
+      "employeeDepartment": "Human Resources",
+      "costCenter": "KC8710",
+      "requestorLine": "LISANGOLA YOWALI Marie-Josee (70000021)        Department : Human Resources        Coast center : KC8710",
+      "objet": "Mission de Kimpese a Kinshasa",
+      "requestDate": "2026-12-01",
+      "travel": {
+        "position": "Facilities Officer",
+        "department": "Human Resources",
+        "tripPurpose": "Mission de Kimpese a Kinshasa",
+        "costCenter": "KC8710",
+        "documentDate": "2026-12-01",
+        "departureDate": "2026-12-01",
+        "departurePlace": "",
+        "destinationPlace": "Kinshasa",
+        "returnDate": "2026-12-03",
+        "peopleCount": 3,
+        "companyName": "PPC Barnet Manufacturing SA",
+        "departmentToWorkWith": "",
+        "contactPerson": "",
+        "transportMeans": "road",
+        "transportMeansOther": "",
+        "paymentOrderSignatory": "EWULI SUKA Carine",
+        "budgetLines": [
+          {
+            "label": "N/A",
+            "amount": 0
+          }
+        ],
+        "budgetPeople": [
+          {
+            "name": "",
+            "matricule": "",
+            "budgetLines": [
+              {
+                "label": "N/A",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "matricule": "",
+            "budgetLines": [
+              {
+                "label": "N/A",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "matricule": "",
+            "budgetLines": [
+              {
+                "label": "N/A",
+                "amount": 0
+              }
+            ]
+          }
+        ],
+        "isInternationalTravel": false,
+        "missionSite": "kinshasa",
+        "missionCategory": "",
+        "missionType": "",
+        "missionObservation": "",
+        "documentLanguage": "fr",
+        "missionOrderKind": "collectif",
+        "missionPeople": [
+          {
+            "name": "LISANGOLA YOWALI Marie-Josee",
+            "matricule": "70000021",
+            "position": "Facilities Officer"
+          },
+          {
+            "name": "TSHIMANGA KALOMBO CHARITE",
+            "matricule": "70000269",
+            "position": "Junior Talent Management"
+          },
+          {
+            "name": "BANGULI KIESSE SANDRINE",
+            "matricule": "70000019",
+            "position": "Payroll and Admin Manager"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "ref": "",
+          "description": "Personne 1",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "1",
+          "description": "N/A",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "Personne 2",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "2",
+          "description": "N/A",
+          "currency": "USD",
+          "amount": 0
+        },
+        {
+          "ref": "",
+          "description": "Personne 3",
+          "currency": "",
+          "amount": 0,
+          "separator": true
+        },
+        {
+          "ref": "3",
+          "description": "N/A",
+          "currency": "USD",
+          "amount": 0
+        }
+      ],
+      "total": 0,
+      "fileName": "Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx",
+      "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx",
+      "files": [
+        {
+          "type": "mission-order",
+          "fileName": "Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx",
+          "filePath": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output/Ordre de mission - LISANGOLA YOWALI Marie-Josee.docx"
+        }
+      ],
+      "saveDirectory": "/Users/ShippingGL/Documents/sites/hr-rh-app/data/travel/output"
     }
   ]
 }

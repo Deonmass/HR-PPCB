@@ -1,5 +1,19 @@
 export type EmployeeAllowanceCategory = 'directors' | 'hod' | 'others';
 
+export const ALLOWANCE_CATEGORY_OPTIONS: {
+  value: EmployeeAllowanceCategory;
+  label: string;
+}[] = [
+  { value: 'directors', label: 'Directors, Exco members' },
+  { value: 'hod', label: 'HOD' },
+  { value: 'others', label: 'Others' },
+];
+
+export function allowanceCategoryLabel(category?: EmployeeAllowanceCategory | string): string {
+  const hit = ALLOWANCE_CATEGORY_OPTIONS.find((item) => item.value === category);
+  return hit?.label ?? '';
+}
+
 export interface AllowanceRateRow {
   category: string;
   tripAllowance: string;

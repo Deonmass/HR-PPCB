@@ -6508,6 +6508,29 @@
       "recordId": "cr-1796106873972",
       "source": "app",
       "createdAt": "2026-12-01T06:34:42.572Z"
+    },
+    {
+      "id": "mo-cr-1796114023847",
+      "site": "kinshasa",
+      "sr": "155",
+      "registerDate": "2026-12-01",
+      "missionRef": "PPCB-DOC-HR-KN 155/12/2026",
+      "matricule": "70000021",
+      "employeeName": "LISANGOLA YOWALI Marie-Josee ; TSHIMANGA KALOMBO CHARITE ; BANGULI KIESSE SANDRINE",
+      "category": "",
+      "title": "Facilities Officer",
+      "purpose": "Mission de Kimpese a Kinshasa",
+      "destination": "Kinshasa",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-01",
+      "returnDate": "2026-12-03",
+      "days": 3,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1796114023847",
+      "source": "app",
+      "createdAt": "2026-12-01T08:33:43.979Z"
     }
   ]
 }

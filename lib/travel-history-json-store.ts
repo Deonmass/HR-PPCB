@@ -10,7 +10,12 @@ import {
 } from './durable-fs';
 import { canPersistProjectFiles, getWritableDataRoot } from './runtime-mode';
 import { formatDisplayDate } from './xlsx-populate-utils';
-import { computeTravelBudgetTotal, computeTripDays, formatMissionTransport } from './travel-form';
+import {
+  computeTravelBudgetTotal,
+  computeTripDays,
+  formatMissionTransport,
+  type MissionOrderKind,
+} from './travel-form';
 import { resolveTravelHistoryPath } from './travel-template-paths';
 import { extractTravelDepartmentName } from './travel-history-utils';
 import type {
@@ -133,6 +138,11 @@ async function writeJsonFile(data: TravelHistoryJsonStoreData): Promise<void> {
   await persistDurableFile(DURABLE_TRAVEL_HISTORY_KEY, storePath);
 }
 
+function inferInternational(destination: string): boolean {
+  return /(nairobi|kenya|cote.?d.?ivoire|abidjan|cameroun|cameroon|douala|yaound|kigali|rwanda|enteb|uganda|ouganda)/i
+    .test(destination);
+}
+
 function rowToHistoryItem(row: AoaRow, rowIndex: number): TravelHistoryRow | null {
   const ref = str(row[TRAVEL_HISTORY_COLUMNS.ref]);
   if (!ref) return null;
@@ -142,6 +152,7 @@ function rowToHistoryItem(row: AoaRow, rowIndex: number): TravelHistoryRow | nul
   const position = str(row[TRAVEL_HISTORY_COLUMNS.position]);
   const departureDate = str(row[TRAVEL_HISTORY_COLUMNS.departureDate]);
   const returnDate = str(row[TRAVEL_HISTORY_COLUMNS.returnDate]);
+  const destinationPlace = str(row[TRAVEL_HISTORY_COLUMNS.destinationPlace]);
   return {
     rowIndex,
     date: str(row[TRAVEL_HISTORY_COLUMNS.date]),
@@ -152,6 +163,9 @@ function rowToHistoryItem(row: AoaRow, rowIndex: number): TravelHistoryRow | nul
     tripDays: num(row[TRAVEL_HISTORY_COLUMNS.days]),
     totalBudget: num(row[TRAVEL_HISTORY_COLUMNS.budgetTotal]),
     recordId: '',
+    matricule,
+    destinationPlace,
+    isInternationalTravel: inferInternational(destinationPlace),
   };
 }
 
@@ -283,10 +297,42 @@ function buildDashboard(rows: TravelHistoryRow[]): TravelHistoryDashboard {
   };
 }
 
+async function enrichHistoryRowTypes(rows: TravelHistoryRow[]): Promise<TravelHistoryRow[]> {
+  const missing = rows.some((row) => !row.type);
+  if (!missing) return rows;
+  const cashPath = path.join(path.dirname(resolveStorePath()), 'cash-requests.json');
+  try {
+    const raw = await fsPromises.readFile(cashPath, 'utf8');
+    const json = JSON.parse(raw) as { cashRequests?: CashRequestRecord[] };
+    const byId = new Map(
+      (json.cashRequests ?? []).map((record) => [record.id, record] as const),
+    );
+    const byRef = new Map(
+      (json.cashRequests ?? [])
+        .filter((record) => record.missionRef)
+        .map((record) => [record.missionRef as string, record] as const),
+    );
+    return rows.map((row) => {
+      if (row.type) return row;
+      const record = (row.recordId ? byId.get(row.recordId) : undefined) ?? byRef.get(row.ref);
+      const peopleCount = record?.travel?.peopleCount || 1;
+      const type: MissionOrderKind =
+        record?.travel?.missionOrderKind === 'collectif' || peopleCount > 1
+          ? 'collectif'
+          : record?.travel?.missionOrderKind === 'individuel'
+            ? 'individuel'
+            : 'individuel';
+      return { ...row, type };
+    });
+  } catch {
+    return rows;
+  }
+}
+
 export async function readTravelHistory(): Promise<TravelHistoryData> {
   await ensureMigrated();
   const store = await readJsonFile({ rows: [], nextRowIndex: 1 });
-  const rows = [...store.rows].reverse();
+  const rows = await enrichHistoryRowTypes([...store.rows].reverse());
   return {
     rows,
     dashboard: buildDashboard(rows),
@@ -340,6 +386,10 @@ function historyRowFromRecord(record: CashRequestRecord, rowIndex: number): Trav
   const position = str(values[4]);
   const departureDate = str(values[10]);
   const returnDate = str(values[11]);
+  const peopleCount = record.travel?.peopleCount || 1;
+  const kind: MissionOrderKind = record.travel?.missionOrderKind === 'collectif' || peopleCount > 1
+    ? 'collectif'
+    : 'individuel';
   return {
     rowIndex,
     date: str(values[0]),
@@ -350,6 +400,11 @@ function historyRowFromRecord(record: CashRequestRecord, rowIndex: number): Trav
     tripDays: num(values[12]),
     totalBudget: num(values[20]),
     recordId: record.id || '',
+    type: kind,
+    matricule,
+    destinationPlace: str(values[15]),
+    isInternationalTravel: Boolean(record.travel?.isInternationalTravel)
+      || inferInternational(str(values[15])),
   };
 }
 
@@ -381,6 +436,10 @@ export async function restoreTravelHistoryRow(snapshot: TravelHistoryRow): Promi
     tripDays: num(snapshot.tripDays),
     totalBudget: num(snapshot.totalBudget),
     recordId: str(snapshot.recordId),
+    type: snapshot.type === 'collectif' ? 'collectif' : snapshot.type === 'individuel' ? 'individuel' : undefined,
+    matricule: str(snapshot.matricule) || undefined,
+    destinationPlace: str(snapshot.destinationPlace) || undefined,
+    isInternationalTravel: snapshot.isInternationalTravel,
   };
   if (!row.ref) throw new Error('Référence mission manquante');
   if (!Number.isInteger(row.rowIndex) || row.rowIndex < 0) {
@@ -402,12 +461,25 @@ export async function restoreTravelHistoryRow(snapshot: TravelHistoryRow): Promi
 }
 
 export async function appendTravelHistoryRow(record: CashRequestRecord): Promise<void> {
+  await upsertTravelHistoryRow(record);
+}
+
+export async function upsertTravelHistoryRow(record: CashRequestRecord): Promise<void> {
   if (!record.missionRef?.trim()) {
     throw new Error('Reference ordre de mission manquante pour historique');
   }
   await ensureMigrated();
   const store = await readJsonFile({ rows: [], nextRowIndex: 1 });
-  if (store.rows.some((row) => row.ref === record.missionRef)) return;
+  const existingIndex = store.rows.findIndex((row) => row.ref === record.missionRef);
+  if (existingIndex >= 0) {
+    const current = store.rows[existingIndex];
+    store.rows[existingIndex] = {
+      ...historyRowFromRecord(record, current.rowIndex),
+      date: current.date,
+    };
+    await writeJsonFile(store);
+    return;
+  }
   const rowIndex = store.nextRowIndex;
   store.nextRowIndex += 1;
   store.rows.push(historyRowFromRecord(record, rowIndex));

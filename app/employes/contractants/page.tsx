@@ -831,7 +831,7 @@ export default function ContractantsPage() {
     }
     if (!target) {
       const id = await promptSelect('Importer dans quel contractant ?', {
-        text: 'Fichier Excel : matricule, nom, postnom, prénom, sexe. Département et service sont repris s’ils sont présents.',
+        text: 'Fichier Excel ou CSV : Noms (ou nom / postnom / prénom), sexe, matricule. Lieu, fonction, département et service sont repris s’ils sont présents.',
         inputOptions: Object.fromEntries(contractants.map((item) => [item.id, item.denomination])),
         confirmText: 'Choisir le fichier',
       });
@@ -2131,7 +2131,7 @@ export default function ContractantsPage() {
       <input
         ref={importFileRef}
         type="file"
-        accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+        accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
         hidden
         onChange={(e) => void handleImportFileChange(e)}
       />

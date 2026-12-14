@@ -62,6 +62,7 @@ export function durableCompilationSnapshotKey(
   return `${DURABLE_OVERTIMES_COMPILATIONS_DIR}/${y}-${m}__${safe}.json`;
 }
 export const DURABLE_TRAVEL_HISTORY_KEY = 'data/travel/history.json';
+export const DURABLE_TRAVEL_FREQUENCY_KEY = 'data/travel/frequency.json';
 export const DURABLE_MISSION_ORDERS_KEY = 'data/travel/mission-orders.json';
 export const DURABLE_CHARROI_VEHICLES_KEY = 'data/charroi/vehicles.json';
 export const DURABLE_CHARROI_ACHATS_KEY = 'data/charroi/achats.json';

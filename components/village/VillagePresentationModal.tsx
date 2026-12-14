@@ -229,7 +229,6 @@ export default function VillagePresentationModal({
     updateProposal(id, {
       name: selection?.nom ?? '',
       matricule: selection?.matricule ?? '',
-      badge: selection?.matricule ? 'proposal' : undefined,
     });
   };
 
@@ -589,6 +588,7 @@ export default function VillagePresentationModal({
                       <th className="house-col">House</th>
                       <th className="badge-col">Badge</th>
                       <th>Agent</th>
+                      <th>Suggestion de postes</th>
                       {canEdit ? <th className="act-col" aria-label="Actions" /> : null}
                     </tr>
                   </thead>
@@ -612,43 +612,39 @@ export default function VillagePresentationModal({
                             aria-label="Badge"
                             onChange={(e) =>
                               updateProposal(item.id, {
-                                badge: e.target.value === 'role' ? 'role' : 'proposal',
-                                matricule: e.target.value === 'role' ? '' : item.matricule,
+                                badge: e.target.value === 'relocalisation' ? 'relocalisation' : 'affectation',
                               })
                             }
                           >
-                            <option value="proposal">Agent</option>
-                            <option value="role">Role / use</option>
+                            <option value="relocalisation">Relocalisation</option>
+                            <option value="affectation">Affectation</option>
                           </select>
                         </td>
                         <td>
-                          {item.badge === 'role' ? (
-                            <input
-                              className="filter-select"
-                              value={item.name}
-                              disabled={!canEdit}
-                              placeholder="Poste ou usage"
-                              aria-label="Agent"
-                              onChange={(e) =>
-                                updateProposal(item.id, { name: e.target.value, matricule: '' })
-                              }
-                            />
-                          ) : (
-                            <EmployeePicker
-                              employees={pickerEmployees}
-                              value={
-                                item.name
-                                  ? {
-                                      nom: item.name,
-                                      matricule: item.matricule,
-                                      departement: '',
-                                    }
-                                  : null
-                              }
-                              onChange={(selection) => assignAgent(item.id, selection)}
-                              placeholder="Rechercher un agent…"
-                            />
-                          )}
+                          <EmployeePicker
+                            employees={pickerEmployees}
+                            value={
+                              item.matricule
+                                ? {
+                                    nom: item.name,
+                                    matricule: item.matricule,
+                                    departement: '',
+                                  }
+                                : null
+                            }
+                            onChange={(selection) => assignAgent(item.id, selection)}
+                            placeholder="Rechercher un agent…"
+                          />
+                        </td>
+                        <td>
+                          <input
+                            className="filter-select"
+                            value={item.postes ?? ''}
+                            disabled={!canEdit}
+                            placeholder="Postes suggérés"
+                            aria-label="Suggestion de postes"
+                            onChange={(e) => updateProposal(item.id, { postes: e.target.value })}
+                          />
                         </td>
                         {canEdit ? (
                           <td className="act-col">
@@ -675,7 +671,7 @@ export default function VillagePresentationModal({
                     ))}
                     {!deck.proposals.items.length ? (
                       <tr>
-                        <td colSpan={canEdit ? 4 : 3} className="village-pptx-proposals-empty">
+                        <td colSpan={canEdit ? 5 : 4} className="village-pptx-proposals-empty">
                           Aucune proposition
                         </td>
                       </tr>

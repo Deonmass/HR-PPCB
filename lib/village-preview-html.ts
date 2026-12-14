@@ -295,7 +295,15 @@ function renderProposals(
 ): string {
   const items = deck.proposals.items.length
     ? deck.proposals.items
-    : [{ id: 'empty', house: '—', name: 'No proposal', matricule: '', purpose: '', badge: 'proposal' as const }];
+    : [{
+        id: 'empty',
+        house: '—',
+        name: 'No proposal',
+        matricule: '',
+        purpose: '',
+        postes: '',
+        badge: 'affectation' as const,
+      }];
   const cards = items
     .map((spec) => {
       const maison = findMaison(occupancy, spec.house);
@@ -307,21 +315,28 @@ function renderProposals(
       const status = occupantNow
         ? `Currently: ${formatDisplayName(occupantNow.nom)}`
         : 'Currently vacant';
-      const roleOnly = spec.badge === 'role';
-      const meta = [spec.purpose, !roleOnly && spec.matricule ? `ID ${spec.matricule}` : '']
+      const agentName = spec.matricule ? spec.name : '';
+      const postes = String(spec.postes || '').trim();
+      const title = agentName || postes || spec.name || '—';
+      const isMove = spec.badge === 'relocalisation';
+      const meta = [
+        spec.purpose,
+        spec.matricule ? `ID ${spec.matricule}` : '',
+        agentName && postes ? `Postes : ${postes}` : '',
+      ]
         .filter(Boolean)
         .join('  ·  ');
       return `<article class="proposal">
         <span class="house">${esc(houseLabel)}</span>
         <div class="who">
-          <strong>${esc(spec.name || '—')}</strong>
+          <strong>${esc(title)}</strong>
           <span>${esc(meta || ' ')}</span>
         </div>
         <div class="meta">
           <strong>${esc(enLabel(type))}</strong>
           <span>${esc(status)}</span>
         </div>
-        <span class="tag ${roleOnly ? 'role' : 'prop'}">${roleOnly ? 'Role / use' : 'Proposal'}</span>
+        <span class="tag ${isMove ? 'role' : 'prop'}">${isMove ? 'Relocalisation' : 'Affectation'}</span>
       </article>`;
     })
     .join('');
@@ -358,11 +373,74 @@ function renderThanks(deck: VillagePresentation): string {
   </section>`;
 }
 
+export type VillagePreviewEligibiliteRow = {
+  nom: string;
+  fonction: string;
+  departement: string;
+  grade: string;
+  anciennete: string;
+  dependantsCount: number;
+};
+
+function renderEligibilite(
+  deck: VillagePresentation,
+  rows: VillagePreviewEligibiliteRow[],
+): string {
+  const pageSize = 16;
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+  return Array.from({ length: pages }, (_, page) => {
+    const slice = rows.slice(page * pageSize, (page + 1) * pageSize);
+    const suffix = pages > 1 ? ` (${page + 1}/${pages})` : '';
+    const body = slice.length
+      ? slice
+          .map(
+            (row, i) => `<tr class="${i % 2 ? 'alt' : ''}">
+          <td class="left">${esc(row.nom || '—')}</td>
+          <td class="left">${esc(row.fonction || '—')}</td>
+          <td class="left">${esc(enLabel(row.departement))}</td>
+          <td>${esc(row.grade || '—')}</td>
+          <td>${esc(row.anciennete || '—')}</td>
+          <td>${esc(String(row.dependantsCount))}</td>
+        </tr>`,
+          )
+          .join('')
+      : `<tr><td class="left" colspan="6">Aucun agent à Kimpese</td></tr>`;
+    return `<section class="slide">
+      ${chrome({
+        title: `Éligibilité au village${suffix}`,
+        period: deck.period,
+        kicker: deck.chromeKicker,
+      })}
+      <div class="body">
+        <div class="elig-head">
+          <p>Agents à Kimpese</p>
+          <strong>${rows.length} agents</strong>
+        </div>
+        <table class="v-table elig-table">
+          <thead>
+            <tr>
+              <th class="left">Nom</th>
+              <th class="left">Fonction</th>
+              <th class="left">Dép.</th>
+              <th>Grade</th>
+              <th>Ancienneté</th>
+              <th>Dépendants</th>
+            </tr>
+          </thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>
+      <div class="bar-bot"></div>
+    </section>`;
+  }).join('');
+}
+
 export function buildVillagePreviewHtml(
   deck: VillagePresentation,
   stats: VillageDashboardStats,
   occupancy: VillageMaisonOccupancy[],
   tailles: VillageTaille[],
+  eligibilite: VillagePreviewEligibiliteRow[] = [],
 ): string {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -510,7 +588,7 @@ export function buildVillagePreviewHtml(
   .proposal-list { display: flex; flex-direction: column; gap: 5px; overflow: auto; min-height: 0; flex: 1; }
   .proposal {
     display: grid;
-    grid-template-columns: 72px 1fr 160px 92px;
+    grid-template-columns: 72px 1fr 150px 118px;
     gap: 8px;
     align-items: center;
     background: #fff;
@@ -549,12 +627,18 @@ export function buildVillagePreviewHtml(
   .thanks-msg { display: block; font-size: 42px; font-weight: 800; margin: 10px 0 12px; }
   .thanks-rule { display: block; width: 48px; height: 4px; background: var(--red); margin: 0 auto 12px; }
   .thanks-period { color: var(--muted); font-size: 14px; }
+  .elig-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; }
+  .elig-head p { margin: 0; color: var(--muted); font-size: 12px; }
+  .elig-head strong { font-size: 12px; }
+  .elig-table { font-size: 10px; }
+  .elig-table th, .elig-table td { white-space: normal; }
 </style>
 </head>
 <body>
   <div class="deck">
     ${renderCover(deck)}
     ${renderDashboard(deck, stats)}
+    ${renderEligibilite(deck, eligibilite)}
     ${renderVacant(deck, occupancy, tailles)}
     ${renderProposals(deck, occupancy, tailles)}
     ${renderThanks(deck)}

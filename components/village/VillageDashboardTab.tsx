@@ -110,6 +110,30 @@ export default function VillageDashboardTab() {
     [maisons, tailles, village, dependants],
   );
 
+  const kimpeseByDept = useMemo(() => {
+    const personnesByMat = new Map<string, number>();
+    for (const item of dependants) {
+      const matricule = item.matricule.trim();
+      if (!matricule) continue;
+      personnesByMat.set(matricule, (personnesByMat.get(matricule) ?? 0) + 1);
+    }
+    const grouped = new Map<string, { agents: typeof kimpese; personnes: number }>();
+    for (const agent of kimpese) {
+      const departement = agent.departement.trim() || 'Non renseigné';
+      const current = grouped.get(departement) ?? { agents: [], personnes: 0 };
+      current.agents.push(agent);
+      current.personnes += personnesByMat.get(agent.matricule.trim()) ?? 0;
+      grouped.set(departement, current);
+    }
+    return [...grouped.entries()]
+      .map(([departement, value]) => ({
+        departement,
+        agents: value.agents,
+        personnes: value.personnes,
+      }))
+      .sort((a, b) => b.agents.length - a.agents.length || a.departement.localeCompare(b.departement, 'fr'));
+  }, [dependants, kimpese]);
+
   const deptTailleColTotals = useMemo(() => {
     const totals: Record<string, number> = {};
     for (const col of stats.tailleColumns) totals[col] = 0;
@@ -257,8 +281,7 @@ export default function VillageDashboardTab() {
           </button>
         </div>
 
-        <div className="village-tables-duo">
-          <div className="panel panel-padded village-par-taille-panel">
+        <div className="panel panel-padded village-par-taille-panel village-maison-type-panel">
             <div className="panel-head village-quiou-head">
               <div>
                 <h3>Maisons par type</h3>
@@ -403,10 +426,11 @@ export default function VillageDashboardTab() {
             </div>
           </div>
 
+        <div className="village-tables-duo village-dept-duo">
           <div className="panel panel-padded village-par-taille-panel">
             <div className="panel-head village-quiou-head">
               <div>
-                <h3>Par département</h3>
+                <h3>Par département — Village</h3>
                 <span className="panel-meta">Département × type de maison</span>
               </div>
             </div>
@@ -506,6 +530,76 @@ export default function VillageDashboardTab() {
                       >
                         Aucune affectation.
                       </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="panel panel-padded village-par-taille-panel">
+            <div className="panel-head village-quiou-head">
+              <div>
+                <h3>Par département — Kimpese</h3>
+                <span className="panel-meta">Agents sans maison au village</span>
+              </div>
+            </div>
+            <div className="village-par-taille-scroll village-dept-taille-scroll">
+              <table className="dependants-table village-dept-kimpese-table">
+                <thead>
+                  <tr>
+                    <th>Département</th>
+                    <th className="num">Agents</th>
+                    <th className="num">Avec famille</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {kimpeseByDept.length ? (
+                    <>
+                      {kimpeseByDept.map((row) => (
+                        <tr key={row.departement}>
+                          <td className="village-par-taille-label">{row.departement}</td>
+                          <td className="num">
+                            <ClickNum
+                              value={row.agents.length}
+                              title={`${row.departement} — Kimpese`}
+                              onClick={() =>
+                                openAgents(`Kimpese — ${row.departement}`, row.agents)
+                              }
+                            />
+                          </td>
+                          <td className="num">
+                            <ClickNum
+                              value={row.personnes}
+                              title={`${row.departement} — avec famille`}
+                              onClick={() =>
+                                openAgents(`Kimpese — ${row.departement}`, row.agents)
+                              }
+                            />
+                          </td>
+                        </tr>
+                      ))}
+                      <tr className="village-par-taille-total">
+                        <td>Total</td>
+                        <td className="num">
+                          <ClickNum
+                            value={kimpese.length}
+                            title="Tous les agents à Kimpese"
+                            onClick={() => openAgents('Habitant à Kimpese', kimpese)}
+                          />
+                        </td>
+                        <td className="num">
+                          <ClickNum
+                            value={kimpeseByDept.reduce((sum, row) => sum + row.personnes, 0)}
+                            title="Kimpese — avec famille"
+                            onClick={() => openAgents('Habitant à Kimpese', kimpese)}
+                          />
+                        </td>
+                      </tr>
+                    </>
+                  ) : (
+                    <tr>
+                      <td colSpan={3} className="empty-cell">Aucun agent à Kimpese.</td>
                     </tr>
                   )}
                 </tbody>

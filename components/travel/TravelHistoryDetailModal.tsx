@@ -1,13 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { computeBudgetLineTotal, computeTripDays, formatMissionTransport } from '@/lib/travel-form';
+import { allowanceCategoryLabel } from '@/lib/travel-allowance-rates';
+import {
+  computeBudgetLineTotal,
+  computeTravelBudgetTotal,
+  computeTripDays,
+  formatMissionTransport,
+  usesPerPersonBudget,
+} from '@/lib/travel-form';
 import type { TravelHistoryRow } from '@/lib/travel-history-types';
 import type { CashRequestRecord } from '@/lib/travel-types';
 
 interface Props {
   row: TravelHistoryRow | null;
   onClose: () => void;
+  onEdit?: (row: TravelHistoryRow) => void;
 }
 
 function formatMoney(value: number): string {
@@ -49,7 +57,7 @@ function DetailGroup({ title, children }: { title: string; children: React.React
   );
 }
 
-export default function TravelHistoryDetailModal({ row, onClose }: Props) {
+export default function TravelHistoryDetailModal({ row, onClose, onEdit }: Props) {
   const [record, setRecord] = useState<CashRequestRecord | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -100,15 +108,23 @@ export default function TravelHistoryDetailModal({ row, onClose }: Props) {
   const travel = record?.travel;
   const budgetLines = (travel?.budgetLines ?? []).filter((line) => line.label.trim());
   const peopleCount = travel?.peopleCount ?? 1;
+  const perPerson = usesPerPersonBudget(peopleCount) && (travel?.budgetPeople?.length ?? 0) > 1;
+  const missionPeople = travel?.missionPeople?.filter((person) => person.name.trim()) ?? [];
   const tripDays = travel
     ? computeTripDays(travel.departureDate, travel.returnDate)
     : row.tripDays;
-  const budgetTotal = budgetLines.length
-    ? budgetLines.reduce(
-        (sum, line) => sum + computeBudgetLineTotal(line.amount, peopleCount, tripDays),
-        0,
-      )
+  const budgetTotal = travel
+    ? computeTravelBudgetTotal(travel, tripDays) || record?.total || row.totalBudget
     : record?.total ?? row.totalBudget;
+  const orderType = travel?.missionOrderKind === 'collectif' || peopleCount > 1
+    ? 'Collectif'
+    : travel?.missionOrderKind === 'individuel'
+      ? 'Individuel'
+      : row.type === 'collectif'
+        ? 'Collectif'
+        : row.type === 'individuel'
+          ? 'Individuel'
+          : '';
 
   return (
     <div className="modal-overlay travel-history-detail-overlay" onClick={onClose}>
@@ -171,7 +187,7 @@ export default function TravelHistoryDetailModal({ row, onClose }: Props) {
                 />
                 <DetailField
                   label="Type d’OM"
-                  value={travel?.missionOrderKind === 'collectif' ? 'Collectif' : travel?.missionOrderKind === 'individuel' ? 'Individuel' : ''}
+                  value={orderType}
                 />
                 <DetailField
                   label="Signataire de l'ordre de mission"
@@ -179,52 +195,92 @@ export default function TravelHistoryDetailModal({ row, onClose }: Props) {
                 />
               </DetailGroup>
 
+              {missionPeople.length > 0 && (
+                <section className="travel-history-detail-group">
+                  <h4 className="travel-history-detail-group-title">Personnes de la mission</h4>
+                  <div className="table-wrap">
+                    <table className="travel-history-budget-table">
+                      <thead>
+                        <tr>
+                          <th>N°</th>
+                          <th>Nom</th>
+                          <th>Fonction</th>
+                          <th>Type allowance</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {missionPeople.map((person, index) => (
+                          <tr key={`${person.matricule || person.name}-${index}`}>
+                            <td className="travel-history-budget-num">{index + 1}</td>
+                            <td>
+                              {person.name}
+                              {person.matricule ? ` (${person.matricule})` : ''}
+                            </td>
+                            <td>{person.position || '—'}</td>
+                            <td>{allowanceCategoryLabel(person.allowanceCategory) || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
               <section className="travel-history-detail-group">
                 <h4 className="travel-history-detail-group-title">Budget voyage</h4>
                 <div className="table-wrap">
                   <table className="travel-history-budget-table">
                     <thead>
                       <tr>
+                        {perPerson && <th>Personne</th>}
                         <th>Description</th>
                         <th>Montant unitaire (USD)</th>
-                        <th># Pers.</th>
                         <th># Jours</th>
                         <th>Total ligne</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {budgetLines.length > 0 ? (
-                        budgetLines.map((line, index) => {
-                          const lineTotal = computeBudgetLineTotal(
-                            line.amount,
-                            peopleCount,
-                            tripDays,
-                          );
-                          return (
-                            <tr key={`${line.label}-${index}`}>
-                              <td>{line.label}</td>
-                              <td>{formatMoney(line.amount)}</td>
-                              <td className="travel-history-budget-num">{peopleCount}</td>
-                              <td className="travel-history-budget-num">{tripDays}</td>
-                              <td>{lineTotal > 0 ? formatMoney(lineTotal) : '—'}</td>
-                            </tr>
-                          );
-                        })
-                      ) : (
-                        record.lines.map((line) => (
-                          <tr key={`${line.ref}-${line.description}`}>
-                            <td>{line.description}</td>
-                            <td>—</td>
-                            <td className="travel-history-budget-num">{peopleCount}</td>
-                            <td className="travel-history-budget-num">{tripDays}</td>
-                            <td>{formatMoney(line.amount)}</td>
-                          </tr>
-                        ))
-                      )}
+                      {perPerson
+                        ? (travel?.budgetPeople ?? []).flatMap((person, personIndex) => (
+                            (person.budgetLines ?? [])
+                              .filter((line) => line.label.trim())
+                              .map((line, index) => {
+                                const lineTotal = computeBudgetLineTotal(line.amount, 1, tripDays);
+                                return (
+                                  <tr key={`${personIndex}-${line.label}-${index}`}>
+                                    <td>{person.name.trim() || `Personne ${personIndex + 1}`}</td>
+                                    <td>{line.label}</td>
+                                    <td>{formatMoney(line.amount)}</td>
+                                    <td className="travel-history-budget-num">{tripDays}</td>
+                                    <td>{lineTotal > 0 ? formatMoney(lineTotal) : '—'}</td>
+                                  </tr>
+                                );
+                              })
+                          ))
+                        : budgetLines.length > 0
+                          ? budgetLines.map((line, index) => {
+                              const lineTotal = computeBudgetLineTotal(line.amount, 1, tripDays);
+                              return (
+                                <tr key={`${line.label}-${index}`}>
+                                  <td>{line.label}</td>
+                                  <td>{formatMoney(line.amount)}</td>
+                                  <td className="travel-history-budget-num">{tripDays}</td>
+                                  <td>{lineTotal > 0 ? formatMoney(lineTotal) : '—'}</td>
+                                </tr>
+                              );
+                            })
+                          : record.lines.map((line) => (
+                              <tr key={`${line.ref}-${line.description}`}>
+                                <td>{line.description}</td>
+                                <td>—</td>
+                                <td className="travel-history-budget-num">{tripDays}</td>
+                                <td>{formatMoney(line.amount)}</td>
+                              </tr>
+                            ))}
                     </tbody>
                     <tfoot>
                       <tr>
-                        <td colSpan={4}>Total</td>
+                        <td colSpan={perPerson ? 4 : 3}>Total</td>
                         <td>{formatMoney(budgetTotal)}</td>
                       </tr>
                     </tfoot>
@@ -254,6 +310,18 @@ export default function TravelHistoryDetailModal({ row, onClose }: Props) {
         </div>
 
         <div className="modal-footer">
+          {onEdit && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                onEdit(row);
+                onClose();
+              }}
+            >
+              Modifier
+            </button>
+          )}
           <button type="button" className="btn btn-secondary" onClick={onClose}>
             Fermer
           </button>

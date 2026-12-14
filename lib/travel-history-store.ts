@@ -5,6 +5,7 @@ export {
   readTravelHistory,
   resolveTravelHistoryPath,
   restoreTravelHistoryRow,
+  upsertTravelHistoryRow,
   TRAVEL_HISTORY_COLUMN_COUNT,
   TRAVEL_HISTORY_COLUMNS,
   TRAVEL_HISTORY_DATA_START_INDEX,

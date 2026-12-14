@@ -1525,6 +1525,12 @@ html[data-theme="light"] .check-docs-sticky {
 .action-btn svg { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .action-btn:disabled { opacity: 0.65; cursor: wait; }
 .action-btn .btn-spinner { margin-right: 0; }
+.action-view:hover {
+  color: var(--ppc-red);
+  border-color: rgba(227, 6, 19, 0.4);
+  background: var(--ppc-red-soft);
+}
+.action-view:hover svg { transform: scale(1.12); }
 .action-edit:hover {
   color: var(--ppc-red);
   border-color: rgba(227, 6, 19, 0.4);
@@ -3048,9 +3054,15 @@ body:has(.village-pptx-overlay) .project-picker-list-portal {
   text-align: center;
 }
 
-.mission-people-table input {
+.mission-people-table input,
+.mission-people-table select.mission-people-allowance {
   width: 100%;
   min-height: 36px;
+}
+
+.mission-people-table select.mission-people-allowance {
+  font-family: inherit;
+  font-size: 0.82rem;
 }
 
 .mission-people-actions {
@@ -6217,10 +6229,44 @@ body:has(.village-pptx-overlay) .project-picker-list-portal {
   background: rgba(255, 255, 255, 0.04);
 }
 
+.travel-quota-badge {
+  display: inline-flex;
+  margin-top: 0.4rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #0f766e;
+  background: rgba(13, 148, 136, 0.14);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+}
+
+.travel-quota-badge.is-low {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.travel-quota-badge.is-exhausted {
+  color: #b91c1c;
+  background: rgba(227, 6, 19, 0.12);
+  border-color: rgba(227, 6, 19, 0.28);
+}
+
+.travel-frequency-table .is-dependant-row td {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.travel-frequency-dependant-name {
+  color: var(--muted);
+}
+
 .travel-international-row {
   margin: 1rem 0 0.25rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
+  max-width: 22rem;
 }
 
 .travel-international-check {
@@ -21766,8 +21812,8 @@ html:not([data-theme='light']) .project-picker-list {
 .village-dashboard-tab {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  flex: none;
+  min-height: auto;
   gap: 0;
 }
 
@@ -21843,8 +21889,151 @@ html:not([data-theme='light']) .project-picker-list {
   flex-shrink: 0;
 }
 
-.village-dashboard-tab > .village-tables-duo {
+.village-dashboard-tab > .village-tables-duo,
+.village-dashboard-tab > .village-maison-type-panel {
   margin-top: 0.85rem;
+}
+
+.village-dept-duo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  flex: none;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  align-items: stretch;
+}
+
+.village-dashboard-tab > .village-maison-type-panel {
+  height: auto;
+  overflow: visible;
+}
+
+.village-dashboard-tab .village-dept-duo .village-par-taille-panel {
+  height: 100%;
+  align-self: stretch;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.village-dashboard-tab .village-par-taille-scroll,
+.village-dashboard-tab .village-dept-taille-scroll {
+  flex: none;
+  min-height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.village-dashboard-tab .village-dept-taille-table th,
+.village-dashboard-tab .village-dept-taille-table td,
+.village-dashboard-tab .village-par-taille-table th,
+.village-dashboard-tab .village-par-taille-table td,
+.village-dashboard-tab .village-dept-taille-table th.num,
+.village-dashboard-tab .village-dept-taille-table td.num {
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.village-dashboard-tab .village-dept-taille-table th.num {
+  vertical-align: bottom;
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  line-height: 1.15;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table th,
+.village-dashboard-tab .village-dept-duo .village-dept-kimpese-table th {
+  text-transform: none;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-scroll {
+  overflow: visible;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) th:first-child,
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) td:first-child {
+  width: 28%;
+  min-width: 0;
+}
+
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) th.num,
+.village-dashboard-tab .village-dept-duo .village-dept-taille-table:not(.village-dept-kimpese-table) td.num {
+  width: auto;
+  min-width: 0;
+}
+
+.village-dept-kimpese-table th.num,
+.village-dept-kimpese-table td.num {
+  width: 7.5rem;
+  text-align: right;
+}
+
+.dashboard-list-modal.village-drilldown-modal {
+  width: min(1100px, 96vw);
+  max-width: min(1100px, 96vw);
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table {
+  table-layout: auto;
+  width: 100%;
+  min-width: 760px;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th,
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(1),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(1) {
+  width: 2.5rem;
+  max-width: 2.8rem;
+  white-space: nowrap;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(2),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(2) {
+  width: 7.2rem;
+  white-space: nowrap;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(3),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(3) {
+  width: 36%;
+  min-width: 14rem;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(4),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(4),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(5),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(5) {
+  width: 5.5rem;
+  white-space: nowrap;
+}
+
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(8),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(8),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table th:nth-child(9),
+.dashboard-list-modal.village-drilldown-modal .dependants-drilldown-table td:nth-child(9) {
+  width: auto;
+  max-width: none;
 }
 
 .village-par-taille-panel {
@@ -25548,6 +25737,33 @@ html[data-theme='dark'] .guest-house-kimpese-panel {
   display: block;
   margin-top: 0.3rem;
   font-size: 0.72rem;
+}
+
+.protocol-voyage-frequency {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.protocol-voyage-frequency-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  margin-bottom: 0.4rem;
+}
+
+.protocol-voyage-frequency-actions .search-input {
+  flex: 1 1 auto;
+  min-width: 12rem;
+}
+
+.protocol-voyage-frequency-table.table-wrap.charroi-table-wrap {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
 }
 
 .modal-overlay:has(.charroi-travel-docs-modal) {
@@ -33823,7 +34039,7 @@ html[data-theme="light"] .contractants-dash-filters {
 }
 
 .village-pptx-proposals-table .badge-col {
-  width: 8.4rem;
+  width: 9.6rem;
 }
 
 .village-pptx-proposals-table .act-col {
@@ -41529,8 +41745,18 @@ html:not([data-theme='light']) .village-eligibilite-modal .village-eligibilite-t
 
 .village-eligibilite-modal .village-eligibilite-table {
   table-layout: fixed;
-  width: max(100%, 1220px);
-  min-width: 1220px;
+  width: max(100%, 1360px);
+  min-width: 1360px;
+}
+
+.village-eligibilite-modal .village-eligibilite-table th.village-eligibilite-col-dept,
+.village-eligibilite-modal .village-eligibilite-table td.village-eligibilite-col-dept {
+  width: 8.5rem;
+  min-width: 7rem;
+  white-space: normal;
+  word-break: break-word;
+  overflow: visible;
+  text-overflow: unset;
 }
 
 .village-eligibilite-modal .village-eligibilite-table th,

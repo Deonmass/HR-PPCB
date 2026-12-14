@@ -20,6 +20,7 @@ interface PickerProps {
   /** Exclure un matricule (ex. l’employé en cours de création). */
   excludeMatricule?: string;
   placeholder?: string;
+  extraEmployees?: Employee[];
 }
 
 interface SuggestProps {
@@ -119,6 +120,10 @@ function useOutsideDismiss(
   }, [open, onDismiss, wrapRef, listRef]);
 }
 
+function personKey(employee: Employee): string {
+  return `${employee.matricule}\0${employee.nom}`;
+}
+
 export default function EmployeePicker({
   employees,
   value,
@@ -127,6 +132,7 @@ export default function EmployeePicker({
   department,
   excludeMatricule,
   placeholder,
+  extraEmployees,
 }: PickerProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -139,9 +145,19 @@ export default function EmployeePicker({
     setQuery(valueNom);
   }, [valueNom, valueMatricule]);
 
+  const extraKeys = useMemo(
+    () => new Set((extraEmployees ?? []).map(personKey)),
+    [extraEmployees],
+  );
+  const pool = useMemo(() => {
+    if (!extraEmployees?.length) return employees;
+    const seen = new Set(employees.map(personKey));
+    return [...employees, ...extraEmployees.filter((employee) => !seen.has(personKey(employee)))];
+  }, [employees, extraEmployees]);
+
   const suggestions = useMemo(
-    () => filterEmployees(employees, query, department, excludeMatricule),
-    [department, employees, excludeMatricule, query],
+    () => filterEmployees(pool, query, department, excludeMatricule),
+    [department, pool, excludeMatricule, query],
   );
 
   const dismiss = useCallback(() => {
@@ -202,28 +218,33 @@ export default function EmployeePicker({
         open={open && suggestions.length > 0}
         minWidth={400}
       >
-        {suggestions.map((employee) => (
+        {suggestions.map((employee) => {
+          const extra = extraKeys.has(personKey(employee));
+          const badge = suggestionBadge(employee, extra);
+          return (
           <button
-            key={employee.matricule}
+            key={personKey(employee)}
             type="button"
             className={`project-picker-option${valueMatricule === employee.matricule ? ' active' : ''}`}
             role="option"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => selectEmployee(employee)}
           >
-            <span className={`project-picker-name${(employee as { parti?: boolean }).parti ? ' is-left' : ''}`}>{employee.nom}</span>
+            <span className="project-picker-name-row">
+              <span className={`project-picker-name${(employee as { parti?: boolean }).parti ? ' is-left' : ''}`}>{employee.nom}</span>
+              {badge ? (
+                <span className={`project-picker-badge${suggestionBadgeClass(employee, extra)}`}>{badge}</span>
+              ) : null}
+            </span>
             <span className="project-picker-meta">
               {suggestionMeta(employee)}
             </span>
           </button>
-        ))}
+          );
+        })}
       </ProjectPickerDropdown>
     </div>
   );
-}
-
-function personKey(employee: Employee): string {
-  return `${employee.matricule}\0${employee.nom}`;
 }
 
 export function EmployeeSuggestInput({

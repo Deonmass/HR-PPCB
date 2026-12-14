@@ -23,6 +23,7 @@ import {
 type FilterKey =
   | 'date'
   | 'ref'
+  | 'type'
   | 'employee'
   | 'department'
   | 'travelDates'
@@ -32,12 +33,19 @@ type FilterKey =
 const EMPTY_FILTERS: Record<FilterKey, string[]> = {
   date: [],
   ref: [],
+  type: [],
   employee: [],
   department: [],
   travelDates: [],
   tripDays: [],
   totalBudget: [],
 };
+
+function formatOrderType(value?: string): string {
+  if (value === 'collectif') return 'Collectif';
+  if (value === 'individuel') return 'Individuel';
+  return '—';
+}
 
 function formatDate(value: string): string {
   if (!value) return '—';
@@ -172,9 +180,10 @@ export default function HistoriqueVoyagesPage() {
     [contextMenu, can, selectedRow],
   );
 
+  const canViewHistory = can('travel.historique', 'view');
   const canEditHistory = can('travel.historique', 'edit');
   const canDeleteHistory = can('travel.historique', 'delete');
-  const showHistoryActions = canEditHistory || canDeleteHistory;
+  const showHistoryActions = canViewHistory || canEditHistory || canDeleteHistory;
 
   const rows = data?.rows ?? [];
 
@@ -188,6 +197,7 @@ export default function HistoriqueVoyagesPage() {
         row.employee.toLowerCase().includes(query) ||
         department.includes(query) ||
         row.travelDates.toLowerCase().includes(query) ||
+        formatOrderType(row.type).toLowerCase().includes(query) ||
         formatDate(row.date).toLowerCase().includes(query) ||
         String(row.tripDays).includes(query) ||
         formatMoney(row.totalBudget).toLowerCase().includes(query)
@@ -200,6 +210,7 @@ export default function HistoriqueVoyagesPage() {
       buildColumnFilterValues(toolbarFiltered, {
         date: (row) => formatDate(row.date),
         ref: (row) => row.ref,
+        type: (row) => formatOrderType(row.type),
         employee: (row) => row.employee,
         department: (row) => extractTravelDepartmentName(row.department),
         travelDates: (row) => row.travelDates,
@@ -215,6 +226,7 @@ export default function HistoriqueVoyagesPage() {
         (row) =>
           matchesColumnFilter(colFilters.date, formatDate(row.date)) &&
           matchesColumnFilter(colFilters.ref, row.ref) &&
+          matchesColumnFilter(colFilters.type, formatOrderType(row.type)) &&
           matchesColumnFilter(colFilters.employee, row.employee) &&
           matchesColumnFilter(
             colFilters.department,
@@ -323,6 +335,14 @@ export default function HistoriqueVoyagesPage() {
                         </th>
                         <th className="th-filter">
                           <TableHeaderFilter
+                            label="Type"
+                            values={filterValues.type}
+                            selected={colFilters.type}
+                            onChange={setColFilter('type')}
+                          />
+                        </th>
+                        <th className="th-filter">
+                          <TableHeaderFilter
                             label="Employé"
                             values={filterValues.employee}
                             selected={colFilters.employee}
@@ -367,7 +387,7 @@ export default function HistoriqueVoyagesPage() {
                     <tbody>
                       {filteredRows.length === 0 ? (
                         <tr>
-                          <td colSpan={showHistoryActions ? 8 : 7} className="travel-history-empty-filter">
+                          <td colSpan={showHistoryActions ? 9 : 8} className="travel-history-empty-filter">
                             Aucun résultat pour « {search} »
                           </td>
                         </tr>
@@ -393,6 +413,7 @@ export default function HistoriqueVoyagesPage() {
                                 {row.ref}
                               </button>
                             </td>
+                            <td>{formatOrderType(row.type)}</td>
                             <td>{row.employee}</td>
                             <td>{extractTravelDepartmentName(row.department)}</td>
                             <td>{row.travelDates}</td>
@@ -401,8 +422,10 @@ export default function HistoriqueVoyagesPage() {
                             {showHistoryActions && (
                               <td className="travel-history-actions-cell">
                                 <ActionButtons
+                                  canView={canViewHistory}
                                   canEdit={canEditHistory}
                                   canDelete={canDeleteHistory}
+                                  onView={() => handleView(row)}
                                   onEdit={() => handleEdit(row)}
                                   onDelete={() => void handleDelete(row)}
                                 />
@@ -428,7 +451,11 @@ export default function HistoriqueVoyagesPage() {
         />
       )}
 
-      <TravelHistoryDetailModal row={selectedRow} onClose={() => setSelectedRow(null)} />
+      <TravelHistoryDetailModal
+        row={selectedRow}
+        onClose={() => setSelectedRow(null)}
+        onEdit={canEditHistory ? handleEdit : undefined}
+      />
     </div>
     </PermissionGate>
   );

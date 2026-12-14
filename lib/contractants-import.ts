@@ -15,13 +15,78 @@ export interface ParsedContractantEmployeesImport {
   skipped: number;
 }
 
+function cellText(value: unknown): string {
+  if (value == null || value === '') return '';
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  if (typeof value === 'object') {
+    const record = value as { w?: unknown; v?: unknown; text?: unknown };
+    if (record.w != null && String(record.w).trim()) return String(record.w).trim();
+    if (record.text != null) return String(record.text).trim();
+    if (record.v != null) return cellText(record.v);
+    if (Array.isArray(value)) return value.map(cellText).filter(Boolean).join(' ');
+  }
+  return String(value).trim();
+}
+
 function normalizeHeader(value: unknown): string {
-  return String(value ?? '')
-    .trim()
+  return cellText(value)
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '');
+}
+
+function isNameHeader(header: string): boolean {
+  if (!header) return false;
+  if (
+    [
+      'nom',
+      'noms',
+      'prenom',
+      'prenoms',
+      'postnom',
+      'postnoms',
+      'name',
+      'names',
+      'fullname',
+      'lastname',
+      'firstname',
+      'surname',
+      'agent',
+      'employe',
+    ].includes(header)
+  ) {
+    return true;
+  }
+  if (header.includes('fullname') || header.includes('lastname') || header.includes('firstname')) return true;
+  if (header.includes('noms') || header.includes('prenom') || header.includes('postnom')) return true;
+  if (header.startsWith('nom') && !header.startsWith('nombre') && !header.startsWith('numero')) return true;
+  if (header.includes('employe') && (header.includes('nom') || header.includes('name'))) return true;
+  if (
+    header.includes('name')
+    && !header.includes('username')
+    && !header.includes('filename')
+    && !header.includes('sheetname')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function headerRowScore(headers: string[]): number {
+  let score = 0;
+  if (headers.some(isNameHeader)) score += 6;
+  if (headers.some((h) => h.includes('matricule'))) score += 3;
+  if (headers.some((h) => h.includes('sexe') || h.includes('gender') || h.includes('genre'))) score += 2;
+  if (headers.some((h) => h.includes('fonction') || h.includes('poste') || h === 'jobtitle')) score += 2;
+  if (headers.some((h) => h.includes('departement') || h.includes('department'))) score += 1;
+  if (headers.some((h) => h === 'service' || h === 'services')) score += 1;
+  if (headers.some((h) => h.includes('telephone') || h === 'tel' || h.includes('phone'))) score += 1;
+  if (headers.some((h) => h.includes('lieu') || h.includes('affectation') || h === 'site')) score += 1;
+  if (headers.some((h) => h.includes('statut') || h.includes('etatcivil'))) score += 1;
+  return score;
 }
 
 function findColumn(headers: string[], candidates: string[]): number {
@@ -38,9 +103,30 @@ function findExactColumn(headers: string[], candidates: string[]): number {
 
 function cell(row: unknown[], col: number): string {
   if (col < 0) return '';
-  const raw = row[col];
-  if (raw == null) return '';
-  return String(raw).trim();
+  return cellText(row[col]);
+}
+
+function parseDateCell(raw: unknown): string {
+  const text = cellText(raw);
+  if (!text) {
+    if (typeof raw === 'number' && raw > 20000 && raw < 80000) {
+      const utc = new Date(Math.round((raw - 25569) * 86400 * 1000));
+      if (!Number.isNaN(utc.getTime())) return utc.toISOString().slice(0, 10);
+    }
+    return '';
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(text)) return text.slice(0, 10);
+  const fr = text.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+  if (fr) {
+    const day = fr[1].padStart(2, '0');
+    const month = fr[2].padStart(2, '0');
+    return `${fr[3]}-${month}-${day}`;
+  }
+  if (typeof raw === 'number' && raw > 20000 && raw < 80000) {
+    const utc = new Date(Math.round((raw - 25569) * 86400 * 1000));
+    if (!Number.isNaN(utc.getTime())) return utc.toISOString().slice(0, 10);
+  }
+  return '';
 }
 
 function parseSexe(raw: string): ContractantEmployeeInput['sexe'] {
@@ -108,42 +194,97 @@ function composeNom(
   return cell(row, nomCol);
 }
 
+function findBestHeaderRow(rows: unknown[][]): { index: number; score: number } {
+  let best = { index: -1, score: 0 };
+  const limit = Math.min(rows.length, 30);
+  for (let i = 0; i < limit; i++) {
+    const headers = (rows[i] ?? []).map((cell) => normalizeHeader(cell));
+    if (!headers.some(Boolean)) continue;
+    const score = headerRowScore(headers);
+    if (score > best.score) best = { index: i, score };
+  }
+  return best;
+}
+
 /**
- * Colonnes principales : MATRICULE, NOM, POSTNOM, PRENOM, SEXE.
- * DEPARTEMENT et SERVICE sont repris lorsqu’ils sont présents.
- * Ancien format accepté : NOMS ET POST NOMS, LIEU, FONCTION, TÉLÉPHONE, ÉTAT CIVIL, STATUT.
+ * Colonnes reconnues : nom / noms / nom complet, postnom, prénom, matricule, sexe,
+ * lieu, fonction, département, service, téléphone, état civil, statut, dates.
+ * Accepte aussi l’export CONTRACTANTS (titre + sous-titre puis en-têtes).
  */
 export function parseContractantEmployeesImportBuffer(
-  buffer: ArrayBuffer,
+  buffer: ArrayBuffer | Uint8Array,
+  fileName?: string,
 ): ParsedContractantEmployeesImport {
-  const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
-  const sheetName = workbook.SheetNames[0];
-  if (!sheetName) throw new Error('Feuille Excel introuvable');
+  const isCsv = (fileName || '').toLowerCase().endsWith('.csv');
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  const workbook = (() => {
+    if (!isCsv) {
+      return XLSX.read(bytes, { type: 'array', cellDates: true, raw: false });
+    }
+    const text = new TextDecoder().decode(bytes).replace(/^\uFEFF/, '');
+    const firstLine = text.split(/\r?\n/)[0] || '';
+    const delimiter = firstLine.includes(';') && !firstLine.includes(',') ? ';' : ',';
+    return XLSX.read(text, { type: 'string', raw: false, FS: delimiter });
+  })();
+  const sheetNames = workbook.SheetNames;
+  if (!sheetNames.length) throw new Error('Feuille Excel introuvable');
 
-  const sheet = workbook.Sheets[sheetName];
-  const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: true }) as unknown[][];
+  let sheetName = sheetNames[0];
+  let rows: unknown[][] = [];
+  let headerRowIndex = -1;
+  let bestScore = 0;
+
+  for (const name of sheetNames) {
+    const sheet = workbook.Sheets[name];
+    if (!sheet) continue;
+    const candidate = XLSX.utils.sheet_to_json(sheet, {
+      header: 1,
+      defval: '',
+      raw: true,
+      blankrows: false,
+    }) as unknown[][];
+    if (!candidate.length) continue;
+    const found = findBestHeaderRow(candidate);
+    if (found.score > bestScore) {
+      bestScore = found.score;
+      headerRowIndex = found.index;
+      rows = candidate;
+      sheetName = name;
+    }
+  }
+
   if (!rows.length) throw new Error('Fichier vide');
-
-  const headerRowIndex = rows.findIndex((row) => {
-    const headers = row.map(normalizeHeader);
-    const hasName = headers.some((h) => h === 'nom' || h === 'prenom' || h.includes('noms') || h === 'fullname');
-    const hasPerson = headers.some((h) =>
-      h.includes('sexe') || h.includes('matricule') || h === 'prenom' || h.includes('fonction') || h.includes('departement'),
-    );
-    return hasName && hasPerson;
-  });
-  if (headerRowIndex < 0) {
+  if (headerRowIndex < 0 || bestScore < 5) {
+    const preview = (rows[0] ?? [])
+      .map((value) => cellText(value))
+      .filter(Boolean)
+      .slice(0, 8)
+      .join(', ');
     throw new Error(
-      'En-têtes introuvables (MATRICULE, NOM, POSTNOM, PRENOM, SEXE, et éventuellement DÉPARTEMENT, SERVICE)',
+      preview
+        ? `En-têtes introuvables (attendu : Noms / Nom, Sexe, Matricule…). Première ligne lue : ${preview}`
+        : 'En-têtes introuvables (Noms, Sexe, Matricule, Fonction, Département…)',
     );
   }
 
   const headers = (rows[headerRowIndex] as unknown[]).map((h) => normalizeHeader(h));
-  const nomCol = findExactColumn(headers, ['nom', 'noms']);
+  const nomCol = findExactColumn(headers, ['nom', 'noms', 'name', 'names']);
   const postnomCol = findExactColumn(headers, ['postnom', 'postnoms']);
-  const prenomCol = findExactColumn(headers, ['prenom', 'prenoms']);
-  const combinedNomCol = findColumn(headers, ['nomsetpostnoms', 'nomcomplet', 'fullname']);
-  const matriculeCol = findColumn(headers, ['matriculeppc', 'matricule', 'matricul']);
+  const prenomCol = findExactColumn(headers, ['prenom', 'prenoms', 'firstname']);
+  const combinedNomCol = findColumn(headers, [
+    'nomsetpostnoms',
+    'nometpostnoms',
+    'nometprenom',
+    'nomprenom',
+    'nomcomplet',
+    'nomdelemploye',
+    'fullname',
+    'employeename',
+  ]);
+  const fallbackNomCol = nomCol < 0 && combinedNomCol < 0 && prenomCol < 0
+    ? headers.findIndex(isNameHeader)
+    : -1;
+  const matriculeCol = findColumn(headers, ['matriculeppc', 'matricule', 'matricul', 'empnumber']);
   const sexeCol = findColumn(headers, ['sexe', 'genre', 'gender']);
   const lieuCol = findColumn(headers, [
     'lieudaffectation',
@@ -151,9 +292,10 @@ export function parseContractantEmployeesImportBuffer(
     'affectation',
     'lieu',
     'site',
+    'localisation',
   ]);
   const fonctionCol = findColumn(headers, ['fonction', 'poste', 'jobtitle', 'title']);
-  const departementCol = findExactColumn(headers, ['departement', 'department', 'dept']);
+  const departementCol = findColumn(headers, ['departement', 'department', 'dept']);
   const serviceCol = findExactColumn(headers, ['service', 'services']);
   const telephoneCol = findColumn(headers, [
     'numerotelephone',
@@ -164,8 +306,11 @@ export function parseContractantEmployeesImportBuffer(
   ]);
   const etatCivilCol = findColumn(headers, ['etatcivil', 'civilstatus', 'marital']);
   const statutCol = findColumn(headers, ['statut', 'status', 'typecontrat', 'categorie']);
+  const embaucheCol = findColumn(headers, ['dateembauche', 'embauche', 'datehire', 'hiredate']);
+  const sortieCol = findColumn(headers, ['datedesortie', 'datesortie', 'sortie', 'exitdate']);
 
-  if (nomCol < 0 && combinedNomCol < 0 && prenomCol < 0) {
+  const resolvedNomCol = nomCol >= 0 ? nomCol : fallbackNomCol;
+  if (resolvedNomCol < 0 && combinedNomCol < 0 && prenomCol < 0) {
     throw new Error('Colonne nom introuvable');
   }
 
@@ -176,7 +321,7 @@ export function parseContractantEmployeesImportBuffer(
     const row = rows[i] as unknown[];
     if (!row || row.every((c) => String(c ?? '').trim() === '')) continue;
 
-    const nom = composeNom(row, nomCol, postnomCol, prenomCol, combinedNomCol);
+    const nom = composeNom(row, resolvedNomCol, postnomCol, prenomCol, combinedNomCol);
     if (!nom) {
       skipped += 1;
       continue;
@@ -199,6 +344,8 @@ export function parseContractantEmployeesImportBuffer(
       telephone: cell(row, telephoneCol),
       etatCivil: parseEtatCivil(cell(row, etatCivilCol)),
       statut: parseStatut(cell(row, statutCol)),
+      dateEmbauche: embaucheCol >= 0 ? parseDateCell(row[embaucheCol]) : '',
+      dateSortie: sortieCol >= 0 ? parseDateCell(row[sortieCol]) : '',
       matriculePpc: cell(row, matriculeCol),
     });
   }

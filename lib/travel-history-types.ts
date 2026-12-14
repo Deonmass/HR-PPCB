@@ -8,6 +8,11 @@ export interface TravelHistoryRow {
   tripDays: number;
   totalBudget: number;
   recordId: string;
+  /** Individuel ou collectif. */
+  type?: 'individuel' | 'collectif';
+  matricule?: string;
+  destinationPlace?: string;
+  isInternationalTravel?: boolean;
 }
 
 export interface TravelHistoryDepartmentStat {

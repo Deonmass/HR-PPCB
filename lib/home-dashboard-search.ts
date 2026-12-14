@@ -83,6 +83,7 @@ function moduleShortcuts(menus: MenuPermission[]): Array<{
     { title: 'Gestion des cas disciplinaires', subtitle: 'Procédure disciplinaire', href: '/politique/doc/cas-disciplinaires', menuIds: ['politique.cas-disciplinaires'] },
     { title: 'Newcomer', subtitle: 'Pack intégration newcomer', href: '/documents/newcomer', menuIds: ['documents.newcomer'] },
     { title: 'Voyages', subtitle: 'Historique missions', href: '/documents-voyage/historique', menuIds: ['travel.historique'] },
+    { title: 'Gestion de voyage', subtitle: 'Protocol — coûts et fréquences', href: '/protocol/voyages', menuIds: ['protocol.voyages'] },
     { title: 'Établir voyage', subtitle: 'Cash request / dossier', href: '/documents-voyage/etablir', menuIds: ['travel.etablir'] },
     { title: 'Ordre de mission', subtitle: 'Registre par site KN / ZA / ZC / LU', href: '/documents-voyage/document/mission-order', menuIds: ['travel.etablir', 'travel.mission.kinshasa', 'travel.mission.zamba', 'travel.mission.zamba-consultant', 'travel.mission.lubudi'] },
     { title: 'Attestation de service', subtitle: 'Génération attestations', href: '/documents-voyage/attestation-services', menuIds: ['travel.attestation'] },

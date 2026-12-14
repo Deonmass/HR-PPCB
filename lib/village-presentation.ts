@@ -1,7 +1,7 @@
 import { formatDisplayName } from './format-display-name';
 import type { Employee } from './types';
 
-export type VillageProposalBadge = 'proposal' | 'role';
+export type VillageProposalBadge = 'relocalisation' | 'affectation';
 
 export interface VillagePresentationProposal {
   id: string;
@@ -9,6 +9,8 @@ export interface VillagePresentationProposal {
   name: string;
   matricule: string;
   purpose: string;
+  /** Postes suggérés pour l’agent (ou le poste visé s’il n’y a pas d’agent). */
+  postes: string;
   badge: VillageProposalBadge;
 }
 
@@ -81,6 +83,7 @@ const SEED_PROPOSALS: Array<{
   nameSearch?: string;
   name: string;
   purpose: string;
+  postes?: string;
   badge: VillageProposalBadge;
 }> = [
   {
@@ -89,7 +92,7 @@ const SEED_PROPOSALS: Array<{
     matricule: '70000109',
     name: 'Fred Moleka Gbanga',
     purpose: 'Proposed assignment',
-    badge: 'proposal',
+    badge: 'affectation',
   },
   {
     id: 'p-6',
@@ -97,14 +100,15 @@ const SEED_PROPOSALS: Array<{
     nameSearch: 'BOMPETA',
     name: 'Erick Bompeta Mpingo',
     purpose: 'To be housed',
-    badge: 'proposal',
+    badge: 'relocalisation',
   },
   {
     id: 'p-20',
     house: '20',
     name: 'Mechanical Foreman',
     purpose: 'Position to be filled',
-    badge: 'role',
+    postes: 'Mechanical Foreman',
+    badge: 'affectation',
   },
   {
     id: 'p-26b',
@@ -112,7 +116,7 @@ const SEED_PROPOSALS: Array<{
     matricule: '70000306',
     name: 'Blanchard Muzo Nkiene',
     purpose: 'Proposed assignment',
-    badge: 'proposal',
+    badge: 'affectation',
   },
   {
     id: 'p-28b',
@@ -120,21 +124,23 @@ const SEED_PROPOSALS: Array<{
     matricule: '70000270',
     name: 'Archipp Mulenda',
     purpose: 'Proposed assignment',
-    badge: 'proposal',
+    badge: 'relocalisation',
   },
   {
     id: 'p-45',
     house: '45',
     name: 'Guest house',
     purpose: 'Overflow when the guest house is full',
-    badge: 'role',
+    postes: 'Guest house',
+    badge: 'affectation',
   },
   {
     id: 'p-61',
     house: '61',
     name: 'Mechanical Vulcanizer',
     purpose: 'Position to be filled',
-    badge: 'role',
+    postes: 'Mechanical Vulcanizer',
+    badge: 'affectation',
   },
 ];
 
@@ -196,7 +202,8 @@ export function emptyProposal(): VillagePresentationProposal {
     name: '',
     matricule: '',
     purpose: '',
-    badge: 'proposal',
+    postes: '',
+    badge: 'affectation',
   };
 }
 
@@ -222,16 +229,18 @@ export function defaultVillagePresentation(employees: Employee[] = []): VillageP
       title: 'Allocation proposals',
       note: 'Presentation only — these allocations are not recorded in the system.',
       items: SEED_PROPOSALS.map((seed) => {
-        const emp =
-          seed.badge === 'role'
-            ? undefined
-            : findEmployee(employees, { matricule: seed.matricule, nameSearch: seed.nameSearch });
+        const emp = seed.matricule || seed.nameSearch
+          ? findEmployee(employees, { matricule: seed.matricule, nameSearch: seed.nameSearch })
+          : undefined;
+        const matricule = emp?.matricule || seed.matricule || '';
+        const name = formatDisplayName(emp?.nom || (matricule ? seed.name : ''));
         return {
           id: seed.id,
           house: seed.house,
-          name: formatDisplayName(emp?.nom || seed.name),
-          matricule: emp?.matricule || seed.matricule || '',
+          name,
+          matricule,
           purpose: seed.purpose,
+          postes: seed.postes || (matricule ? '' : seed.name),
           badge: seed.badge,
         };
       }),
@@ -241,6 +250,10 @@ export function defaultVillagePresentation(employees: Employee[] = []): VillageP
       message: 'Thank You',
     },
   };
+}
+
+function normalizeProposalBadge(value: unknown): VillageProposalBadge {
+  return value === 'relocalisation' ? 'relocalisation' : 'affectation';
 }
 
 function str(value: unknown, fallback = ''): string {
@@ -270,14 +283,21 @@ export function normalizeVillagePresentation(
     : {}) as Partial<VillagePresentation['thankYou']>;
   const rawItems = Array.isArray(proposals.items) ? proposals.items : [];
   const items = rawItems.length
-    ? rawItems.map((item, i) => ({
-        id: str(item?.id, `p-${i + 1}`),
-        house: str(item?.house),
-        name: str(item?.name),
-        matricule: str(item?.matricule),
-        purpose: str(item?.purpose),
-        badge: item?.badge === 'role' ? 'role' as const : 'proposal' as const,
-      }))
+    ? rawItems.map((item, i) => {
+        const matricule = str(item?.matricule);
+        const rawName = str(item?.name);
+        const rawBadge = (item as { badge?: unknown } | undefined)?.badge;
+        const legacyPost = rawBadge === 'role' || !matricule;
+        return {
+          id: str(item?.id, `p-${i + 1}`),
+          house: str(item?.house),
+          name: matricule ? rawName : '',
+          matricule,
+          purpose: str(item?.purpose),
+          postes: str(item?.postes) || (legacyPost ? rawName : ''),
+          badge: normalizeProposalBadge(item?.badge),
+        };
+      })
     : base.proposals.items;
   return {
     chromeKicker: str(src.chromeKicker, base.chromeKicker).replace(/exco/gi, 'VILLAGE'),

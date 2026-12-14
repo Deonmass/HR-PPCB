@@ -1,13 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import ProtocolFrequencyPanel from '@/components/protocol/ProtocolFrequencyPanel';
 import CardActionMenu from '@/components/CardActionMenu';
 import DashboardListModal, {
   type DashboardListColumn,
   type DashboardListRow,
 } from '@/components/DashboardListModal';
 import DependantsBarChart from '@/components/dependants/DependantsBarChart';
-import { EmployeeSuggestInput } from '@/components/EmployeePicker';
+import { EmployeeSuggestInput, TextSuggestInput } from '@/components/EmployeePicker';
 import PermissionGate from '@/components/PermissionGate';
 import RefreshButton from '@/components/RefreshButton';
 import RowContextMenu, { type ContextMenuItem } from '@/components/RowContextMenu';
@@ -24,14 +25,17 @@ import {
 } from '@/lib/protocol-voyage-types';
 import { confirmDelete, showError, showSuccess } from '@/lib/swal';
 import type { CostCenterSetting, DepartmentSetting } from '@/lib/auth-types';
-import type { Contractant } from '@/lib/contractants-types';
-import { emptyEmployeeHrProfile, type Employee } from '@/lib/types';
+import type { Employee } from '@/lib/types';
+import {
+  frequencyPersonMatchesTrip,
+  type TravelFrequencyComputedRow,
+} from '@/lib/travel-frequency';
 
 const MENU = 'protocol.voyages';
 const MONTHS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 const MONTHS_SHORT = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
 
-type Tab = 'dashboard' | 'liste';
+type Tab = 'dashboard' | 'liste' | 'frequence';
 
 type FormState = {
   id: string;
@@ -51,6 +55,7 @@ type FormState = {
   categorieHotel: string;
   appartement: string;
   autresCharges: string;
+  voyageScope: 'national' | 'international';
 };
 
 const DRILL_COLUMNS: DashboardListColumn[] = [
@@ -111,42 +116,8 @@ function emptyForm(): FormState {
     categorieHotel: '',
     appartement: '',
     autresCharges: '',
+    voyageScope: 'national',
   };
-}
-
-function isActiveContractant(dateSortie: string): boolean {
-  const raw = dateSortie.trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return true;
-  const date = new Date(`${raw}T00:00:00`);
-  return !Number.isNaN(date.getTime()) && date.getTime() > Date.now();
-}
-
-function contractantsToEmployees(contractants: Contractant[]): Employee[] {
-  const seen = new Set<string>();
-  const list: Employee[] = [];
-  for (const company of contractants) {
-    const denomination = company.denomination.trim();
-    for (const item of company.employees) {
-      if (!item.nom.trim() || !isActiveContractant(item.dateSortie)) continue;
-      const ppc = item.matriculePpc.trim();
-      let matricule = ppc || item.id;
-      if (seen.has(matricule)) matricule = `${company.id}-${item.id}`;
-      seen.add(matricule);
-      list.push({
-        ...emptyEmployeeHrProfile(),
-        matricule,
-        nom: item.nom.trim(),
-        departement: item.departement,
-        grade: '',
-        jobTitle: item.fonction,
-        localisation: item.lieuAffectation,
-        company: denomination,
-        centreCout: '',
-        documents: {},
-      });
-    }
-  }
-  return list.sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' }));
 }
 
 function orgFromEmployee(employee: Pick<Employee, 'departement' | 'centreCout'> | undefined) {
@@ -154,6 +125,12 @@ function orgFromEmployee(employee: Pick<Employee, 'departement' | 'centreCout'> 
     departement: employee?.departement?.trim() || '',
     centreCout: employee?.centreCout?.trim() || '',
   };
+}
+
+function costCenterValueFromSuggestion(value: string): string {
+  const trimmed = value.trim();
+  const sep = trimmed.indexOf(' — ');
+  return sep > 0 ? trimmed.slice(0, sep).trim() : trimmed;
 }
 
 function departmentSelectOptions(departments: DepartmentSetting[], current: string): string[] {
@@ -204,6 +181,7 @@ function formFrom(item: ProtocolVoyageCout, employees: Employee[] = []): FormSta
     categorieHotel: item.categorieHotel,
     appartement: text(item.appartement),
     autresCharges: text(item.autresCharges),
+    voyageScope: item.voyageScope === 'international' ? 'international' : 'national',
   };
 }
 
@@ -218,13 +196,17 @@ export default function ProtocolVoyagesPage() {
   const canEdit = can(MENU, 'edit');
   const canDelete = can(MENU, 'delete');
   const canExport = can(MENU, 'export');
+  const canImport = can(MENU, 'create');
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
   const [tab, setTab] = useState<Tab>('dashboard');
   const [items, setItems] = useState<ProtocolVoyageCout[]>([]);
   const [employees, setEmployees] = useState<Employee[]>([]);
-  const [contractants, setContractants] = useState<Employee[]>([]);
+  const [dependants, setDependants] = useState<Employee[]>([]);
+  const [frequencyRows, setFrequencyRows] = useState<TravelFrequencyComputedRow[]>([]);
+  const importRef = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
   const [departments, setDepartments] = useState<DepartmentSetting[]>([]);
   const [costCenters, setCostCenters] = useState<CostCenterSetting[]>([]);
   const [loading, setLoading] = useState(true);
@@ -240,12 +222,13 @@ export default function ProtocolVoyagesPage() {
     if (silent) setRefreshing(true);
     else setLoading(true);
     try {
-      const [voyagesRes, employeesRes, departmentsRes, costCentersRes, contractantsRes] = await Promise.all([
+      const [voyagesRes, employeesRes, departmentsRes, costCentersRes, peopleRes, freqRes] = await Promise.all([
         fetch('/api/protocol/voyages'),
         fetch('/api/employees'),
         fetch('/api/settings/departments'),
         fetch('/api/settings/cost-centers'),
-        fetch('/api/employes/contractants'),
+        fetch('/api/protocol/voyages/people'),
+        fetch(`/api/protocol/voyages/frequency?year=${new Date().getFullYear()}`),
       ]);
       if (!voyagesRes.ok) throw new Error(await readError(voyagesRes));
       const voyages = (await voyagesRes.json()) as ProtocolVoyageCout[];
@@ -262,9 +245,13 @@ export default function ProtocolVoyagesPage() {
         const list = (await costCentersRes.json()) as CostCenterSetting[];
         setCostCenters(Array.isArray(list) ? list : []);
       }
-      if (contractantsRes.ok) {
-        const data = (await contractantsRes.json()) as { contractants?: Contractant[] };
-        setContractants(contractantsToEmployees(Array.isArray(data.contractants) ? data.contractants : []));
+      if (peopleRes.ok) {
+        const people = (await peopleRes.json()) as { dependants?: Employee[] };
+        setDependants(Array.isArray(people.dependants) ? people.dependants : []);
+      }
+      if (freqRes.ok) {
+        const freq = (await freqRes.json()) as { rows?: TravelFrequencyComputedRow[] };
+        setFrequencyRows(Array.isArray(freq.rows) ? freq.rows : []);
       }
     } catch (err) {
       await showError(err instanceof Error ? err.message : 'Chargement impossible');
@@ -279,7 +266,7 @@ export default function ProtocolVoyagesPage() {
   }, [load]);
 
   const years = useMemo(() => {
-    const set = new Set<number>([new Date().getFullYear()]);
+    const set = new Set<number>([new Date().getFullYear(), 2026]);
     for (const item of items) {
       const value = Number(item.date.slice(0, 4));
       if (Number.isFinite(value) && value > 1900) set.add(value);
@@ -342,7 +329,10 @@ export default function ProtocolVoyagesPage() {
       .map(([label, value]) => ({ label, value }));
   }, [periodItems]);
 
-  const peopleCatalog = useMemo(() => [...employees, ...contractants], [employees, contractants]);
+  const peopleCatalog = useMemo(
+    () => [...employees, ...dependants],
+    [employees, dependants],
+  );
   const orgLookup = useMemo(() => buildProtocolVoyageOrgLookup(peopleCatalog), [peopleCatalog]);
 
   const byDepartment = useMemo(() => groupProtocolVoyageCosts(
@@ -374,15 +364,32 @@ export default function ProtocolVoyagesPage() {
   const formLinked = form?.voyageurMatricule
     ? peopleCatalog.find((employee) => employee.matricule === form.voyageurMatricule)
     : undefined;
-  const formLinkedContractant = Boolean(
-    formLinked && contractants.some((item) => item.matricule === formLinked.matricule),
-  );
   const departmentLocked = Boolean(formLinked?.departement?.trim());
-  const costCenterLocked = Boolean(formLinked?.centreCout?.trim());
   const formDepartmentOptions = form ? departmentSelectOptions(activeDepartments, form.departement) : [];
-  const formCostCenterOptions = form
-    ? costCentersForDepartment(activeCostCenters, activeDepartments, form.departement, form.centreCout)
-    : [];
+  const costCenterSuggestions = useMemo(() => {
+    const labels = activeCostCenters.map((item) => {
+      const code = item.code.trim();
+      const name = item.name.trim();
+      if (!code) return name;
+      return name && name !== code ? `${code} — ${name}` : code;
+    }).filter(Boolean);
+    return [...new Set(labels)].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+  }, [activeCostCenters]);
+  const formCostCenterSuggestions = useMemo(() => {
+    if (!form) return costCenterSuggestions;
+    const scoped = costCentersForDepartment(
+      activeCostCenters,
+      activeDepartments,
+      form.departement,
+      form.centreCout,
+    ).map((item) => {
+      const code = item.code.trim();
+      const name = item.name.trim();
+      if (!code) return name;
+      return name && name !== code ? `${code} — ${name}` : code;
+    }).filter(Boolean);
+    return [...new Set(scoped)].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+  }, [activeCostCenters, activeDepartments, costCenterSuggestions, form]);
 
   const previewHotel = computeCoutHotel(num(form?.hotelNuit ?? ''), Math.round(num(form?.nbreNuits ?? '')));
   const previewTotal = form ? computeCoutTotal({
@@ -434,7 +441,7 @@ export default function ProtocolVoyagesPage() {
         voyageur: form.voyageur.trim(),
         voyageurMatricule: form.voyageurMatricule.trim(),
         departement: form.departement.trim(),
-        centreCout: form.centreCout.trim(),
+        centreCout: costCenterValueFromSuggestion(form.centreCout),
         destination: form.destination.trim(),
         ticketAvion: num(form.ticketAvion),
         visaVolant: num(form.visaVolant),
@@ -446,6 +453,7 @@ export default function ProtocolVoyagesPage() {
         categorieHotel: form.categorieHotel.trim(),
         appartement: num(form.appartement),
         autresCharges: num(form.autresCharges),
+        voyageScope: form.voyageScope,
       };
       const response = await fetch(form.id ? `/api/protocol/voyages/${form.id}` : '/api/protocol/voyages', {
         method: form.id ? 'PATCH' : 'POST',
@@ -481,19 +489,9 @@ export default function ProtocolVoyagesPage() {
 
   async function exportExcel() {
     if (exporting) return;
-    const source = tab === 'liste' ? filtered : periodItems;
-    if (source.length === 0) {
-      await showError('Aucun voyage à exporter');
-      return;
-    }
     setExporting(true);
     try {
-      const params = new URLSearchParams({
-        year: String(year),
-        month: String(month),
-      });
-      const q = search.trim();
-      if (tab === 'liste' && q) params.set('q', q);
+      const params = new URLSearchParams({ year: String(year) });
       const response = await fetch(`/api/protocol/voyages/export?${params}`);
       if (!response.ok) throw new Error(await readError(response));
       const blob = await response.blob();
@@ -506,11 +504,29 @@ export default function ProtocolVoyagesPage() {
       anchor.download = filename;
       anchor.click();
       URL.revokeObjectURL(url);
-      await showSuccess(`${source.length} voyage${source.length > 1 ? 's' : ''} exporté${source.length > 1 ? 's' : ''}`);
+      await showSuccess('Export Excel : voyages, synthèse et fréquences');
     } catch (err) {
       await showError(err instanceof Error ? err.message : 'Export Excel impossible');
     } finally {
       setExporting(false);
+    }
+  }
+
+  async function importFile(file: File) {
+    setImporting(true);
+    try {
+      const body = new FormData();
+      body.append('file', file);
+      const response = await fetch('/api/protocol/voyages/import', { method: 'POST', body });
+      if (!response.ok) throw new Error(await readError(response));
+      const json = await response.json() as { imported?: number; skipped?: number };
+      await showSuccess(`Import : ${json.imported ?? 0} voyage(s), ${json.skipped ?? 0} ignoré(s)`);
+      await load(true);
+    } catch (err) {
+      await showError(err instanceof Error ? err.message : 'Import impossible');
+    } finally {
+      setImporting(false);
+      if (importRef.current) importRef.current.value = '';
     }
   }
 
@@ -545,7 +561,7 @@ export default function ProtocolVoyagesPage() {
 
   return (
     <PermissionGate menuId={MENU} action="view">
-      <div className="charroi-page protocol-voyage-page">
+      <div className={`charroi-page protocol-voyage-page${tab === 'frequence' ? ' charroi-fill' : ''}`}>
         <div className="page-header page-header-with-tabs">
           <div>
             <div className="page-header-title-row">
@@ -559,6 +575,7 @@ export default function ProtocolVoyagesPage() {
               <div className="tabs header-tabs header-tabs-compact guest-house-main-tabs">
                 <button type="button" className={`tab-btn tab-btn-sm${tab === 'dashboard' ? ' active' : ''}`} onClick={() => setTab('dashboard')}>Dashboard</button>
                 <button type="button" className={`tab-btn tab-btn-sm${tab === 'liste' ? ' active' : ''}`} onClick={() => setTab('liste')}>Voyages</button>
+                <button type="button" className={`tab-btn tab-btn-sm${tab === 'frequence' ? ' active' : ''}`} onClick={() => setTab('frequence')}>Fréquence</button>
               </div>
               <div className="charroi-voyage-period">
                 <label>
@@ -575,32 +592,6 @@ export default function ProtocolVoyagesPage() {
                   </select>
                 </label>
               </div>
-              {canExport && (
-                <button
-                  type="button"
-                  className="btn btn-sm btn-with-icon protocol-voyage-excel"
-                  title="Exporter. La synthèse est calculée par formules depuis la feuille Voyages, avec le détail mensuel par département et un graphique filtré."
-                  aria-label="Exporter Excel"
-                  disabled={exporting || loading}
-                  onClick={() => void exportExcel()}
-                >
-                  {exporting ? <span className="btn-spinner" aria-hidden="true" /> : (
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                  )}
-                  <span>{exporting ? 'Export…' : 'Export Excel'}</span>
-                </button>
-              )}
-              {canCreate && (
-                <button type="button" className="btn btn-accent charroi-voyage-add" title="Nouveau voyage" aria-label="Nouveau voyage" onClick={() => setForm(emptyForm())}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -697,11 +688,71 @@ export default function ProtocolVoyagesPage() {
           </div>
         )}
 
+        {!loading && tab === 'frequence' && (
+          <ProtocolFrequencyPanel
+            year={year}
+            canCreate={canCreate}
+            canEdit={canEdit}
+            canDelete={canDelete}
+            employees={employees}
+            dependants={dependants}
+            costCenterSuggestions={costCenterSuggestions}
+          />
+        )}
+
         {!loading && tab === 'liste' && (
           <>
             <div className="panel docs-filter-bar-compact charroi-filters">
               <input className="search-input" type="search" placeholder="Rechercher voyageur, destination, département…" value={search} onChange={(event) => setSearch(event.target.value)} />
-              <span className="text-muted charroi-voyage-hint">Clic droit : actions. {month === 0 ? `Année ${year}` : `${MONTHS[month - 1]} ${year}`}.</span>
+              {canImport && (
+                <>
+                  <input
+                    ref={importRef}
+                    type="file"
+                    accept=".xlsx,.xls"
+                    hidden
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void importFile(file);
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-with-icon"
+                    title="Importer un Excel au même format que l’export"
+                    disabled={importing || loading}
+                    onClick={() => importRef.current?.click()}
+                  >
+                    {importing ? 'Import…' : 'Importer'}
+                  </button>
+                </>
+              )}
+              {canExport && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-with-icon protocol-voyage-excel"
+                  title="Exporter. La synthèse est calculée par formules depuis la feuille Voyages, avec le détail mensuel par département et un graphique filtré."
+                  aria-label="Exporter Excel"
+                  disabled={exporting || loading}
+                  onClick={() => void exportExcel()}
+                >
+                  {exporting ? <span className="btn-spinner" aria-hidden="true" /> : (
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  )}
+                  <span>{exporting ? 'Export…' : 'Export Excel'}</span>
+                </button>
+              )}
+              {canCreate && (
+                <button type="button" className="btn btn-accent charroi-voyage-add" title="Nouveau voyage" aria-label="Nouveau voyage" onClick={() => setForm(emptyForm())}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+              )}
             </div>
             {filtered.length === 0 ? (
               <div className="charroi-voyage-empty">
@@ -780,11 +831,11 @@ export default function ProtocolVoyagesPage() {
                       <label>Voyageur</label>
                       <EmployeeSuggestInput
                         employees={employees}
-                        extraEmployees={contractants}
-                        extraKind=""
+                        extraEmployees={dependants}
+                        extraKind="Dépendant"
                         value={form.voyageur}
                         required
-                        placeholder="Employé PPC, contractant ou saisie libre"
+                        placeholder="Employé PPC, dépendant ou saisie libre"
                         onChange={(value) => setForm({
                           ...form,
                           voyageur: value,
@@ -799,6 +850,38 @@ export default function ProtocolVoyagesPage() {
                           ...orgFromEmployee(employee),
                         })}
                       />
+                      {(() => {
+                        const match = frequencyRows.find((row) => frequencyPersonMatchesTrip(row, {
+                          date: form.date || new Date().toISOString().slice(0, 10),
+                          employee: form.voyageur,
+                          matricule: form.voyageurMatricule,
+                        }));
+                        if (!match) return null;
+                        const exhausted = match.soldes <= 0;
+                        return (
+                          <span
+                            className={`travel-quota-badge${exhausted ? ' is-exhausted' : match.soldes === 1 ? ' is-low' : ''}`}
+                            title={match.formuleUtilise}
+                          >
+                            Quota {match.year} · {match.totalBillets} billet{match.totalBillets > 1 ? 's' : ''} · {match.utilise} utilisé · solde {match.soldes}
+                            {match.destination ? ` · ${match.destination}` : ''}
+                          </span>
+                        );
+                      })()}
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="voyage-scope">Type de voyage</label>
+                      <select
+                        id="voyage-scope"
+                        value={form.voyageScope}
+                        onChange={(event) => setForm({
+                          ...form,
+                          voyageScope: event.target.value === 'international' ? 'international' : 'national',
+                        })}
+                      >
+                        <option value="national">Voyage national</option>
+                        <option value="international">Voyage international</option>
+                      </select>
                     </div>
                     <div className="form-group">
                       <label htmlFor="voyage-departement">Département</label>
@@ -829,29 +912,20 @@ export default function ProtocolVoyagesPage() {
                         ))}
                       </select>
                       <span className="text-muted protocol-voyage-org-hint">
-                        {formLinkedContractant
-                          ? 'Contractant : département repris de la fiche. Centre de coût à sélectionner.'
-                          : formLinked
-                            ? 'Agent interne : repris de la fiche employé.'
-                            : 'Voyageur externe : sélection obligatoire.'}
+                        {formLinked
+                          ? 'Agent interne : repris de la fiche employé.'
+                          : 'Voyageur externe : sélection obligatoire.'}
                       </span>
                     </div>
                     <div className="form-group">
                       <label htmlFor="voyage-centre-cout">Centre de coût</label>
-                      <select
+                      <TextSuggestInput
                         id="voyage-centre-cout"
-                        required
-                        disabled={costCenterLocked}
                         value={form.centreCout}
-                        onChange={(event) => setForm({ ...form, centreCout: event.target.value })}
-                      >
-                        <option value="">{formLinked ? 'Rempli automatiquement' : 'Sélectionner un centre de coût'}</option>
-                        {formCostCenterOptions.map((item) => (
-                          <option key={item.id} value={item.code}>
-                            {item.name && item.name !== item.code ? `${item.code} — ${item.name}` : item.code}
-                          </option>
-                        ))}
-                      </select>
+                        onChange={(value) => setForm({ ...form, centreCout: costCenterValueFromSuggestion(value) })}
+                        suggestions={formCostCenterSuggestions}
+                        placeholder="Rechercher un centre de coût"
+                      />
                     </div>
                     <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                       <label>Destination</label>

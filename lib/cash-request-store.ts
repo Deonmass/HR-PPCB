@@ -18,7 +18,7 @@ import { fillTravelAuthorizationTemplate } from './travel-authorization';
 import { appendMissionOrderHistoryRow } from './mission-order-history-store';
 import {
   allocateMissionRef,
-  appendTravelHistoryRow,
+  upsertTravelHistoryRow,
 } from './travel-history-store';
 import { isMissionSiteId, missionOrderPlaceName } from './travel-mission-sites';
 import { localizeJobTitle } from './job-title-i18n';
@@ -227,6 +227,7 @@ function collectMissionPeople(travel: TravelFormFields, fallback: MissionOrderPe
       name: person.name.trim(),
       matricule: person.matricule.trim(),
       position: person.position.trim(),
+      allowanceCategory: person.allowanceCategory,
     }))
     .filter((person) => person.name);
   if (travel.missionOrderKind === 'collectif') return listed;
@@ -242,16 +243,28 @@ function normalizeTravelForm(travel: TravelFormFields): TravelFormFields {
       name: person.name.trim(),
       matricule: person.matricule.trim(),
       position: person.position.trim(),
+      allowanceCategory: person.allowanceCategory,
     }))
     .filter((person) => person.name);
-  const peopleCount = missionOrderKind === 'collectif'
-    ? Math.max(1, missionPeople.length || Number(travel.peopleCount) || 1)
-    : Math.max(1, Number(travel.peopleCount) || 1);
+  const resolvedPeople = missionOrderKind === 'collectif'
+    ? missionPeople
+    : missionPeople.slice(0, 1);
+  const peopleCount = Math.max(
+    1,
+    resolvedPeople.length || (missionOrderKind === 'collectif' ? Number(travel.peopleCount) || 1 : 1),
+  );
   const budgetLines = normalizeBudgetLines(travel.budgetLines);
   const budgetPeople = usesPerPersonBudget(peopleCount)
-    ? syncBudgetPeople(travel.budgetPeople, peopleCount, budgetLines).map((person) => ({
+    ? syncBudgetPeople(
+        travel.budgetPeople,
+        peopleCount,
+        budgetLines,
+        resolvedPeople[0],
+        resolvedPeople,
+      ).map((person) => ({
         name: person.name.trim(),
         matricule: person.matricule.trim(),
+        allowanceCategory: person.allowanceCategory,
         budgetLines: normalizeBudgetLines(person.budgetLines),
       }))
     : undefined;
@@ -281,7 +294,7 @@ function normalizeTravelForm(travel: TravelFormFields): TravelFormFields {
     missionObservation: travel.missionObservation?.trim() ?? '',
     documentLanguage: travel.documentLanguage === 'en' ? 'en' : 'fr',
     missionOrderKind,
-    missionPeople,
+    missionPeople: resolvedPeople,
     flightBooking: travel.isInternationalTravel
       ? {
           passportFullName: travel.flightBooking?.passportFullName?.trim() ?? '',
@@ -390,7 +403,8 @@ async function createTravelDocumentsInternal(
   if (wants('mission-order') && !travel.destinationPlace.trim()) {
     throw new Error('Destination requise');
   }
-  if (usesPerPersonBudget(travel.peopleCount)) {
+  const needsBudget = wants('cash-request') || wants('trip-budget') || wants('travel-authorization');
+  if (needsBudget && usesPerPersonBudget(travel.peopleCount)) {
     const people = travel.budgetPeople ?? [];
     if (people.length < travel.peopleCount || people.some((person) => !person.name.trim())) {
       throw new Error('Indiquez le nom de chaque personne');
@@ -398,7 +412,7 @@ async function createTravelDocumentsInternal(
     if (people.some((person) => !person.budgetLines.length)) {
       throw new Error('Chaque personne doit avoir au moins une ligne de budget');
     }
-  } else if (!travel.budgetLines.length) {
+  } else if (needsBudget && !travel.budgetLines.length) {
     throw new Error('Renseignez au moins une description au budget voyage');
   }
 
@@ -421,7 +435,7 @@ async function createTravelDocumentsInternal(
   }
 
   const tripDays = computeTripDays(travel.departureDate, travel.returnDate);
-  const perPerson = usesPerPersonBudget(travel.peopleCount) && (travel.budgetPeople?.length ?? 0) > 2;
+  const perPerson = usesPerPersonBudget(travel.peopleCount) && (travel.budgetPeople?.length ?? 0) > 1;
   const budgetBlocks = perPerson
     ? (travel.budgetPeople ?? []).map((person) => ({
         name: person.name,
@@ -460,7 +474,12 @@ async function createTravelDocumentsInternal(
 
   await ensureDataDir();
 
-  const id = `cr-${Date.now()}`;
+  const existingHistory = await readHistory();
+  const existing = existingHistory.cashRequests.find(
+    (item) => item.missionRef?.trim() === missionRef.trim(),
+  );
+  const id = existing?.id || `cr-${Date.now()}`;
+  const createdAt = existing?.createdAt || new Date().toISOString();
   const saveDirectory = resolveTravelSaveDirectory(input.saveDirectory);
   await fs.mkdir(saveDirectory, { recursive: true });
 
@@ -472,20 +491,12 @@ async function createTravelDocumentsInternal(
     documentLanguage,
     signatory?.gender,
   ) || travel.paymentOrderSignatory;
-  const budgetRoster = (travel.budgetPeople ?? [])
-    .map((person) => ({
-      name: person.name.trim(),
-      matricule: person.matricule.trim(),
-      position: '',
-    }))
-    .filter((person) => person.name);
-  const missionSource = budgetRoster.length > 1
-    ? budgetRoster
-    : collectMissionPeople(travel, {
-        name: input.employeeName,
-        matricule: input.employeeMatricule,
-        position: travel.position,
-      });
+  const missionSource = collectMissionPeople(travel, {
+    name: input.employeeName,
+    matricule: input.employeeMatricule,
+    position: travel.position,
+    allowanceCategory: travel.missionPeople?.[0]?.allowanceCategory,
+  });
   const missionPeople = missionSource.map((person) => ({
     ...person,
     position: localizePersonPosition(person, documentLanguage, employees),
@@ -500,6 +511,15 @@ async function createTravelDocumentsInternal(
   const missionFileName = buildMissionOrderFileName(input.employeeName);
   const pdfFileName = buildTravelPdfFileName(input.employeeName);
 
+  const previousFilePath = (type: TravelFileType) =>
+    existing?.files?.find((file) => file.type === type)?.filePath || null;
+
+  const resolveOutputPath = async (type: TravelFileType, fileName: string) => {
+    const previous = previousFilePath(type);
+    if (previous) return previous;
+    return uniqueFilePath(saveDirectory, fileName, fileExists);
+  };
+
   const [
     cashFilePath,
     tripFilePath,
@@ -510,25 +530,25 @@ async function createTravelDocumentsInternal(
     pdfFilePath,
   ] = await Promise.all([
     wants('cash-request')
-      ? uniqueFilePath(saveDirectory, cashFileName, fileExists)
+      ? resolveOutputPath('cash-request', cashFileName)
       : Promise.resolve(null),
     wants('trip-budget')
-      ? uniqueFilePath(saveDirectory, tripFileName, fileExists)
+      ? resolveOutputPath('trip-budget', tripFileName)
       : Promise.resolve(null),
     wants('travel-authorization')
-      ? uniqueFilePath(saveDirectory, authFileName, fileExists)
+      ? resolveOutputPath('travel-authorization', authFileName)
       : Promise.resolve(null),
     wants('hotel-booking')
-      ? uniqueFilePath(saveDirectory, hotelFileName, fileExists)
+      ? resolveOutputPath('hotel-booking', hotelFileName)
       : Promise.resolve(null),
     travel.isInternationalTravel && wants('flight-booking')
-      ? uniqueFilePath(saveDirectory, flightFileName, fileExists)
+      ? resolveOutputPath('flight-booking', flightFileName)
       : Promise.resolve(null),
     wants('mission-order')
-      ? uniqueFilePath(saveDirectory, missionFileName, fileExists)
+      ? resolveOutputPath('mission-order', missionFileName)
       : Promise.resolve(null),
     wants('travel-pdf')
-      ? uniqueFilePath(saveDirectory, pdfFileName, fileExists)
+      ? resolveOutputPath('travel-pdf', pdfFileName)
       : Promise.resolve(null),
   ]);
 
@@ -755,15 +775,19 @@ async function createTravelDocumentsInternal(
     onProgress?.({ type: 'step-complete', stepId: 'travel-pdf' });
   }
 
+  const mergedFiles: TravelGeneratedFile[] = [
+    ...(existing?.files ?? []).filter((file) => !selectedSet.has(file.type)),
+    ...files,
+  ];
   const primary =
-    files.find((file) => file.type === 'cash-request')
-    ?? files.find((file) => file.type !== 'travel-pdf')
-    ?? files[0];
+    mergedFiles.find((file) => file.type === 'cash-request')
+    ?? mergedFiles.find((file) => file.type !== 'travel-pdf')
+    ?? mergedFiles[0];
 
   const record: CashRequestRecord = {
     id,
     type: 'cash-request',
-    createdAt: new Date().toISOString(),
+    createdAt,
     missionRef,
     employeeMatricule: input.employeeMatricule.trim(),
     employeeName: input.employeeName.trim(),
@@ -772,21 +796,31 @@ async function createTravelDocumentsInternal(
     requestorLine,
     objet: travel.tripPurpose,
     requestDate: travel.documentDate,
-    travel: missionKind === 'collectif'
-      ? { ...travel, missionOrderKind: missionKind, missionPeople }
-      : travel,
+    travel: {
+      ...travel,
+      missionOrderKind: missionKind,
+      missionPeople,
+      peopleCount: Math.max(1, missionPeople.length || travel.peopleCount),
+    },
     lines,
     total,
     fileName: primary?.fileName ?? '',
     filePath: primary?.filePath,
-    files,
+    files: mergedFiles,
     saveDirectory,
   };
 
-  const data = await readHistory();
-  data.cashRequests.push(record);
-  await writeHistory(data);
-  void appendTravelHistoryRow(record).catch(() => undefined);
+  const latest = await readHistory();
+  const latestIndex = latest.cashRequests.findIndex(
+    (item) => item.id === id || item.missionRef?.trim() === missionRef.trim(),
+  );
+  if (latestIndex >= 0) {
+    latest.cashRequests[latestIndex] = record;
+  } else {
+    latest.cashRequests.push(record);
+  }
+  await writeHistory(latest);
+  void upsertTravelHistoryRow(record).catch(() => undefined);
   void appendMissionOrderHistoryRow(record).catch(() => undefined);
   return record;
 }

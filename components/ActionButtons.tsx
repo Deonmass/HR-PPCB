@@ -3,8 +3,10 @@
 interface Props {
   onEdit: () => void;
   onDelete: () => void;
+  onView?: () => void;
   canEdit?: boolean;
   canDelete?: boolean;
+  canView?: boolean;
   /** Suppression en cours : affiche un spinner à la place de la corbeille. */
   deleting?: boolean;
 }
@@ -12,14 +14,31 @@ interface Props {
 export default function ActionButtons({
   onEdit,
   onDelete,
+  onView,
   canEdit = true,
   canDelete = true,
+  canView = false,
   deleting = false,
 }: Props) {
-  if (!canEdit && !canDelete) return null;
+  if (!canEdit && !canDelete && !canView) return null;
 
   return (
     <div className="action-btns">
+      {canView && onView && (
+        <button
+          type="button"
+          className="action-btn action-view"
+          onClick={onView}
+          disabled={deleting}
+          title="Visualiser"
+          aria-label="Visualiser"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      )}
       {canEdit && (
         <button
           type="button"

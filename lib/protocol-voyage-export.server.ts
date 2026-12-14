@@ -36,6 +36,7 @@ const HEADERS = [
   'Département',
   'Centre de coût',
   'Mois',
+  'Type de voyage',
 ] as const;
 
 const VOYAGE_LAST_COL = HEADERS.length - 1;
@@ -96,6 +97,18 @@ export interface ProtocolVoyageExportQuery {
   year?: number;
   month?: number;
   q?: string;
+}
+
+export interface ProtocolVoyageFrequencyExportRow {
+  year: number;
+  matricule: string;
+  costCenter: string;
+  nom: string;
+  dependantNom: string;
+  destination: string;
+  totalBillets: number;
+  utilise: number;
+  soldes: number;
 }
 
 type ExportCell = string | number | { v?: string | number; f?: string; t?: string; z?: string; s?: object };
@@ -308,6 +321,7 @@ function buildVoyagesSheet(
       textCell(departmentOf(item).trim(), styleAt(17)),
       textCell(centreCoutOf(item).trim(), styleAt(18)),
       formulaCell(`CHOOSE(MONTH(B${excelRow}),${MONTH_FORMULA_LIST})`, styleAt(19)),
+      textCell(item.voyageScope === 'international' ? 'International' : 'National', styleAt(20)),
     ]);
   });
 
@@ -323,13 +337,13 @@ function buildVoyagesSheet(
   }));
 
   const ws = XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols'] = [12, 12, 32, 14, 36, 14, 14, 18, 12, 14, 14, 10, 14, 18, 14, 16, 16, 22, 16, 14].map((wch) => ({ wch }));
+  ws['!cols'] = [12, 12, 32, 14, 36, 14, 14, 18, 12, 14, 14, 10, 14, 18, 14, 16, 16, 22, 16, 14, 16].map((wch) => ({ wch }));
   ws['!rows'] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 30 }];
   ws['!merges'] = [
     { s: { r: 0, c: 0 }, e: { r: 0, c: VOYAGE_LAST_COL } },
     { s: { r: 1, c: 0 }, e: { r: 1, c: VOYAGE_LAST_COL } },
   ];
-  ws['!autofilter'] = { ref: `A3:T${Math.max(lastDataRow, 3)}` };
+  ws['!autofilter'] = { ref: `A3:U${Math.max(lastDataRow, 3)}` };
   return { sheet: ws, firstRow: firstDataRow, lastRow: lastDataRow };
 }
 
@@ -704,11 +718,59 @@ async function attachSummaryChart(buffer: Buffer, chart: SummaryChartSpec): Prom
   return zip.generateAsync({ type: 'nodebuffer' });
 }
 
+const FREQUENCY_HEADERS = [
+  'Sr',
+  'Année',
+  'Matricule',
+  'Cost Center',
+  'Nom',
+  'Dépendants',
+  'Destination',
+  'Total billet',
+  'Utilisé',
+  'Soldes',
+] as const;
+
+function buildFrequencySheet(rows: ProtocolVoyageFrequencyExportRow[]): XLSX.WorkSheet {
+  const headerRow = FREQUENCY_HEADERS.map((label) => textCell(label, HEADER_STYLE));
+  const aoa: ExportCell[][] = [
+    [textCell('Fréquence billets', TITLE_STYLE)],
+    [textCell('Quota annuel et voyages Protocol effectués (utilisé / soldes)', SUBTITLE_STYLE)],
+    headerRow,
+  ];
+  rows.forEach((row, index) => {
+    const zebra = index % 2 === 1;
+    const styleAt = (column: number) => bodyStyle(column, zebra);
+    aoa.push([
+      numberCell(index + 1, styleAt(0), '0'),
+      numberCell(row.year, styleAt(1), '0'),
+      textCell(row.matricule, styleAt(2)),
+      textCell(row.costCenter, styleAt(3)),
+      textCell(row.nom, styleAt(4)),
+      textCell(row.dependantNom, styleAt(5)),
+      textCell(row.destination, styleAt(6)),
+      numberCell(row.totalBillets, styleAt(7), '0'),
+      numberCell(row.utilise, styleAt(8), '0'),
+      numberCell(row.soldes, styleAt(9), '0'),
+    ]);
+  });
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [6, 10, 14, 14, 32, 22, 18, 14, 12, 12].map((wch) => ({ wch }));
+  ws['!rows'] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 30 }];
+  ws['!merges'] = [
+    { s: { r: 0, c: 0 }, e: { r: 0, c: FREQUENCY_HEADERS.length - 1 } },
+    { s: { r: 1, c: 0 }, e: { r: 1, c: FREQUENCY_HEADERS.length - 1 } },
+  ];
+  ws['!autofilter'] = { ref: `A3:J${Math.max(3, rows.length + 2)}` };
+  return ws;
+}
+
 export async function buildProtocolVoyageExportBuffer(
   items: ProtocolVoyageCout[],
   query: ProtocolVoyageExportQuery = {},
   options?: {
     summaryItems?: ProtocolVoyageCout[];
+    frequencyRows?: ProtocolVoyageFrequencyExportRow[];
     departmentOf?: (item: ProtocolVoyageCout) => string;
     centreCoutOf?: (item: ProtocolVoyageCout) => string;
     now?: Date;
@@ -718,11 +780,14 @@ export async function buildProtocolVoyageExportBuffer(
   const departmentOf = options?.departmentOf ?? ((item) => item.departement?.trim() || '');
   const centreCoutOf = options?.centreCoutOf ?? ((item) => item.centreCout?.trim() || '');
   const summaryItems = options?.summaryItems ?? filterProtocolVoyagesForSummary(items, query, now);
-  const source = buildVoyagesSheet(summaryItems, query, departmentOf, centreCoutOf, now);
+  const source = buildVoyagesSheet(items, query, departmentOf, centreCoutOf, now);
   const summary = buildSummarySheet(summaryItems, query, departmentOf, source, now);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, source.sheet, 'Voyages');
   XLSX.utils.book_append_sheet(wb, summary.sheet, 'Synthèse');
+  if (options?.frequencyRows?.length) {
+    XLSX.utils.book_append_sheet(wb, buildFrequencySheet(options.frequencyRows), 'Fréquence');
+  }
   const buffer = XLSX.write(wb, { bookType: 'xlsx', type: 'buffer' }) as Buffer;
   if (!summary.chart) return buffer;
   return attachSummaryChart(buffer, summary.chart);

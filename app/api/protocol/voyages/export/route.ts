@@ -12,6 +12,8 @@ import {
   type ProtocolVoyageExportQuery,
 } from '@/lib/protocol-voyage-export.server';
 import { listProtocolVoyages } from '@/lib/protocol-voyage-store';
+import { frequencyTableDisplay } from '@/lib/travel-frequency';
+import { readAllTravelFrequencyRows } from '@/lib/travel-frequency-store';
 import { checkPermission } from '@/lib/require-permission';
 import { withAudit } from '@/lib/with-audit';
 
@@ -33,13 +35,14 @@ export async function GET(request: Request) {
   if (denied) return denied;
   try {
     const query = parseQuery(new URL(request.url));
-    const [voyages, employees, exits, contractants] = await Promise.all([
+    const [voyages, employees, exits, contractants, frequency] = await Promise.all([
       listProtocolVoyages(),
       readEmployees(),
       readExitedEmployees(),
       listContractants(),
+      readAllTravelFrequencyRows(),
     ]);
-    const items = filterProtocolVoyagesForExport(voyages, query);
+    const items = filterProtocolVoyagesForExport(voyages, { ...query, month: undefined, q: undefined });
     const summaryItems = filterProtocolVoyagesForSummary(voyages, query);
     const orgOf = buildProtocolVoyageOrgLookup([
       ...employees,
@@ -51,17 +54,35 @@ export async function GET(request: Request) {
         centreCout: '',
       }))),
     ]);
+    const yearFreq = query.year
+      ? frequency.filter((row) => row.year === query.year)
+      : frequency;
+    const frequencyRows = yearFreq.map((row) => {
+      const display = frequencyTableDisplay(row, yearFreq, employees);
+      return {
+        year: row.year,
+        matricule: display.matricule,
+        costCenter: display.costCenter,
+        nom: display.agentNom,
+        dependantNom: display.dependantNom,
+        destination: row.destination,
+        totalBillets: row.totalBillets,
+        utilise: row.utilise,
+        soldes: row.soldes,
+      };
+    });
     const buffer = await withAudit(
       {
         module: MENU,
         action: 'export',
         entityType: 'protocol.voyage',
-        summary: `Export Excel gestion de voyage (${items.length} ligne(s), ${protocolVoyagePeriodLabel(query)}, synthèse ${protocolVoyageSummaryLabel(query)})`,
+        summary: `Export Excel gestion de voyage (${items.length} voyage(s), ${frequencyRows.length} fréquence(s), ${protocolVoyagePeriodLabel(query)}, synthèse ${protocolVoyageSummaryLabel(query)})`,
         path: '/api/protocol/voyages/export',
         method: 'GET',
       },
       async () => buildProtocolVoyageExportBuffer(items, query, {
         summaryItems,
+        frequencyRows,
         departmentOf: orgOf.departementOf,
         centreCoutOf: orgOf.centreCoutOf,
       }),

@@ -44,15 +44,15 @@ export async function POST(request: Request, context: Ctx) {
     }
 
     const name = file.name.toLowerCase();
-    if (!name.endsWith('.xlsx') && !name.endsWith('.xls')) {
+    if (!name.endsWith('.xlsx') && !name.endsWith('.xls') && !name.endsWith('.csv')) {
       return NextResponse.json(
-        { error: 'Format invalide — utilisez un fichier Excel (.xlsx / .xls)' },
+        { error: 'Format invalide — utilisez un fichier Excel (.xlsx / .xls) ou CSV' },
         { status: 400 },
       );
     }
 
     const buffer = await file.arrayBuffer();
-    const parsed = parseContractantEmployeesImportBuffer(buffer);
+    const parsed = parseContractantEmployeesImportBuffer(buffer, file.name);
     const result = await importContractantEmployees(id, parsed.rows);
     if (!result) {
       return NextResponse.json({ error: 'Contractant introuvable' }, { status: 404 });

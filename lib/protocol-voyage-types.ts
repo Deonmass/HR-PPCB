@@ -7,6 +7,8 @@ export interface ProtocolVoyageCout {
   departement: string;
   centreCout: string;
   destination: string;
+  /** Voyage national (RDC) ou international. */
+  voyageScope?: 'national' | 'international';
   ticketAvion: number;
   visaVolant: number;
   lettreLegaliser: number;

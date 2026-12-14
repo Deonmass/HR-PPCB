@@ -104,6 +104,7 @@ function normalize(input: ProtocolVoyageCoutInput, seq: number, timestamps?: { c
     departement: str(input.departement),
     centreCout: str(input.centreCout),
     destination,
+    voyageScope: str(input.voyageScope) === 'international' ? 'international' : 'national',
     ticketAvion,
     visaVolant,
     lettreLegaliser,
@@ -193,6 +194,39 @@ export async function updateProtocolVoyage(id: string, input: ProtocolVoyageCout
   store.voyages[index] = updated;
   await writeStore(store);
   return updated;
+}
+
+export async function importProtocolVoyages(rows: ProtocolVoyageCoutInput[]): Promise<{
+  imported: number;
+  skipped: number;
+}> {
+  const store = await readStore();
+  const keys = new Set(
+    store.voyages.map((item) => `${item.date}|${item.voyageur}|${item.destination}`.toLowerCase()),
+  );
+  const numeros = new Set(store.voyages.map((item) => item.numero.trim().toLowerCase()).filter(Boolean));
+  let imported = 0;
+  let skipped = 0;
+  for (const input of rows) {
+    const numero = str(input.numero);
+    const key = `${str(input.date)}|${str(input.voyageur)}|${str(input.destination)}`.toLowerCase();
+    if ((numero && numeros.has(numero.toLowerCase())) || keys.has(key)) {
+      skipped += 1;
+      continue;
+    }
+    const seq = store.nextSeq;
+    const item = normalize(
+      { ...input, id: idFromSeq(seq), numero: numero || numeroFromSeq(seq) },
+      seq,
+    );
+    store.voyages.push(item);
+    store.nextSeq = seq + 1;
+    imported += 1;
+    keys.add(key);
+    numeros.add(item.numero.toLowerCase());
+  }
+  if (imported > 0) await writeStore(store);
+  return { imported, skipped };
 }
 
 export async function deleteProtocolVoyage(id: string): Promise<boolean> {

@@ -1,4 +1,7 @@
-import { getBudgetAmountsForCategory, type EmployeeAllowanceCategory } from './travel-allowance-rates';
+import {
+  getBudgetAmountsForCategory,
+  type EmployeeAllowanceCategory,
+} from './travel-allowance-rates';
 import type { MissionSiteId } from './travel-mission-sites';
 
 export const TRAVEL_COMPANY_OPTIONS = [
@@ -13,11 +16,12 @@ export interface TripBudgetLine {
   amount: number;
 }
 
-/** Budget propre à une personne quand le voyage compte plus de deux personnes. */
+/** Budget propre à une personne (voyage collectif / plusieurs voyageurs). */
 export interface TravelBudgetPerson {
   name: string;
   matricule: string;
   budgetLines: TripBudgetLine[];
+  allowanceCategory?: EmployeeAllowanceCategory;
 }
 
 export interface FlightBookingFields {
@@ -69,6 +73,7 @@ export interface MissionOrderPerson {
   name: string;
   matricule: string;
   position: string;
+  allowanceCategory?: EmployeeAllowanceCategory;
 }
 
 export interface TravelFormFields {
@@ -90,7 +95,7 @@ export interface TravelFormFields {
   transportMeansOther?: string;
   paymentOrderSignatory: string;
   budgetLines: TripBudgetLine[];
-  /** Renseigné seulement quand peopleCount > 2 : un budget par personne. */
+  /** Renseigné quand peopleCount > 1 : un budget par personne. */
   budgetPeople?: TravelBudgetPerson[];
   isInternationalTravel?: boolean;
   flightBooking?: FlightBookingFields;
@@ -196,16 +201,92 @@ export function computeBudgetTotal(
   );
 }
 
-/** Au-delà de deux personnes, chaque personne a son propre budget. */
+/** Dès qu’il y a plus d’une personne, chaque personne a son propre budget. */
 export function usesPerPersonBudget(peopleCount: number): boolean {
-  return Math.max(1, Number(peopleCount) || 1) > 2;
+  return Math.max(1, Number(peopleCount) || 1) > 1;
+}
+
+export function emptyMissionPerson(
+  seed?: Partial<MissionOrderPerson>,
+): MissionOrderPerson {
+  return {
+    name: seed?.name ?? '',
+    matricule: seed?.matricule ?? '',
+    position: seed?.position ?? '',
+    allowanceCategory: seed?.allowanceCategory ?? 'others',
+  };
+}
+
+function normalizeBudgetLabel(label: string): string {
+  return label.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function defaultLineForLabel(
+  label: string,
+  category: EmployeeAllowanceCategory,
+): TripBudgetLine | undefined {
+  const amounts = getBudgetAmountsForCategory(category);
+  if (amounts[label] !== undefined) {
+    return { label, amount: amounts[label] };
+  }
+  const needle = normalizeBudgetLabel(label);
+  const exact = Object.entries(amounts).find(
+    ([key]) => normalizeBudgetLabel(key) === needle,
+  );
+  if (exact) return { label: exact[0], amount: exact[1] };
+  if (needle.includes('accommodation') || needle.includes('hebergement') || needle.includes('hébergement')) {
+    return { label: 'Accommodation ( Required)', amount: amounts['Accommodation ( Required)'] ?? 0 };
+  }
+  if (needle.includes('food') || needle.includes('repas')) {
+    return { label: 'Food allowance ', amount: amounts['Food allowance '] ?? 0 };
+  }
+  if (needle.includes('trip') || needle.includes('indemnit')) {
+    return { label: 'Trip allowance ', amount: amounts['Trip allowance '] ?? 0 };
+  }
+  if (needle.includes('airport')) {
+    return { label: 'Airport Tax ( If required)', amount: amounts['Airport Tax ( If required)'] ?? 0 };
+  }
+  if (needle.includes('toll') || needle.includes('peage') || needle.includes('péage')) {
+    return { label: 'Toll ( if required)', amount: amounts['Toll ( if required)'] ?? 0 };
+  }
+  if (needle.includes('transport')) {
+    return { label: 'Transport (if required)', amount: amounts['Transport (if required)'] ?? 0 };
+  }
+  return undefined;
+}
+
+/** Remplace les lignes d’indemnité par les tarifs de la catégorie, sans perdre les lignes libres. */
+export function applyAllowanceToBudgetLines(
+  lines: TripBudgetLine[] | undefined,
+  category: EmployeeAllowanceCategory = 'others',
+): TripBudgetLine[] {
+  const defaults = createDefaultBudgetLines(category);
+  if (!lines?.length) return defaults;
+  const usedDefaults = new Set<string>();
+  const next: TripBudgetLine[] = [];
+  for (const line of lines) {
+    const raw = line.label.trim();
+    if (!raw || /^n\/?a$/i.test(raw) || raw === '-') continue;
+    const mapped = defaultLineForLabel(line.label, category);
+    if (mapped) {
+      usedDefaults.add(normalizeBudgetLabel(mapped.label));
+      next.push(mapped);
+      continue;
+    }
+    next.push({ label: line.label, amount: Number(line.amount) || 0 });
+  }
+  for (const row of defaults) {
+    if (!usedDefaults.has(normalizeBudgetLabel(row.label))) next.push(row);
+  }
+  return next;
 }
 
 export function syncBudgetPeople(
   people: TravelBudgetPerson[] | undefined,
   peopleCount: number,
   fallbackLines: TripBudgetLine[],
-  primary?: { name?: string; matricule?: string },
+  primary?: { name?: string; matricule?: string; allowanceCategory?: EmployeeAllowanceCategory },
+  roster?: MissionOrderPerson[],
 ): TravelBudgetPerson[] {
   const count = Math.max(1, Number(peopleCount) || 1);
   const seed = (fallbackLines.length ? fallbackLines : createDefaultBudgetLines()).map((line) => ({
@@ -215,23 +296,30 @@ export function syncBudgetPeople(
   const next: TravelBudgetPerson[] = [];
   for (let index = 0; index < count; index += 1) {
     const existing = people?.[index];
+    const fromRoster = roster?.[index];
+    const category = fromRoster?.allowanceCategory
+      || existing?.allowanceCategory
+      || (index === 0 ? primary?.allowanceCategory : undefined)
+      || 'others';
     if (existing) {
       next.push({
-        name: existing.name ?? '',
-        matricule: existing.matricule ?? '',
+        name: fromRoster?.name || existing.name || (index === 0 ? (primary?.name ?? '') : ''),
+        matricule: fromRoster?.matricule || existing.matricule || (index === 0 ? (primary?.matricule ?? '') : ''),
+        allowanceCategory: category,
         budgetLines: existing.budgetLines?.length
           ? existing.budgetLines.map((line) => ({
               label: line.label ?? '',
               amount: Number(line.amount) || 0,
             }))
-          : seed.map((line) => ({ ...line })),
+          : applyAllowanceToBudgetLines(seed, category),
       });
       continue;
     }
     next.push({
-      name: index === 0 ? (primary?.name ?? '') : '',
-      matricule: index === 0 ? (primary?.matricule ?? '') : '',
-      budgetLines: seed.map((line) => ({ ...line })),
+      name: fromRoster?.name || (index === 0 ? (primary?.name ?? '') : ''),
+      matricule: fromRoster?.matricule || (index === 0 ? (primary?.matricule ?? '') : ''),
+      allowanceCategory: category,
+      budgetLines: applyAllowanceToBudgetLines(seed, category),
     });
   }
   return next;
