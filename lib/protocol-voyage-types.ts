@@ -95,10 +95,37 @@ function lookupPersonValue(
 
 export function buildProtocolVoyageOrgLookup(
   people: { matricule?: string; nom?: string; departement?: string; centreCout?: string }[],
+  org?: {
+    departments?: Array<{ id: string; name: string }>;
+    costCenters?: Array<{ code?: string; name?: string; departmentId?: string }>;
+  },
 ): {
   departementOf: (item: ProtocolVoyageCout) => string;
   centreCoutOf: (item: ProtocolVoyageCout) => string;
 } {
+  const officialDepts = (org?.departments ?? [])
+    .map((item) => item.name.trim())
+    .filter(Boolean);
+  const deptByKey = new Map(officialDepts.map((name) => [name.toLowerCase(), name]));
+  const canonicalizeDept = (value: string): string => {
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    return deptByKey.get(trimmed.toLowerCase()) || trimmed;
+  };
+
+  const deptByCostCenter = new Map<string, string>();
+  const deptById = new Map(
+    (org?.departments ?? []).map((item) => [item.id, canonicalizeDept(item.name)]),
+  );
+  for (const center of org?.costCenters ?? []) {
+    const department = deptById.get(center.departmentId ?? '') ?? '';
+    if (!department) continue;
+    const code = center.code?.trim().toLowerCase() ?? '';
+    const name = center.name?.trim().toLowerCase() ?? '';
+    if (code) deptByCostCenter.set(code, department);
+    if (name) deptByCostCenter.set(name, department);
+  }
+
   const deptByMatricule = new Map<string, string>();
   const deptByName = new Map<string, string>();
   const ccByMatricule = new Map<string, string>();
@@ -106,7 +133,7 @@ export function buildProtocolVoyageOrgLookup(
   for (const person of people) {
     const matricule = person.matricule?.trim() ?? '';
     const name = normalizePersonName(person.nom ?? '');
-    const department = person.departement?.trim() ?? '';
+    const department = canonicalizeDept(person.departement ?? '');
     const centreCout = person.centreCout?.trim() ?? '';
     if (department) {
       if (matricule && !deptByMatricule.has(matricule)) deptByMatricule.set(matricule, department);
@@ -117,8 +144,25 @@ export function buildProtocolVoyageOrgLookup(
       if (name && !ccByName.has(name)) ccByName.set(name, centreCout);
     }
   }
+
+  const departmentFromCostCenter = (value: string): string => {
+    const key = value.trim().toLowerCase();
+    if (!key) return '';
+    const direct = deptByCostCenter.get(key);
+    if (direct) return direct;
+    const code = key.split(/\s+[—–-]\s+/)[0]?.trim() ?? '';
+    return code ? (deptByCostCenter.get(code) ?? '') : '';
+  };
+
   return {
-    departementOf: (item) => item.departement?.trim() || lookupPersonValue(item, deptByMatricule, deptByName),
+    departementOf: (item) => {
+      const stored = canonicalizeDept(item.departement ?? '');
+      if (stored) return stored;
+      const fromPerson = canonicalizeDept(lookupPersonValue(item, deptByMatricule, deptByName));
+      if (fromPerson) return fromPerson;
+      const centreCout = item.centreCout?.trim() || lookupPersonValue(item, ccByMatricule, ccByName);
+      return departmentFromCostCenter(centreCout);
+    },
     centreCoutOf: (item) => item.centreCout?.trim() || lookupPersonValue(item, ccByMatricule, ccByName),
   };
 }

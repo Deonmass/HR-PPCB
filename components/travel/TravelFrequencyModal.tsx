@@ -144,9 +144,9 @@ export default function TravelFrequencyModal({
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay open" onClick={onClose}>
       <div
-        className="modal travel-frequency-modal"
+        className="modal modal-lg modal-form travel-frequency-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby="travel-frequency-modal-title"
@@ -163,7 +163,7 @@ export default function TravelFrequencyModal({
         <div className="modal-body">
           <p className="form-hint">
             Le total de billets est le quota annuel (jusqu’à mars {year + 1}). Utilisé et solde
-            sont calculés par formule à partir de l’historique.
+            sont calculés à partir des voyages Protocol.
           </p>
           <div className="form-group">
             <label>Agent / dépendant</label>
@@ -176,76 +176,122 @@ export default function TravelFrequencyModal({
               placeholder="Rechercher un agent ou un dépendant"
             />
           </div>
-          <div className="form-group">
-            <label htmlFor="freqKind">Type</label>
-            <select
-              id="freqKind"
-              value={kind}
-              onChange={(event) => setKind(event.target.value === 'dependant' ? 'dependant' : 'agent')}
-            >
-              <option value="agent">Expatrié / agent</option>
-              <option value="dependant">Dépendant</option>
-            </select>
-          </div>
-          {kind === 'dependant' ? (
+          <div className="form-grid">
             <div className="form-group">
-              <label htmlFor="freqParent">Rattaché à</label>
+              <label htmlFor="freqKind">Type</label>
               <select
-                id="freqParent"
-                value={parentId}
-                onChange={(event) => {
-                  const next = event.target.value;
-                  setParentId(next);
-                  const parent = parentOptions.find((row) => row.id === next);
-                  if (parent) {
-                    setCostCenter(parent.costCenter);
-                    if (!destination.trim()) setDestination(parent.destination);
-                  }
-                }}
+                id="freqKind"
+                value={kind}
+                onChange={(event) => setKind(event.target.value === 'dependant' ? 'dependant' : 'agent')}
               >
-                <option value="">—</option>
-                {parentOptions.map((row) => (
-                  <option key={row.id} value={row.id}>
-                    {row.nom} {row.matricule ? `(${row.matricule})` : ''}
-                  </option>
-                ))}
+                <option value="agent">Expatrié / agent</option>
+                <option value="dependant">Dépendant</option>
               </select>
             </div>
+            {kind === 'dependant' ? (
+              <div className="form-group">
+                <label htmlFor="freqParent">Rattaché à</label>
+                <select
+                  id="freqParent"
+                  value={parentId}
+                  onChange={(event) => {
+                    const next = event.target.value;
+                    setParentId(next);
+                    const parent = parentOptions.find((row) => row.id === next);
+                    if (parent) {
+                      setCostCenter(parent.costCenter);
+                      if (!destination.trim()) setDestination(parent.destination);
+                    }
+                  }}
+                >
+                  <option value="">—</option>
+                  {parentOptions.map((row) => (
+                    <option key={row.id} value={row.id}>
+                      {row.nom} {row.matricule ? `(${row.matricule})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <div className="form-group">
+                <label htmlFor="freqCostCenter">Cost center</label>
+                <TextSuggestInput
+                  id="freqCostCenter"
+                  value={costCenter}
+                  onChange={(value) => {
+                    const sep = value.indexOf(' — ');
+                    setCostCenter(sep > 0 ? value.slice(0, sep).trim() : value.trim());
+                  }}
+                  suggestions={costCenterSuggestions}
+                  placeholder="Rechercher un centre de coût"
+                />
+              </div>
+            )}
+          </div>
+          {kind === 'dependant' ? (
+            <div className="form-grid">
+              <div className="form-group">
+                <label htmlFor="freqCostCenter">Cost center</label>
+                <TextSuggestInput
+                  id="freqCostCenter"
+                  value={costCenter}
+                  onChange={(value) => {
+                    const sep = value.indexOf(' — ');
+                    setCostCenter(sep > 0 ? value.slice(0, sep).trim() : value.trim());
+                  }}
+                  suggestions={costCenterSuggestions}
+                  placeholder="Rechercher un centre de coût"
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="freqDestination">Destination</label>
+                <input
+                  id="freqDestination"
+                  required
+                  value={destination}
+                  onChange={(event) => setDestination(event.target.value)}
+                  placeholder="Nairobi, Cameroun…"
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="form-grid">
+              <div className="form-group">
+                <label htmlFor="freqDestination">Destination</label>
+                <input
+                  id="freqDestination"
+                  required
+                  value={destination}
+                  onChange={(event) => setDestination(event.target.value)}
+                  placeholder="Nairobi, Cameroun…"
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="freqTotal">Fréquence (total billets {year})</label>
+                <input
+                  id="freqTotal"
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={totalBillets}
+                  onChange={(event) => setTotalBillets(Number(event.target.value) || 0)}
+                />
+              </div>
+            </div>
+          )}
+          {kind === 'dependant' ? (
+            <div className="form-group">
+              <label htmlFor="freqTotal">Fréquence (total billets {year})</label>
+              <input
+                id="freqTotal"
+                type="number"
+                min={0}
+                step={1}
+                value={totalBillets}
+                onChange={(event) => setTotalBillets(Number(event.target.value) || 0)}
+              />
+            </div>
           ) : null}
-          <div className="form-group">
-            <label htmlFor="freqCostCenter">Cost center</label>
-            <TextSuggestInput
-              id="freqCostCenter"
-              value={costCenter}
-              onChange={(value) => {
-                const sep = value.indexOf(' — ');
-                setCostCenter(sep > 0 ? value.slice(0, sep).trim() : value.trim());
-              }}
-              suggestions={costCenterSuggestions}
-              placeholder="Rechercher un centre de coût"
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="freqDestination">Destination</label>
-            <input
-              id="freqDestination"
-              required
-              value={destination}
-              onChange={(event) => setDestination(event.target.value)}
-              placeholder="Nairobi, Cameroun…"
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="freqTotal">Fréquence (total billets {year})</label>
-            <input
-              id="freqTotal"
-              type="number"
-              min={0}
-              step={1}
-              value={totalBillets}
-              onChange={(event) => setTotalBillets(Number(event.target.value) || 0)}
-            />
-          </div>
           {error ? <div className="alert alert-danger">{error}</div> : null}
         </div>
         <div className="modal-footer">

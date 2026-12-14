@@ -118,11 +118,18 @@ async function ensureSeeded(): Promise<TravelFrequencyStoreData> {
 
 function historyAsMatchInput(): Promise<TravelHistoryMatchInput[]> {
   return listProtocolVoyages().then((voyages) => voyages.map((item) => ({
+    id: item.id,
     date: item.date,
     employee: item.voyageur,
     matricule: item.voyageurMatricule,
     destinationPlace: item.destination,
     isInternationalTravel: item.voyageScope === 'international',
+    departement: item.departement,
+    centreCout: item.centreCout,
+    ticketAvion: item.ticketAvion,
+    coutHotel: item.coutHotel,
+    appartement: item.appartement,
+    coutTotal: item.coutTotal,
   })));
 }
 
@@ -137,17 +144,23 @@ async function frequencyAliases(rows: TravelFrequencyRow[]): Promise<Map<string,
   return map;
 }
 
-function enrichRows(rows: TravelFrequencyRow[], trips: TravelHistoryMatchInput[], aliases: Map<string, string[]>) {
-  return enrichFrequencyRows(rows, trips, aliases);
+function enrichRows(
+  rows: TravelFrequencyRow[],
+  trips: TravelHistoryMatchInput[],
+  aliases: Map<string, string[]>,
+  month = 0,
+) {
+  return enrichFrequencyRows(rows, trips, aliases, month);
 }
 
 export type { TravelFrequencyYearData } from './travel-frequency';
 
-export async function readTravelFrequency(year?: number): Promise<TravelFrequencyYearData> {
+export async function readTravelFrequency(year?: number, month = 0): Promise<TravelFrequencyYearData> {
   const store = await ensureSeeded();
   const trips = await historyAsMatchInput();
   const years = [...new Set(store.rows.map((row) => row.year))].sort((a, b) => b - a);
   const selected = year && year > 2000 ? year : years[0] ?? new Date().getFullYear();
+  const selectedMonth = month >= 1 && month <= 12 ? month : 0;
   if (!years.includes(selected)) years.unshift(selected);
   const yearRows = store.rows.filter((row) => row.year === selected);
   const aliases = await frequencyAliases(yearRows);
@@ -155,7 +168,7 @@ export async function readTravelFrequency(year?: number): Promise<TravelFrequenc
     year: selected,
     years,
     period: travelFrequencyPeriod(selected),
-    rows: enrichRows(yearRows, trips, aliases),
+    rows: enrichRows(yearRows, trips, aliases, selectedMonth),
   };
 }
 
@@ -176,7 +189,7 @@ export async function createTravelFrequencyRow(
   await writeJsonFile(store);
   const trips = await historyAsMatchInput();
   const aliases = await frequencyAliases(store.rows);
-  return enrichFrequencyRow(row, trips, store.rows, aliases);
+  return enrichFrequencyRow(row, trips, store.rows, aliases, 0);
 }
 
 export async function updateTravelFrequencyRow(
@@ -192,7 +205,7 @@ export async function updateTravelFrequencyRow(
   await writeJsonFile(store);
   const trips = await historyAsMatchInput();
   const aliases = await frequencyAliases(store.rows);
-  return enrichFrequencyRow(next, trips, store.rows, aliases);
+  return enrichFrequencyRow(next, trips, store.rows, aliases, 0);
 }
 
 export async function deleteTravelFrequencyRow(id: string): Promise<void> {

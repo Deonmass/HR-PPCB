@@ -15,11 +15,26 @@ export interface TravelFrequencyRow {
   dependantId?: number;
 }
 
+export interface TravelFrequencyTrip {
+  id: string;
+  date: string;
+  voyageur: string;
+  matricule?: string;
+  destination: string;
+  departement?: string;
+  centreCout?: string;
+  ticketAvion?: number;
+  coutHotel?: number;
+  appartement?: number;
+  coutTotal?: number;
+}
+
 export interface TravelFrequencyComputedRow extends TravelFrequencyRow {
   utilise: number;
   soldes: number;
   formuleUtilise: string;
   formuleSoldes: string;
+  trips: TravelFrequencyTrip[];
 }
 
 export interface TravelFrequencyYearData {
@@ -30,11 +45,18 @@ export interface TravelFrequencyYearData {
 }
 
 export interface TravelHistoryMatchInput {
+  id?: string;
   date: string;
   employee: string;
   matricule?: string;
   destinationPlace?: string;
   isInternationalTravel?: boolean;
+  departement?: string;
+  centreCout?: string;
+  ticketAvion?: number;
+  coutHotel?: number;
+  appartement?: number;
+  coutTotal?: number;
 }
 
 export function travelFrequencyPeriod(year: number): { start: string; end: string; label: string } {
@@ -82,6 +104,14 @@ export function isDateInTravelFrequencyPeriod(isoOrDisplay: string, year: number
   if (!iso) return false;
   const { start, end } = travelFrequencyPeriod(year);
   return iso >= start && iso <= end;
+}
+
+export function isDateInYearMonth(isoOrDisplay: string, year: number, month = 0): boolean {
+  const iso = isoFromHistoryDate(isoOrDisplay);
+  if (!iso) return false;
+  if (!iso.startsWith(String(year))) return false;
+  if (!month || month < 1 || month > 12) return true;
+  return iso.startsWith(`${year}-${String(month).padStart(2, '0')}`);
 }
 
 const INTERNATIONAL_DESTINATION = /(nairobi|kenya|cote.?d.?ivoire|abidjan|cameroun|cameroon|douala|yaound|kigali|rwanda|enteb|uganda|ouganda)/i;
@@ -155,12 +185,29 @@ function nameScore(rowName: string, tripName: string): number {
   return 0;
 }
 
+function tripAsFrequencyTrip(trip: TravelHistoryMatchInput): TravelFrequencyTrip {
+  return {
+    id: trip.id || `${trip.date}-${trip.employee}-${trip.destinationPlace ?? ''}`,
+    date: trip.date,
+    voyageur: trip.employee,
+    matricule: trip.matricule,
+    destination: trip.destinationPlace ?? '',
+    departement: trip.departement,
+    centreCout: trip.centreCout,
+    ticketAvion: trip.ticketAvion,
+    coutHotel: trip.coutHotel,
+    appartement: trip.appartement,
+    coutTotal: trip.coutTotal,
+  };
+}
+
 function pickFrequencyRowForTrip(
   rows: TravelFrequencyRow[],
   trip: TravelHistoryMatchInput,
   aliasesById: Map<string, string[]>,
+  month = 0,
 ): TravelFrequencyRow | undefined {
-  const candidates = rows.filter((row) => isDateInTravelFrequencyPeriod(trip.date, row.year));
+  const candidates = rows.filter((row) => isDateInYearMonth(trip.date, row.year, month));
   const dependants = candidates.filter((row) => (
     row.kind === 'dependant' && frequencyPersonMatchesTrip(row, trip, aliasesById.get(row.id))
   ));
@@ -194,22 +241,26 @@ export function computeFrequencyUtilise(
   row: TravelFrequencyRow,
   trips: TravelHistoryMatchInput[],
   allRows: TravelFrequencyRow[] = [row],
+  month = 0,
 ): number {
   return trips.reduce((count, trip) => {
-    const match = pickFrequencyRowForTrip(allRows, trip, new Map());
+    const match = pickFrequencyRowForTrip(allRows, trip, new Map(), month);
     return count + (match?.id === row.id ? 1 : 0);
   }, 0);
 }
 
-function computedFromUtilise(row: TravelFrequencyRow, utilise: number): TravelFrequencyComputedRow {
-  const soldes = row.totalBillets - utilise;
-  const person = row.matricule.trim() || row.nom;
+function computedFromUtilise(
+  row: TravelFrequencyRow,
+  utilise: number,
+  trips: TravelFrequencyTrip[] = [],
+): TravelFrequencyComputedRow {
   return {
     ...row,
     utilise,
-    soldes,
-    formuleUtilise: `Voyages Protocol de ${person} sur ${travelFrequencyPeriod(row.year).label}`,
-    formuleSoldes: `${row.totalBillets} − ${utilise}`,
+    soldes: row.totalBillets - utilise,
+    formuleUtilise: '',
+    formuleSoldes: '',
+    trips,
   };
 }
 
@@ -218,26 +269,32 @@ export function enrichFrequencyRow(
   trips: TravelHistoryMatchInput[],
   allRows: TravelFrequencyRow[] = [row],
   aliasesById?: Map<string, string[]>,
+  month = 0,
 ): TravelFrequencyComputedRow {
-  const utilise = trips.reduce((count, trip) => {
-    const match = pickFrequencyRowForTrip(allRows, trip, aliasesById ?? new Map());
-    return count + (match?.id === row.id ? 1 : 0);
-  }, 0);
-  return computedFromUtilise(row, utilise);
+  const matched: TravelFrequencyTrip[] = [];
+  for (const trip of trips) {
+    const match = pickFrequencyRowForTrip(allRows, trip, aliasesById ?? new Map(), month);
+    if (match?.id === row.id) matched.push(tripAsFrequencyTrip(trip));
+  }
+  return computedFromUtilise(row, matched.length, matched);
 }
 
 export function enrichFrequencyRows(
   rows: TravelFrequencyRow[],
   trips: TravelHistoryMatchInput[],
   aliasesById: Map<string, string[]> = new Map(),
+  month = 0,
 ): TravelFrequencyComputedRow[] {
-  const counts = new Map<string, number>(rows.map((row) => [row.id, 0]));
+  const matched = new Map<string, TravelFrequencyTrip[]>(rows.map((row) => [row.id, []]));
   for (const trip of trips) {
-    const match = pickFrequencyRowForTrip(rows, trip, aliasesById);
+    const match = pickFrequencyRowForTrip(rows, trip, aliasesById, month);
     if (!match) continue;
-    counts.set(match.id, (counts.get(match.id) ?? 0) + 1);
+    matched.get(match.id)?.push(tripAsFrequencyTrip(trip));
   }
-  return rows.map((row) => computedFromUtilise(row, counts.get(row.id) ?? 0));
+  return rows.map((row) => {
+    const list = matched.get(row.id) ?? [];
+    return computedFromUtilise(row, list.length, list);
+  });
 }
 
 export function employeeNameForMatricule(

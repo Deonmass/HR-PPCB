@@ -133,11 +133,8 @@ function costCenterValueFromSuggestion(value: string): string {
   return sep > 0 ? trimmed.slice(0, sep).trim() : trimmed;
 }
 
-function departmentSelectOptions(departments: DepartmentSetting[], current: string): string[] {
-  const names = departments.map((item) => item.name.trim()).filter(Boolean);
-  const extra = current.trim();
-  if (extra && !names.some((name) => name.toLowerCase() === extra.toLowerCase())) names.push(extra);
-  return names.sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+function departmentValueFromSuggestion(value: string): string {
+  return value.trim();
 }
 
 function costCentersForDepartment(
@@ -274,18 +271,25 @@ export default function ProtocolVoyagesPage() {
     return [...set].sort((a, b) => b - a);
   }, [items]);
 
-  const periodItems = useMemo(() => items.filter((item) => {
-    if (!item.date.startsWith(String(year))) return false;
-    if (month === 0) return true;
-    return item.date.startsWith(`${year}-${padMonth(month)}`);
-  }), [items, month, year]);
+  const yearItems = useMemo(
+    () => items.filter((item) => item.date.startsWith(String(year))),
+    [items, year],
+  );
+
+  const periodItems = useMemo(() => {
+    if (month === 0) return yearItems;
+    const prefix = `${year}-${padMonth(month)}`;
+    return yearItems.filter((item) => item.date.startsWith(prefix));
+  }, [month, year, yearItems]);
 
   const totals = useMemo(() => {
     const sum = (pick: (item: ProtocolVoyageCout) => number) => periodItems.reduce((acc, item) => acc + pick(item), 0);
     const count = periodItems.length;
     const global = sum((item) => item.coutTotal);
+    const yearTotal = yearItems.reduce((acc, item) => acc + item.coutTotal, 0);
     return {
       global,
+      yearTotal,
       count,
       moyen: count ? global / count : 0,
       nuits: sum((item) => item.nbreNuits),
@@ -297,7 +301,7 @@ export default function ProtocolVoyagesPage() {
       transfert: sum((item) => item.transfert),
       tauxBillets: global ? sum((item) => item.ticketAvion) / global : 0,
     };
-  }, [periodItems]);
+  }, [periodItems, yearItems]);
 
   const monthly = useMemo(() => MONTHS_SHORT.map((label, index) => ({
     label,
@@ -333,7 +337,10 @@ export default function ProtocolVoyagesPage() {
     () => [...employees, ...dependants],
     [employees, dependants],
   );
-  const orgLookup = useMemo(() => buildProtocolVoyageOrgLookup(peopleCatalog), [peopleCatalog]);
+  const orgLookup = useMemo(
+    () => buildProtocolVoyageOrgLookup(peopleCatalog, { departments, costCenters }),
+    [costCenters, departments, peopleCatalog],
+  );
 
   const byDepartment = useMemo(() => groupProtocolVoyageCosts(
     periodItems.map((item) => ({ label: orgLookup.departementOf(item), value: item.coutTotal })),
@@ -364,8 +371,10 @@ export default function ProtocolVoyagesPage() {
   const formLinked = form?.voyageurMatricule
     ? peopleCatalog.find((employee) => employee.matricule === form.voyageurMatricule)
     : undefined;
-  const departmentLocked = Boolean(formLinked?.departement?.trim());
-  const formDepartmentOptions = form ? departmentSelectOptions(activeDepartments, form.departement) : [];
+  const departmentSuggestions = useMemo(() => {
+    const names = activeDepartments.map((item) => item.name.trim()).filter(Boolean);
+    return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+  }, [activeDepartments]);
   const costCenterSuggestions = useMemo(() => {
     const labels = activeCostCenters.map((item) => {
       const code = item.code.trim();
@@ -596,12 +605,27 @@ export default function ProtocolVoyagesPage() {
           </div>
         </div>
 
-        {loading ? <p className="text-muted">Chargement…</p> : null}
+        {loading && tab !== 'frequence' ? (
+          <div className="protocol-voyage-page-skeleton" aria-busy="true" aria-label="Chargement">
+            <div className="protocol-voyage-page-skeleton-kpis">
+              {Array.from({ length: 6 }, (_, index) => (
+                <div key={index} className="protocol-frequency-sk protocol-voyage-page-skeleton-kpi" />
+              ))}
+            </div>
+            <div className="protocol-frequency-sk protocol-voyage-page-skeleton-block" />
+            <div className="protocol-voyage-page-skeleton-charts">
+              {Array.from({ length: 3 }, (_, index) => (
+                <div key={index} className="protocol-frequency-sk protocol-voyage-page-skeleton-block" />
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         {!loading && tab === 'dashboard' && (
           <div className="charroi-voyage-dash">
             <div className="protocol-voyage-kpis">
               {kpi('Coût global', moneyLabel(totals.global), 'card-glow-cyan', periodItems)}
+              {kpi(`Cumul ${year}`, moneyLabel(totals.yearTotal), 'card-glow-pink', yearItems)}
               {kpi('Voyages', String(totals.count), 'card-glow-amber', periodItems)}
               {kpi('Coût moyen / voyage', moneyLabel(totals.moyen), 'card-glow-violet')}
               {kpi('Nuits réservées', String(totals.nuits), 'card-glow-green', periodItems.filter((item) => item.nbreNuits > 0))}
@@ -668,6 +692,7 @@ export default function ProtocolVoyagesPage() {
                 title="Par département"
                 items={byDepartment}
                 compact
+                fitAll
                 formatValue={moneyLabel}
                 onItemClick={(label) => openDrill(
                   label,
@@ -688,15 +713,19 @@ export default function ProtocolVoyagesPage() {
           </div>
         )}
 
-        {!loading && tab === 'frequence' && (
+        {tab === 'frequence' && (
           <ProtocolFrequencyPanel
             year={year}
+            month={month}
             canCreate={canCreate}
             canEdit={canEdit}
             canDelete={canDelete}
             employees={employees}
             dependants={dependants}
             costCenterSuggestions={costCenterSuggestions}
+            voyages={items}
+            onEditVoyage={(item) => setForm(formFrom(item, peopleCatalog))}
+            onVoyageChanged={() => void load(true)}
           />
         )}
 
@@ -723,7 +752,14 @@ export default function ProtocolVoyagesPage() {
                     disabled={importing || loading}
                     onClick={() => importRef.current?.click()}
                   >
-                    {importing ? 'Import…' : 'Importer'}
+                    {importing ? <span className="btn-spinner" aria-hidden="true" /> : (
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                      </svg>
+                    )}
+                    <span>{importing ? 'Import…' : 'Importer'}</span>
                   </button>
                 </>
               )}
@@ -885,13 +921,11 @@ export default function ProtocolVoyagesPage() {
                     </div>
                     <div className="form-group">
                       <label htmlFor="voyage-departement">Département</label>
-                      <select
+                      <TextSuggestInput
                         id="voyage-departement"
-                        required
-                        disabled={departmentLocked}
                         value={form.departement}
-                        onChange={(event) => {
-                          const departement = event.target.value;
+                        onChange={(value) => {
+                          const departement = departmentValueFromSuggestion(value);
                           const nextCenters = costCentersForDepartment(
                             activeCostCenters,
                             activeDepartments,
@@ -905,16 +939,13 @@ export default function ProtocolVoyagesPage() {
                             centreCout: keepCenter ? form.centreCout : '',
                           });
                         }}
-                      >
-                        <option value="">{formLinked ? 'Rempli automatiquement' : 'Sélectionner un département'}</option>
-                        {formDepartmentOptions.map((name) => (
-                          <option key={name} value={name}>{name}</option>
-                        ))}
-                      </select>
+                        suggestions={departmentSuggestions}
+                        placeholder="Saisir ou rechercher un département"
+                      />
                       <span className="text-muted protocol-voyage-org-hint">
-                        {formLinked
-                          ? 'Agent interne : repris de la fiche employé.'
-                          : 'Voyageur externe : sélection obligatoire.'}
+                        {formLinked?.departement?.trim()
+                          ? 'Prérempli depuis la fiche, modifiable à la saisie.'
+                          : 'Saisissez un département : les suggestions s’affichent en cours de frappe.'}
                       </span>
                     </div>
                     <div className="form-group">
