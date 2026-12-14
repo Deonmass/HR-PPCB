@@ -27,7 +27,7 @@ export const TRAVEL_FREQUENCY_SEED_2026: TravelFrequencyRow[] = [
   row(12, { matricule: '', nom: 'Andrew fille', costCenter: '', destination: 'Cameroun', totalBillets: 1, kind: 'dependant', parentId: 'freq-2026-09' }),
   row(13, { matricule: '', nom: 'Andrew fille', costCenter: '', destination: 'Cameroun', totalBillets: 1, kind: 'dependant', parentId: 'freq-2026-09' }),
   row(14, { matricule: '', nom: 'Andrew fille', costCenter: '', destination: 'Cameroun', totalBillets: 1, kind: 'dependant', parentId: 'freq-2026-09' }),
-  row(15, { matricule: '70000305', nom: 'Patrick Mukendi', costCenter: 'KM5310', destination: 'Lubumbashi', totalBillets: 1, kind: 'agent' }),
+  row(15, { matricule: '70000046', nom: 'MUKENDI KABONGO PATRICK', costCenter: 'KM5310', destination: 'Lubumbashi', totalBillets: 1, kind: 'agent' }),
   row(16, { matricule: '', nom: 'Patrick +Epouse', costCenter: '', destination: 'Lubumbashi', totalBillets: 1, kind: 'dependant', parentId: 'freq-2026-15' }),
   row(17, { matricule: '', nom: 'Patricl fille', costCenter: '', destination: 'Lubumbashi', totalBillets: 1, kind: 'dependant', parentId: 'freq-2026-15' }),
   row(18, { matricule: '', nom: 'Patricl fils', costCenter: '', destination: 'Lubumbashi', totalBillets: 1, kind: 'dependant', parentId: 'freq-2026-15' }),
@@ -40,6 +40,6 @@ export const TRAVEL_FREQUENCY_SEED_2026: TravelFrequencyRow[] = [
   row(25, { matricule: '70000204', nom: 'Marques', costCenter: 'KQ1910', destination: 'Lubumbashi', totalBillets: 1, kind: 'agent' }),
   row(26, { matricule: '70000302', nom: 'Samson', costCenter: 'DL5110', destination: 'Kigali', totalBillets: 3, kind: 'agent' }),
   row(27, { matricule: '70000300', nom: 'Jeremy Atala', costCenter: 'DL5110', destination: 'Kinpesse', totalBillets: 2, kind: 'agent' }),
-  row(28, { matricule: '70000305', nom: 'Panda', costCenter: 'DL5110', destination: 'Kisangani', totalBillets: 3, kind: 'agent' }),
+  row(28, { matricule: '70000305', nom: 'PANDA KYALEVA PATRICK', costCenter: 'DL5110', destination: 'Kisangani', totalBillets: 3, kind: 'agent' }),
   row(29, { matricule: '70000303', nom: 'Jerry Buhendwa', costCenter: 'DL5110', destination: 'Entebe', totalBillets: 3, kind: 'agent' }),
 ];
