@@ -109,8 +109,9 @@ export function isDateInTravelFrequencyPeriod(isoOrDisplay: string, year: number
 export function isDateInYearMonth(isoOrDisplay: string, year: number, month = 0): boolean {
   const iso = isoFromHistoryDate(isoOrDisplay);
   if (!iso) return false;
-  if (!iso.startsWith(String(year))) return false;
-  if (!month || month < 1 || month > 12) return true;
+  if (!month || month < 1 || month > 12) {
+    return isDateInTravelFrequencyPeriod(iso, year);
+  }
   return iso.startsWith(`${year}-${String(month).padStart(2, '0')}`);
 }
 
@@ -205,9 +206,8 @@ function pickFrequencyRowForTrip(
   rows: TravelFrequencyRow[],
   trip: TravelHistoryMatchInput,
   aliasesById: Map<string, string[]>,
-  month = 0,
 ): TravelFrequencyRow | undefined {
-  const candidates = rows.filter((row) => isDateInYearMonth(trip.date, row.year, month));
+  const candidates = rows.filter((row) => isDateInTravelFrequencyPeriod(trip.date, row.year));
   const dependants = candidates.filter((row) => (
     row.kind === 'dependant' && frequencyPersonMatchesTrip(row, trip, aliasesById.get(row.id))
   ));
@@ -244,7 +244,8 @@ export function computeFrequencyUtilise(
   month = 0,
 ): number {
   return trips.reduce((count, trip) => {
-    const match = pickFrequencyRowForTrip(allRows, trip, new Map(), month);
+    if (!isDateInYearMonth(trip.date, row.year, month)) return count;
+    const match = pickFrequencyRowForTrip(allRows, trip, new Map());
     return count + (match?.id === row.id ? 1 : 0);
   }, 0);
 }
@@ -271,12 +272,8 @@ export function enrichFrequencyRow(
   aliasesById?: Map<string, string[]>,
   month = 0,
 ): TravelFrequencyComputedRow {
-  const matched: TravelFrequencyTrip[] = [];
-  for (const trip of trips) {
-    const match = pickFrequencyRowForTrip(allRows, trip, aliasesById ?? new Map(), month);
-    if (match?.id === row.id) matched.push(tripAsFrequencyTrip(trip));
-  }
-  return computedFromUtilise(row, matched.length, matched);
+  return enrichFrequencyRows(allRows, trips, aliasesById ?? new Map(), month)
+    .find((item) => item.id === row.id) ?? computedFromUtilise(row, 0);
 }
 
 export function enrichFrequencyRows(
@@ -285,15 +282,28 @@ export function enrichFrequencyRows(
   aliasesById: Map<string, string[]> = new Map(),
   month = 0,
 ): TravelFrequencyComputedRow[] {
-  const matched = new Map<string, TravelFrequencyTrip[]>(rows.map((row) => [row.id, []]));
+  const yearTrips = new Map<string, TravelFrequencyTrip[]>(rows.map((row) => [row.id, []]));
+  const periodTrips = new Map<string, TravelFrequencyTrip[]>(rows.map((row) => [row.id, []]));
   for (const trip of trips) {
-    const match = pickFrequencyRowForTrip(rows, trip, aliasesById, month);
+    const match = pickFrequencyRowForTrip(rows, trip, aliasesById);
     if (!match) continue;
-    matched.get(match.id)?.push(tripAsFrequencyTrip(trip));
+    const mapped = tripAsFrequencyTrip(trip);
+    yearTrips.get(match.id)?.push(mapped);
+    if (isDateInYearMonth(trip.date, match.year, month)) {
+      periodTrips.get(match.id)?.push(mapped);
+    }
   }
   return rows.map((row) => {
-    const list = matched.get(row.id) ?? [];
-    return computedFromUtilise(row, list.length, list);
+    const period = periodTrips.get(row.id) ?? [];
+    const yearList = yearTrips.get(row.id) ?? [];
+    return {
+      ...row,
+      utilise: period.length,
+      soldes: row.totalBillets - yearList.length,
+      formuleUtilise: '',
+      formuleSoldes: '',
+      trips: period,
+    };
   });
 }
 
