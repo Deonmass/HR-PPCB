@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002434",
+      "at": "2026-12-14T17:26:52.159Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-102",
+      "summary": "Voyage PVC-0102 ETEME ABOUDI LOUIS MARIE Kinshasa Cameroun Kinshasa",
+      "details": "Voyage PVC-0102 ETEME ABOUDI LOUIS MARIE Kinshasa Cameroun Kinshasa",
+      "after": {
+        "id": "pvc-102",
+        "numero": "PVC-0102",
+        "date": "2026-09-04",
+        "voyageur": "ETEME ABOUDI LOUIS MARIE",
+        "voyageurMatricule": "70000281",
+        "departement": "Engineering",
+        "centreCout": "KM5310",
+        "destination": "Kinshasa Cameroun Kinshasa",
+        "voyageScope": "national",
+        "ticketAvion": 1784,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 55,
+        "transfert": 0,
+        "hotelNuit": 100,
+        "nbreNuits": 1,
+        "coutHotel": 100,
+        "categorieHotel": "Hotel Platunium",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 1939,
+        "createdAt": "2026-12-14T17:26:46.562Z",
+        "updatedAt": "2026-12-14T17:26:46.562Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002433",
       "at": "2026-12-01T07:36:39.061Z",
       "userId": "admin",
@@ -1260676,5 +1260718,5 @@
       }
     }
   ],
-  "nextSeq": 2434
+  "nextSeq": 2435
 }
