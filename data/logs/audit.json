@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002443",
+      "at": "2026-12-14T19:42:14.024Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "other",
+      "actionLabel": "Autre",
+      "summary": "Suppression fréquence voyage freq-2026-09",
+      "details": "Suppression fréquence voyage freq-2026-09",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002442",
       "at": "2026-12-14T19:39:31.238Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1481793,5 +1481808,5 @@
       }
     }
   ],
-  "nextSeq": 2443
+  "nextSeq": 2444
 }
