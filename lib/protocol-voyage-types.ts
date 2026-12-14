@@ -27,6 +27,15 @@ const INTERREGIONAL_PATTERNS: string[][] = [
   ['lubudi', 'likasi'],
 ];
 
+const CITY_DISPLAY: Record<string, string> = {
+  zamba: 'Zamba',
+  kinshasa: 'Kinshasa',
+  lubumbashi: 'Lubumbashi',
+  lubudi: 'Lubudi',
+  likasi: 'Likasi',
+  kolwezi: 'Kolwezi',
+};
+
 function itineraryCityToken(value: string): string {
   const token = value
     .normalize('NFD')
@@ -43,7 +52,15 @@ function itineraryContainsPattern(tokens: string[], pattern: string[]): boolean 
   return false;
 }
 
-/** Itinéraires interrégionaux (Katanga / Zamba–Kinshasa), fautes d’orthographe incluses. */
+/** Remplace Kolwozi, Kishasa, Lubumabshi, etc. par l’appellation officielle. */
+export function canonicalizeProtocolDestination(destination: string): string {
+  return destination.replace(/[A-Za-zÀ-ÿ]+/g, (word) => {
+    const canonical = itineraryCityToken(word);
+    return CITY_DISPLAY[canonical] ?? word;
+  });
+}
+
+/** Itinéraires interrégionaux (Katanga / Zamba–Kinshasa). */
 export function isInterregionalItinerary(destination: string): boolean {
   const tokens = destination
     .split(/[^A-Za-z0-9]+/)
