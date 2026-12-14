@@ -2560,7 +2560,7 @@
       "centreCout": "KM5314",
       "destination": "Kinshasa Lubumbashi Kinshasa",
       "voyageScope": "national",
-      "ticketAvion": 0,
+      "ticketAvion": 630,
       "visaVolant": 0,
       "lettreLegaliser": 0,
       "goPass": 30,
@@ -2571,9 +2571,9 @@
       "categorieHotel": "Hotel platunium",
       "appartement": 0,
       "autresCharges": 0,
-      "coutTotal": 130,
+      "coutTotal": 760,
       "createdAt": "2026-12-14T19:54:05.473Z",
-      "updatedAt": "2026-12-14T19:54:05.473Z"
+      "updatedAt": "2026-12-14T19:58:41.638Z"
     }
   ],
   "nextSeq": 107
