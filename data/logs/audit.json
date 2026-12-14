@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002440",
+      "at": "2026-12-14T19:30:48.611Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "other",
+      "actionLabel": "Autre",
+      "summary": "Fréquence voyage 2026 — MOLONGA LYONGA ANDREW (1 billets)",
+      "details": "Fréquence voyage 2026 — MOLONGA LYONGA ANDREW (1 billets)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002439",
       "at": "2026-12-14T19:22:35.589Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1481669,5 +1481684,5 @@
       }
     }
   ],
-  "nextSeq": 2440
+  "nextSeq": 2441
 }
