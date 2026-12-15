@@ -1,6 +1,94 @@
 {
   "entries": [
     {
+      "id": "log-002484",
+      "at": "2026-12-15T10:43:58.409Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1797331437177",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 267/12/2026",
+      "details": "Documents générés (SSE) pour MOKANGA OSSUTA MICHEL (PPCB-DOC-HR-KN 267/12/2026)",
+      "after": {
+        "id": "cr-1797331437177",
+        "type": "cash-request",
+        "createdAt": "2026-12-15T10:43:57.177Z",
+        "missionRef": "PPCB-DOC-HR-KN 267/12/2026",
+        "employeeMatricule": "70000237",
+        "employeeName": "MOKANGA OSSUTA MICHEL",
+        "employeeDepartment": "Sales and Marketing",
+        "costCenter": "KC6112",
+        "requestorLine": "MOKANGA OSSUTA MICHEL (70000237)        Department : Sales and Marketing        Coast center : KC6112",
+        "objet": "Interim de Mr Jean Pierre BASHIGE",
+        "requestDate": "2026-12-15",
+        "travel": {
+          "position": "Senior Regional Sales Consultant",
+          "department": "Sales and Marketing",
+          "tripPurpose": "Interim de Mr Jean Pierre BASHIGE",
+          "costCenter": "KC6112",
+          "documentDate": "2026-12-15",
+          "departureDate": "2026-12-27",
+          "departurePlace": "",
+          "destinationPlace": "kisangani",
+          "returnDate": "2027-01-15",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "air",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "MOKANGA OSSUTA MICHEL",
+              "matricule": "70000237",
+              "position": "Senior Regional Sales Consultant",
+              "allowanceCategory": "others"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - MOKANGA OSSUTA MICHEL.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - MOKANGA OSSUTA MICHEL.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - MOKANGA OSSUTA MICHEL.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - MOKANGA OSSUTA MICHEL.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002483",
       "at": "2026-12-15T10:42:42.651Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1483087,5 +1483175,5 @@
       }
     }
   ],
-  "nextSeq": 2484
+  "nextSeq": 2485
 }
