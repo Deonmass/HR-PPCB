@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002482",
+      "at": "2026-12-15T10:39:37.557Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxokkqby-hh673a",
+      "summary": "Cas santé — ONOSAMBA FALCON · GONFLEMENT LEVRE SUPERIEURE",
+      "details": "Cas santé — ONOSAMBA FALCON · GONFLEMENT LEVRE SUPERIEURE",
+      "after": {
+        "id": "sante-mxokkqby-hh673a",
+        "date": "2026-12-11",
+        "nom": "ONOSAMBA",
+        "postnom": "FALCON",
+        "sexe": "M",
+        "age": 8,
+        "typeMalade": "ENFANT",
+        "pathologie": "GONFLEMENT LEVRE SUPERIEURE",
+        "traitement": "ANTI INFLAMATOIRE,MENTRIL,VITAMINE C",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "Traumatisme consecutif a une chutte,voir avis medicale si pas de changement",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T10:39:34.990Z",
+        "updatedAt": "2026-12-15T10:39:34.990Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002481",
       "at": "2026-12-15T10:37:36.843Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1483003,5 +1483045,5 @@
       }
     }
   ],
-  "nextSeq": 2482
+  "nextSeq": 2483
 }
