@@ -6955,6 +6955,23 @@
           },
           "updatedAt": "2026-12-15T14:15:54.887Z",
           "updatedBy": "admin"
+        },
+        "Engineering::2": {
+          "weekIndex": 2,
+          "department": "Engineering",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 2,
+              "ot16": 4.2,
+              "ot2": 0,
+              "night": 4
+            }
+          },
+          "updatedAt": "2026-12-15T14:16:16.093Z",
+          "updatedBy": "admin"
         }
       }
     }
