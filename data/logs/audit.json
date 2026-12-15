@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002455",
+      "at": "2026-12-15T09:43:39.160Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoikqyb-onqshy",
+      "summary": "Cas santé — DIAZOLA KIANGEBENI · PALUDISME SIMPLE",
+      "details": "Cas santé — DIAZOLA KIANGEBENI · PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-mxoikqyb-onqshy",
+        "date": "2026-12-02",
+        "nom": "DIAZOLA",
+        "postnom": "KIANGEBENI",
+        "sexe": "F",
+        "age": 14,
+        "typeMalade": "CAS SOCIAL",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN  ET ANTI PYRETIQUE INJECTABLE ET BUVABLE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T09:43:36.563Z",
+        "updatedAt": "2026-12-15T09:43:36.563Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002454",
       "at": "2026-12-15T09:39:00.366Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1482173,5 +1482215,5 @@
       }
     }
   ],
-  "nextSeq": 2455
+  "nextSeq": 2456
 }
