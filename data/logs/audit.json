@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002517",
+      "at": "2026-12-15T13:15:32.731Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoq58oj-doz8ao",
+      "summary": "Cas santé — TUTONDELE LUZOLO · CONGESTION NASALE",
+      "details": "Cas santé — TUTONDELE LUZOLO · CONGESTION NASALE",
+      "after": {
+        "id": "sante-mxoq58oj-doz8ao",
+        "date": "2026-12-13",
+        "nom": "TUTONDELE",
+        "postnom": "LUZOLO",
+        "sexe": "M",
+        "age": 9,
+        "typeMalade": "ENFANT",
+        "pathologie": "CONGESTION NASALE",
+        "traitement": "GOUTE NASALA",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000015",
+        "employeeNom": "LUZOLO NSEMBOLO THOMAS",
+        "dependantId": 236,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T13:15:29.971Z",
+        "updatedAt": "2026-12-15T13:15:29.971Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002516",
       "at": "2026-12-15T13:14:54.726Z",
       "userId": "admin",
@@ -1484020,5 +1484062,5 @@
       }
     }
   ],
-  "nextSeq": 2517
+  "nextSeq": 2518
 }
