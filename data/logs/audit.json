@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002463",
+      "at": "2026-12-15T10:04:29.978Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000242 — Production (12/2026)",
+      "details": "Enregistrement timesheet 70000242 — Production (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Production",
+        "matricule": "70000242",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002462",
       "at": "2026-12-15T10:03:29.215Z",
       "userId": "admin",
@@ -1482376,5 +1482399,5 @@
       }
     }
   ],
-  "nextSeq": 2463
+  "nextSeq": 2464
 }
