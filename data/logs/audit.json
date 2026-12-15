@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002451",
+      "at": "2026-12-15T08:04:40.900Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000084 — Quality Assurance (12/2026)",
+      "details": "Enregistrement timesheet 70000084 — Quality Assurance (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Quality Assurance",
+        "matricule": "70000084",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002450",
       "at": "2026-12-15T08:02:40.618Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1482045,5 +1482068,5 @@
       }
     }
   ],
-  "nextSeq": 2451
+  "nextSeq": 2452
 }
