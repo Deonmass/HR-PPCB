@@ -109,7 +109,22 @@
       "tripDays": 3,
       "totalBudget": 0,
       "recordId": "cr-1796114023847"
+    },
+    {
+      "rowIndex": 19,
+      "date": "2026-12-15",
+      "ref": "PPCB-DOC-HR-KN 267/12/2026",
+      "employee": "MOKANGA OSSUTA MICHEL (70000237)",
+      "department": "Sales and Marketing — Senior Regional Sales Consultant",
+      "travelDates": "27/12/2026 → 15/01/2027",
+      "tripDays": 20,
+      "totalBudget": 0,
+      "recordId": "cr-1797331437177",
+      "type": "individuel",
+      "matricule": "70000237",
+      "destinationPlace": "kisangani",
+      "isInternationalTravel": false
     }
   ],
-  "nextRowIndex": 19
+  "nextRowIndex": 20
 }

@@ -6531,6 +6531,29 @@
       "recordId": "cr-1796114023847",
       "source": "app",
       "createdAt": "2026-12-01T08:33:43.979Z"
+    },
+    {
+      "id": "mo-cr-1797331437177",
+      "site": "kinshasa",
+      "sr": "156",
+      "registerDate": "2026-12-15",
+      "missionRef": "PPCB-DOC-HR-KN 267/12/2026",
+      "matricule": "70000237",
+      "employeeName": "MOKANGA OSSUTA MICHEL",
+      "category": "",
+      "title": "Senior Regional Sales Consultant",
+      "purpose": "Interim de Mr Jean Pierre BASHIGE",
+      "destination": "kisangani",
+      "transportMeans": "Aérien (Avion)",
+      "departureDate": "2026-12-27",
+      "returnDate": "2027-01-15",
+      "days": 20,
+      "type": "",
+      "amount": null,
+      "observation": "",
+      "recordId": "cr-1797331437177",
+      "source": "app",
+      "createdAt": "2026-12-15T10:43:57.177Z"
     }
   ]
 }
