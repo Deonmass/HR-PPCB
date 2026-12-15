@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002530",
+      "at": "2026-12-15T13:43:56.351Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxor5r9t-a78swp",
+      "summary": "Cas santé — NTUMBA GETOU · PALUDISME SIMPLE",
+      "details": "Cas santé — NTUMBA GETOU · PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-mxor5r9t-a78swp",
+        "date": "2026-12-15",
+        "nom": "NTUMBA",
+        "postnom": "GETOU",
+        "sexe": "M",
+        "age": 40,
+        "typeMalade": "CONTRACTANT",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN  ET ANTI PYRETIQUE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "14",
+        "contractantNom": "Consutants Externes",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T13:43:53.681Z",
+        "updatedAt": "2026-12-15T13:43:53.681Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002529",
       "at": "2026-12-15T13:29:01.640Z",
       "userId": "admin",
@@ -1484454,5 +1484496,5 @@
       }
     }
   ],
-  "nextSeq": 2530
+  "nextSeq": 2531
 }
