@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002480",
+      "at": "2026-12-15T10:35:49.036Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxokftyq-jkomll",
+      "summary": "Cas santé — MANSIAMINA DIANLEMVO PATIENCE · PALUDISME SIMPLE",
+      "details": "Cas santé — MANSIAMINA DIANLEMVO PATIENCE · PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-mxokftyq-jkomll",
+        "date": "2026-12-10",
+        "nom": "MANSIAMINA",
+        "postnom": "DIANLEMVO PATIENCE",
+        "sexe": "M",
+        "age": 40,
+        "typeMalade": "AGENT",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN  ET ANTI PYRETIQUE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000216",
+        "employeeNom": "MANSIAMINA DIANLEMVO PATIENCE",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T10:35:46.418Z",
+        "updatedAt": "2026-12-15T10:35:46.418Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002479",
       "at": "2026-12-15T10:35:34.063Z",
       "userId": "admin",
@@ -1482919,5 +1482961,5 @@
       }
     }
   ],
-  "nextSeq": 2480
+  "nextSeq": 2481
 }
