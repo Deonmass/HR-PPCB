@@ -1,6 +1,27 @@
 {
   "entries": [
     {
+      "id": "log-002497",
+      "at": "2026-12-15T11:42:34.617Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "error",
+      "actionLabel": "Erreur",
+      "summary": "Toutes les lignes du fichier étaient déjà importées pour cette semaine",
+      "details": "Échec import HS: Toutes les lignes du fichier étaient déjà importées pour cette semaine",
+      "undoable": false,
+      "undone": false,
+      "error": {
+        "message": "Toutes les lignes du fichier étaient déjà importées pour cette semaine",
+        "stack": "Error: Toutes les lignes du fichier étaient déjà importées pour cette semaine\n    at ao (/var/task/.next/server/chunks/4586.js:1:12942)\n    at async l (/var/task/.next/server/chunks/3003.js:1:1365)\n    at async H (/var/task/.next/server/app/api/timesheet/weekly-ot/route.js:1:6397)\n    at async rH.do (/var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:5:21048)\n    at async rH.handle (/var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:5:25866)\n    at async k (/var/task/.next/server/app/api/timesheet/weekly-ot/route.js:1:11259)\n    at async rH.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route.runtime.prod.js:1:110770)\n    at async g (/var/task/.next/server/app/api/timesheet/weekly-ot/route.js:1:12262)\n    at async N (/var/task/.next/server/app/api/timesheet/weekly-ot/route.js:1:13384)\n    at async ib.renderToResponseWithComponentsImpl (/var/task/node_modules/next/dist/compiled/next-server/server.runtime.prod.js:13:28532)",
+        "path": "/api/timesheet/weekly-ot",
+        "method": "POST"
+      }
+    },
+    {
       "id": "log-002496",
       "at": "2026-12-15T11:42:23.755Z",
       "userId": "admin",
@@ -1483507,5 +1483528,5 @@
       }
     }
   ],
-  "nextSeq": 2497
+  "nextSeq": 2498
 }
