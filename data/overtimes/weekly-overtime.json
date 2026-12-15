@@ -6765,6 +6765,44 @@
           },
           "updatedAt": "2026-12-15T13:23:47.135Z",
           "updatedBy": "admin"
+        },
+        "Mining::4": {
+          "weekIndex": 4,
+          "department": "Mining",
+          "weekFromTo": "du 07/12/2026 au 14/12/2026",
+          "locked": false,
+          "entries": {
+            "70000013": {
+              "matricule": "70000013",
+              "ot13": 4,
+              "ot16": 10.865,
+              "ot2": 8,
+              "night": 8
+            },
+            "70000102": {
+              "matricule": "70000102",
+              "ot13": 2,
+              "ot16": 12.714,
+              "ot2": 4,
+              "night": 4
+            },
+            "70000124": {
+              "matricule": "70000124",
+              "ot13": 4,
+              "ot16": 16.518,
+              "ot2": 8,
+              "night": 4
+            },
+            "70000129": {
+              "matricule": "70000129",
+              "ot13": 2,
+              "ot16": 10.613,
+              "ot2": 8,
+              "night": 8
+            }
+          },
+          "updatedAt": "2026-12-15T13:25:06.651Z",
+          "updatedBy": "admin"
         }
       }
     }
