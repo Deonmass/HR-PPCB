@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002519",
+      "at": "2026-12-15T13:16:24.581Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoq6cwv-j46fud",
+      "summary": "Cas santé — NEMWANDJARE PERO PHILEMON · SUSPUCION PALUDISME SIMPLE",
+      "details": "Cas santé — NEMWANDJARE PERO PHILEMON · SUSPUCION PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-mxoq6cwv-j46fud",
+        "date": "2026-12-13",
+        "nom": "NEMWANDJARE",
+        "postnom": "PERO PHILEMON",
+        "sexe": "M",
+        "age": 36,
+        "typeMalade": "AGENT",
+        "pathologie": "SUSPUCION PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN  ET ANTI PYRETIQUE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000032",
+        "employeeNom": "NEMWANDJARE PERO PHILEMON",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T13:16:22.111Z",
+        "updatedAt": "2026-12-15T13:16:22.111Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002518",
       "at": "2026-12-15T13:15:53.979Z",
       "userId": "admin",
@@ -1484090,5 +1484132,5 @@
       }
     }
   ],
-  "nextSeq": 2519
+  "nextSeq": 2520
 }
