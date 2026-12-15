@@ -1,31 +1,6 @@
 {
   "visits": [
     {
-      "id": "sante-mxoeyvzd-et68hd",
-      "date": "2026-12-14",
-      "nom": "MUKONKOLE",
-      "postnom": "KABELE Christian",
-      "sexe": "M",
-      "age": 39,
-      "typeMalade": "AGENT",
-      "pathologie": "CONTUSION MUSCULAIRE,ECORCHURE POST TRAUMATIQUE",
-      "traitement": "ANTI INFLAMMATOIRE",
-      "reference": "NON",
-      "year": 2026,
-      "month": 12,
-      "employeeMatricule": "70000243",
-      "employeeNom": "MUKONKOLE KABELE Christian",
-      "dependantId": null,
-      "commentaire": "CAS SOIGNE EN EXTERNE  A  IME",
-      "contractantId": "",
-      "contractantNom": "",
-      "contractantEmployeeId": "",
-      "createdAt": "2026-12-15T08:02:37.801Z",
-      "updatedAt": "2026-12-15T08:02:37.801Z",
-      "createdBy": "karine.mvutu@ppcdrc.cd",
-      "updatedBy": "karine.mvutu@ppcdrc.cd"
-    },
-    {
       "id": "sante-mwiwgjfm-dfr53x",
       "date": "2026-11-15",
       "nom": "KANZA",
