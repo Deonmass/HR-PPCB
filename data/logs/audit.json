@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002513",
+      "at": "2026-12-15T13:12:00.698Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoq0ov3-43t7yg",
+      "summary": "Cas santé — LONGO ZOLA CHRISPIN · GRIPPE",
+      "details": "Cas santé — LONGO ZOLA CHRISPIN · GRIPPE",
+      "after": {
+        "id": "sante-mxoq0ov3-43t7yg",
+        "date": "2026-12-12",
+        "nom": "LONGO",
+        "postnom": "ZOLA CHRISPIN",
+        "sexe": "M",
+        "age": 49,
+        "typeMalade": "AGENT",
+        "pathologie": "GRIPPE",
+        "traitement": "ANTI  GRIPPALE ET GOUTTE NASALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000124",
+        "employeeNom": "LONGO ZOLA CHRISPIN",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T13:11:57.663Z",
+        "updatedAt": "2026-12-15T13:11:57.663Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002512",
       "at": "2026-12-15T13:10:49.015Z",
       "userId": "admin",
@@ -1483880,5 +1483922,5 @@
       }
     }
   ],
-  "nextSeq": 2513
+  "nextSeq": 2514
 }
