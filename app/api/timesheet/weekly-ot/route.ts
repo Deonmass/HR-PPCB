@@ -18,6 +18,7 @@ import {
   getImportedWeekIndexes,
   getLockedWeekIndexes,
   getWeeklyOvertimeWeek,
+  clearWeeklyOvertimeWeek,
   importWeeklyOvertimeBulk,
   importWeeklyOvertimeRows,
   lockWeeklyOvertimeWeek,
@@ -369,17 +370,45 @@ export async function POST(request: Request) {
     }
   }
 
-  const denied = await checkTimesheetValidateOvertime();
-  if (denied) return denied;
-
   try {
     const body = (await request.json()) as {
-      action: 'confirm';
+      action: 'confirm' | 'clear';
       year: number;
       month: number;
       department: string;
       weekIndex: number;
     };
+
+    if (body.action === 'clear') {
+      const denied = await checkTimesheetImportOvertime();
+      if (denied) return denied;
+      const accessResult = await requireTimesheetDepartmentAccess(body.department);
+      if ('error' in accessResult && accessResult.error) return accessResult.error;
+      const week = await withAudit(
+        {
+          module: 'timesheet.overtimes',
+          action: 'delete',
+          summary: `Vidage HS semaine ${body.weekIndex} — ${body.department} (${body.month}/${body.year})`,
+          undoable: false,
+          meta: body,
+          path: '/api/timesheet/weekly-ot',
+          method: 'POST',
+        },
+        () =>
+          clearWeeklyOvertimeWeek({
+            year: body.year,
+            month: body.month,
+            department: body.department,
+            weekIndex: body.weekIndex,
+            userId: userResult.session.user.id,
+            allowWhenLocked: accessResult.access.permissions.editValidatedOvertime,
+          }),
+      );
+      return NextResponse.json({ week });
+    }
+
+    const denied = await checkTimesheetValidateOvertime();
+    if (denied) return denied;
 
     if (body.action !== 'confirm') {
       return NextResponse.json({ error: 'Action invalide' }, { status: 400 });
@@ -412,7 +441,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ week });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : 'Confirmation impossible' },
+      { error: err instanceof Error ? err.message : 'Action overtime impossible' },
       { status: 400 },
     );
   }

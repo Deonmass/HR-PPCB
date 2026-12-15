@@ -833,6 +833,26 @@ export async function saveWeeklyOvertimeWeek(input: {
   return week;
 }
 
+export async function clearWeeklyOvertimeWeek(input: {
+  year: number;
+  month: number;
+  department: string;
+  weekIndex: number;
+  userId: string;
+  allowWhenLocked?: boolean;
+}): Promise<WeeklyOvertimeWeek> {
+  const data = await readWeeklyData();
+  const week = ensureWeek(data, input.year, input.month, input.department, input.weekIndex);
+  syncLockFlags(week);
+  if (week.locked && !input.allowWhenLocked) {
+    throw new Error('Heures sup. de la semaine verrouillées — validation requise pour vider');
+  }
+  week.entries = {};
+  stampUpdated(week, input.userId);
+  await writeWeeklyData(data);
+  return week;
+}
+
 export async function lockWeeklyOvertimeWeek(input: {
   year: number;
   month: number;

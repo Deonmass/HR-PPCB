@@ -1,5 +1,6 @@
 export {
   buildWeeklyEntriesForAgents,
+  clearWeeklyOvertimeWeek,
   getDepartmentWeeklyOtForMatricule,
   getImportedWeekIndexes,
   getLockedWeekIndexes,

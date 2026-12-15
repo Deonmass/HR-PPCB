@@ -22,6 +22,7 @@ import {
   IconExport,
   IconEye,
   IconImport,
+  IconTrash,
   IconWeekDone,
 } from '@/components/overtime/TimesheetIcons';
 import type { TimesheetAccessContext, TimesheetViewScope } from '@/lib/timesheet-permissions';
@@ -363,6 +364,39 @@ export default function TimesheetManagerView({
     }
   };
 
+  const clearWeekOvertime = async (weekIndex: number) => {
+    if (!department) return;
+    const weekLabel = WEEK_LABELS[weekIndex] ?? `Semaine ${weekIndex + 1}`;
+    const confirmed = await confirmAction(
+      `Vider les overtime — ${weekLabel} ?`,
+      'Toutes les heures supplémentaires importées ou saisies pour cette semaine seront effacées. Le planning n’est pas modifié.',
+      'Vider',
+    );
+    if (!confirmed) return;
+    try {
+      const res = await fetch('/api/timesheet/weekly-ot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'clear',
+          year: period.year,
+          month: period.month,
+          department,
+          weekIndex,
+        }),
+      });
+      if (!res.ok) {
+        const json = (await res.json()) as { error?: string };
+        throw new Error(json.error ?? 'Vidage impossible');
+      }
+      if (weekOtIndex === weekIndex) setWeekOtIndex(null);
+      await showSuccess(`Overtime vidés pour ${weekLabel}`);
+      handleWeekOtSaved();
+    } catch (err) {
+      await showError(err instanceof Error ? err.message : 'Vidage impossible');
+    }
+  };
+
   const handleConfirmWeek = async (weekIndex: number) => {
     const confirmed = await confirmAction(
       'Confirmer les overtimes ?',
@@ -507,6 +541,20 @@ export default function TimesheetManagerView({
                   >
                     <IconImport size={15} />
                     {isImported ? 'Compléter les OT (import)' : 'Importer les OT de cette semaine'}
+                  </button>
+                ) : null}
+                {canImportOt && isImported && (!isLocked || canEditValidated) ? (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="timesheet-ot-card-menu-item is-danger"
+                    onClick={() => {
+                      setCardMenu(null);
+                      void clearWeekOvertime(weekIndex);
+                    }}
+                  >
+                    <IconTrash size={15} />
+                    Vider les overtime de cette semaine
                   </button>
                 ) : null}
               </div>

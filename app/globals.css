@@ -8586,6 +8586,14 @@ html[data-theme="light"] .compilation-table tbody tr:hover td.compilation-sticky
   background: rgba(255, 255, 255, 0.12);
 }
 
+.timesheet-ot-card-menu-item.is-danger {
+  color: #fca5a5;
+}
+
+.timesheet-ot-card-menu-item.is-danger:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.22);
+}
+
 .timesheet-ot-card-menu-item:disabled {
   opacity: 0.65;
   cursor: default;
