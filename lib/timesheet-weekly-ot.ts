@@ -49,6 +49,11 @@ export function emptyWeeklyOvertimeEntry(matricule: string): WeeklyOvertimeEntry
   return { matricule, ot13: 0, ot16: 0, ot2: 0, night: 0 };
 }
 
+export function weeklyEntryHasHours(entry: WeeklyOvertimeEntry | undefined): boolean {
+  if (!entry) return false;
+  return entry.ot13 > 0 || entry.ot16 > 0 || entry.ot2 > 0 || entry.night > 0;
+}
+
 export function sumWeeklyOvertime(entries: WeeklyOvertimeEntry[]): WeeklyOvertimeEntry {
   return entries.reduce(
     (acc, entry) => ({

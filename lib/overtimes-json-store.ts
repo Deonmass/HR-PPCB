@@ -16,7 +16,7 @@ import {
 import { canPersistProjectFiles, getWritableDataRoot } from './runtime-mode';
 import type { TimesheetDayEntry, TimesheetShiftType } from './timesheet-types';
 import type { WeeklyOvertimeData, WeeklyOvertimeEntry, WeeklyOvertimeWeek } from './timesheet-weekly-ot';
-import { emptyWeeklyOvertimeEntry, weeklyOtKey, weeklyOtWeekKey } from './timesheet-weekly-ot';
+import { emptyWeeklyOvertimeEntry, weeklyEntryHasHours, weeklyOtKey, weeklyOtWeekKey } from './timesheet-weekly-ot';
 import { getTimesheetWeekFromTo } from './timesheet-period';
 import { matchesDepartment } from './timesheet-permissions';
 import { OVERTIMES_DATA_XLSX_PATH } from './excel-overtimes-paths';
@@ -885,7 +885,7 @@ export async function getImportedWeekIndexes(
     .filter(
       (week) =>
         matchesDepartment(week.department, department)
-        && Object.keys(week.entries).length > 0,
+        && Object.values(week.entries).some((entry) => weeklyEntryHasHours(entry)),
     )
     .map((week) => week.weekIndex)
     .sort((a, b) => a - b);
@@ -940,7 +940,7 @@ export async function importWeeklyOvertimeBulk(input: {
     let skipped = 0;
     for (const row of rows) {
       if (!allowed.has(row.matricule)) continue;
-      if (row.matricule in week.entries) {
+      if (weeklyEntryHasHours(week.entries[row.matricule])) {
         skipped += 1;
         continue;
       }
@@ -989,7 +989,7 @@ export async function importWeeklyOvertimeRows(input: {
   let skipped = 0;
   for (const row of input.rows) {
     if (!input.allowedMatricules.has(row.matricule)) continue;
-    if (row.matricule in week.entries) {
+    if (weeklyEntryHasHours(week.entries[row.matricule])) {
       skipped += 1;
       continue;
     }
