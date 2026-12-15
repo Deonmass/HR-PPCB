@@ -6417,6 +6417,51 @@
           },
           "updatedAt": "2026-12-15T12:13:49.286Z",
           "updatedBy": "admin"
+        },
+        "Production::1": {
+          "weekIndex": 1,
+          "department": "Production",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 6.027,
+              "ot2": 0,
+              "night": 8.011
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 2,
+              "ot16": 2.068,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 2,
+              "ot16": 8.483,
+              "ot2": 9.519,
+              "night": 8.571
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 4,
+              "ot16": 4.717,
+              "ot2": 11.287,
+              "night": 9.733
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 4,
+              "ot16": 11.724,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T12:49:17.099Z",
+          "updatedBy": "admin"
         }
       }
     }
