@@ -1,6 +1,31 @@
 {
   "entries": [
     {
+      "id": "log-002446",
+      "at": "2026-12-15T07:57:08.230Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Période timesheet 12/2026 : 2026-11-16 → 2026-12-15",
+      "details": "Période timesheet 12/2026 : 2026-11-16 → 2026-12-15",
+      "after": {
+        "activeStart": "2026-11-16",
+        "activeEnd": "2026-12-15"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "activeStart": "2026-11-16",
+        "activeEnd": "2026-12-15"
+      }
+    },
+    {
       "id": "log-002445",
       "at": "2026-12-14T19:58:47.037Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1481917,5 +1481942,5 @@
       }
     }
   ],
-  "nextSeq": 2446
+  "nextSeq": 2447
 }
