@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002454",
+      "at": "2026-12-15T09:39:00.366Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "delete",
+      "actionLabel": "Suppression",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoeyvzd-et68hd",
+      "summary": "Suppression cas santé — MUKONKOLE",
+      "details": "Suppression cas santé — MUKONKOLE",
+      "before": {
+        "id": "sante-mxoeyvzd-et68hd",
+        "date": "2026-12-14",
+        "nom": "MUKONKOLE",
+        "postnom": "KABELE Christian",
+        "sexe": "M",
+        "age": 39,
+        "typeMalade": "AGENT",
+        "pathologie": "CONTUSION MUSCULAIRE,ECORCHURE POST TRAUMATIQUE",
+        "traitement": "ANTI INFLAMMATOIRE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000243",
+        "employeeNom": "MUKONKOLE KABELE Christian",
+        "dependantId": null,
+        "commentaire": "CAS SOIGNE EN EXTERNE  A  IME",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T08:02:37.801Z",
+        "updatedAt": "2026-12-15T08:02:37.801Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "after": {
+        "id": "sante-mxoeyvzd-et68hd",
+        "date": "2026-12-14",
+        "nom": "MUKONKOLE",
+        "postnom": "KABELE Christian",
+        "sexe": "M",
+        "age": 39,
+        "typeMalade": "AGENT",
+        "pathologie": "CONTUSION MUSCULAIRE,ECORCHURE POST TRAUMATIQUE",
+        "traitement": "ANTI INFLAMMATOIRE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000243",
+        "employeeNom": "MUKONKOLE KABELE Christian",
+        "dependantId": null,
+        "commentaire": "CAS SOIGNE EN EXTERNE  A  IME",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T08:02:37.801Z",
+        "updatedAt": "2026-12-15T08:02:37.801Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002453",
       "at": "2026-12-15T08:51:58.124Z",
       "userId": "admin",
@@ -1482106,5 +1482173,5 @@
       }
     }
   ],
-  "nextSeq": 2454
+  "nextSeq": 2455
 }
