@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002481",
+      "at": "2026-12-15T10:37:36.843Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoki55m-6ibzmo",
+      "summary": "Cas santé — LENGEMA FENICIEN · FIEVRE",
+      "details": "Cas santé — LENGEMA FENICIEN · FIEVRE",
+      "after": {
+        "id": "sante-mxoki55m-6ibzmo",
+        "date": "2026-12-10",
+        "nom": "LENGEMA",
+        "postnom": "FENICIEN",
+        "sexe": "M",
+        "age": 56,
+        "typeMalade": "CONTRACTANT",
+        "pathologie": "FIEVRE",
+        "traitement": "ANTI PYRETIQUE INJECTABLE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "VOIR AVIS MEDICALE",
+        "contractantId": "14",
+        "contractantNom": "Consutants Externes",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T10:37:34.234Z",
+        "updatedAt": "2026-12-15T10:37:34.234Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002480",
       "at": "2026-12-15T10:35:49.036Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1482961,5 +1483003,5 @@
       }
     }
   ],
-  "nextSeq": 2481
+  "nextSeq": 2482
 }
