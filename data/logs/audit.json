@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002447",
+      "at": "2026-12-15T07:58:07.793Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000081 — Quality Assurance (12/2026)",
+      "details": "Enregistrement timesheet 70000081 — Quality Assurance (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Quality Assurance",
+        "matricule": "70000081",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002446",
       "at": "2026-12-15T07:57:08.230Z",
       "userId": "admin",
@@ -1481942,5 +1481965,5 @@
       }
     }
   ],
-  "nextSeq": 2447
+  "nextSeq": 2448
 }
