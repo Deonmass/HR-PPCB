@@ -1,6 +1,44 @@
 {
   "entries": [
     {
+      "id": "log-002543",
+      "at": "2026-12-15T14:21:26.216Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement HS semaine 1 — Engineering (12/2026)",
+      "details": "Enregistrement HS semaine 1 — Engineering (12/2026)",
+      "after": {
+        "weekIndex": 1,
+        "department": "Engineering",
+        "weekFromTo": "du 16/11/2026 au 23/11/2026",
+        "locked": false,
+        "entries": {
+          "70000227": {
+            "matricule": "70000227",
+            "ot13": 4,
+            "ot16": 4,
+            "ot2": 0,
+            "night": 3
+          }
+        },
+        "updatedAt": "2026-12-15T14:21:20.854Z",
+        "updatedBy": "admin"
+      },
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Engineering",
+        "weekIndex": 1
+      }
+    },
+    {
       "id": "log-002542",
       "at": "2026-12-15T14:21:02.423Z",
       "userId": "admin",
@@ -1484910,5 +1484948,5 @@
       }
     }
   ],
-  "nextSeq": 2543
+  "nextSeq": 2544
 }
