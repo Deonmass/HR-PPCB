@@ -1,7 +1,7 @@
 {
   "year": 2026,
   "month": 12,
-  "updatedAt": "2026-12-15T09:46:09.309Z",
+  "updatedAt": "2026-12-15T09:50:28.555Z",
   "agents": {
     "70000068": {
       "matricule": "70000068",
@@ -2138,7 +2138,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-10": {
@@ -2148,7 +2148,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-11": {
@@ -2158,7 +2158,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-12": {
@@ -2168,7 +2168,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-13": {
@@ -2178,7 +2178,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-14": {
@@ -2188,7 +2188,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-15": {
@@ -2198,7 +2198,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-16": {
@@ -2208,147 +2208,147 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-17": {
           "matricule": "70000244",
           "present": true,
           "from": "06:00",
-          "to": "14:00",
+          "to": "18:00",
           "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-18": {
           "matricule": "70000244",
           "present": true,
           "from": "06:00",
-          "to": "14:00",
+          "to": "18:00",
           "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-19": {
           "matricule": "70000244",
           "present": true,
-          "from": "14:00",
-          "to": "22:00",
+          "from": "18:00",
+          "to": "06:00",
           "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-20": {
           "matricule": "70000244",
           "present": true,
-          "from": "14:00",
-          "to": "22:00",
+          "from": "18:00",
+          "to": "06:00",
           "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-21": {
           "matricule": "70000244",
-          "present": true,
-          "from": "22:00",
-          "to": "06:00",
-          "shiftType": "shift3",
+          "present": false,
+          "from": "",
+          "to": "",
+          "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-22": {
           "matricule": "70000244",
-          "present": true,
-          "from": "22:00",
-          "to": "06:00",
-          "shiftType": "shift3",
+          "present": false,
+          "from": "",
+          "to": "",
+          "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-23": {
           "matricule": "70000244",
-          "present": false,
-          "from": "",
-          "to": "",
-          "shiftType": "off",
+          "present": true,
+          "from": "06:00",
+          "to": "18:00",
+          "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-24": {
           "matricule": "70000244",
-          "present": false,
-          "from": "",
-          "to": "",
-          "shiftType": "off",
+          "present": true,
+          "from": "06:00",
+          "to": "18:00",
+          "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-25": {
           "matricule": "70000244",
           "present": true,
-          "from": "06:00",
-          "to": "14:00",
-          "shiftType": "shift1",
+          "from": "18:00",
+          "to": "06:00",
+          "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-26": {
           "matricule": "70000244",
           "present": true,
-          "from": "06:00",
-          "to": "14:00",
-          "shiftType": "shift1",
+          "from": "18:00",
+          "to": "06:00",
+          "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-27": {
           "matricule": "70000244",
-          "present": true,
-          "from": "14:00",
-          "to": "22:00",
-          "shiftType": "shift2",
+          "present": false,
+          "from": "",
+          "to": "",
+          "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-28": {
           "matricule": "70000244",
-          "present": true,
-          "from": "14:00",
-          "to": "22:00",
-          "shiftType": "shift2",
+          "present": false,
+          "from": "",
+          "to": "",
+          "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-29": {
           "matricule": "70000244",
           "present": true,
-          "from": "22:00",
-          "to": "06:00",
-          "shiftType": "shift3",
+          "from": "06:00",
+          "to": "18:00",
+          "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-11-30": {
           "matricule": "70000244",
           "present": true,
-          "from": "22:00",
-          "to": "06:00",
-          "shiftType": "shift3",
+          "from": "06:00",
+          "to": "18:00",
+          "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-01": {
@@ -2358,7 +2358,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-02": {
@@ -2368,7 +2368,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-03": {
@@ -2378,7 +2378,7 @@
           "to": "14:00",
           "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-04": {
@@ -2388,7 +2388,7 @@
           "to": "14:00",
           "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-05": {
@@ -2398,7 +2398,7 @@
           "to": "22:00",
           "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-06": {
@@ -2408,7 +2408,7 @@
           "to": "22:00",
           "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-07": {
@@ -2418,7 +2418,7 @@
           "to": "06:00",
           "shiftType": "shift3",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-08": {
@@ -2428,7 +2428,7 @@
           "to": "06:00",
           "shiftType": "shift3",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-09": {
@@ -2438,7 +2438,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-10": {
@@ -2448,7 +2448,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-11": {
@@ -2458,7 +2458,7 @@
           "to": "14:00",
           "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-12": {
@@ -2468,7 +2468,7 @@
           "to": "14:00",
           "shiftType": "shift1",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-13": {
@@ -2478,7 +2478,7 @@
           "to": "22:00",
           "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-14": {
@@ -2488,7 +2488,7 @@
           "to": "22:00",
           "shiftType": "shift2",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-15": {
@@ -2498,7 +2498,7 @@
           "to": "06:00",
           "shiftType": "shift3",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-16": {
@@ -2508,7 +2508,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-17": {
@@ -2518,7 +2518,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-18": {
@@ -2528,7 +2528,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-19": {
@@ -2538,7 +2538,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         },
         "2026-12-20": {
@@ -2548,7 +2548,7 @@
           "to": "",
           "shiftType": "off",
           "holiday": false,
-          "updatedAt": "2026-12-15T09:46:09.308Z",
+          "updatedAt": "2026-12-15T09:50:28.554Z",
           "updatedBy": "admin"
         }
       }
