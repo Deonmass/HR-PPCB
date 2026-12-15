@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002521",
+      "at": "2026-12-15T13:17:55.030Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoq8bs6-a68la2",
+      "summary": "Cas santé — LONGO MAMBAKASA · ANGINE",
+      "details": "Cas santé — LONGO MAMBAKASA · ANGINE",
+      "after": {
+        "id": "sante-mxoq8bs6-a68la2",
+        "date": "2026-12-13",
+        "nom": "LONGO",
+        "postnom": "MAMBAKASA",
+        "sexe": "F",
+        "age": 10,
+        "typeMalade": "ENFANT",
+        "pathologie": "ANGINE",
+        "traitement": "VITAMINE C",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000124",
+        "employeeNom": "LONGO ZOLA CHRISPIN",
+        "dependantId": 196,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T13:17:53.958Z",
+        "updatedAt": "2026-12-15T13:17:53.958Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002520",
       "at": "2026-12-15T13:17:30.850Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1484174,5 +1484216,5 @@
       }
     }
   ],
-  "nextSeq": 2521
+  "nextSeq": 2522
 }
