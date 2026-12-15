@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002473",
+      "at": "2026-12-15T10:27:44.844Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000072 — Production (12/2026)",
+      "details": "Enregistrement timesheet 70000072 — Production (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Production",
+        "matricule": "70000072",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002472",
       "at": "2026-12-15T10:27:28.119Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1482682,5 +1482705,5 @@
       }
     }
   ],
-  "nextSeq": 2473
+  "nextSeq": 2474
 }
