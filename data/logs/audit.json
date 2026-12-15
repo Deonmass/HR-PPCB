@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002535",
+      "at": "2026-12-15T14:14:53.199Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000227 — Engineering (12/2026)",
+      "details": "Enregistrement timesheet 70000227 — Engineering (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Engineering",
+        "matricule": "70000227",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002534",
       "at": "2026-12-15T13:56:09.795Z",
       "userId": "admin",
@@ -1484621,5 +1484644,5 @@
       }
     }
   ],
-  "nextSeq": 2535
+  "nextSeq": 2536
 }
