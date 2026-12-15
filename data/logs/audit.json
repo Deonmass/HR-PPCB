@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002474",
+      "at": "2026-12-15T10:28:33.932Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxok6i57-4weyo2",
+      "summary": "Cas santé — ONOSAMBA LUNDI LUNDI · SUSPUCION HERNIE INGUNALE GAUCHE",
+      "details": "Cas santé — ONOSAMBA LUNDI LUNDI · SUSPUCION HERNIE INGUNALE GAUCHE",
+      "after": {
+        "id": "sante-mxok6i57-4weyo2",
+        "date": "2026-12-07",
+        "nom": "ONOSAMBA",
+        "postnom": "LUNDI LUNDI",
+        "sexe": "M",
+        "age": 49,
+        "typeMalade": "AGENT",
+        "pathologie": "SUSPUCION HERNIE INGUNALE GAUCHE",
+        "traitement": "ANTI INFLAMATOIRE",
+        "reference": "IME",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000115",
+        "employeeNom": "ONOSAMBA LUNDI LUNDI",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T10:28:31.195Z",
+        "updatedAt": "2026-12-15T10:28:31.195Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002473",
       "at": "2026-12-15T10:27:44.844Z",
       "userId": "admin",
@@ -1482705,5 +1482747,5 @@
       }
     }
   ],
-  "nextSeq": 2474
+  "nextSeq": 2475
 }
