@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "log-002525",
+      "at": "2026-12-15T13:25:11.793Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "import",
+      "actionLabel": "Import",
+      "summary": "Import HS bulk semaine 4",
+      "details": "Import HS bulk semaine 4",
+      "after": {
+        "results": [
+          {
+            "department": "Mining",
+            "status": "imported",
+            "imported": 4,
+            "skipped": 0
+          }
+        ],
+        "importedMatriculeKeys": {},
+        "totalImported": 4,
+        "totalSkipped": 0
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002524",
       "at": "2026-12-15T13:23:51.879Z",
       "userId": "admin",
@@ -1484300,5 +1484328,5 @@
       }
     }
   ],
-  "nextSeq": 2525
+  "nextSeq": 2526
 }
