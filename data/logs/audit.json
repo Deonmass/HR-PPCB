@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002450",
+      "at": "2026-12-15T08:02:40.618Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxoeyvzd-et68hd",
+      "summary": "Cas santé — MUKONKOLE KABELE Christian · CONTUSION MUSCULAIRE,ECORCHURE POST TRAUMATIQUE",
+      "details": "Cas santé — MUKONKOLE KABELE Christian · CONTUSION MUSCULAIRE,ECORCHURE POST TRAUMATIQUE",
+      "after": {
+        "id": "sante-mxoeyvzd-et68hd",
+        "date": "2026-12-14",
+        "nom": "MUKONKOLE",
+        "postnom": "KABELE Christian",
+        "sexe": "M",
+        "age": 39,
+        "typeMalade": "AGENT",
+        "pathologie": "CONTUSION MUSCULAIRE,ECORCHURE POST TRAUMATIQUE",
+        "traitement": "ANTI INFLAMMATOIRE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000243",
+        "employeeNom": "MUKONKOLE KABELE Christian",
+        "dependantId": null,
+        "commentaire": "CAS SOIGNE EN EXTERNE  A  IME",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T08:02:37.801Z",
+        "updatedAt": "2026-12-15T08:02:37.801Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002449",
       "at": "2026-12-15T08:01:52.634Z",
       "userId": "admin",
@@ -1482003,5 +1482045,5 @@
       }
     }
   ],
-  "nextSeq": 2450
+  "nextSeq": 2451
 }
