@@ -1,6 +1,34 @@
 {
   "entries": [
     {
+      "id": "log-002522",
+      "at": "2026-12-15T13:19:39.139Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.overtimes",
+      "moduleLabel": "Timesheet — Heures sup.",
+      "action": "import",
+      "actionLabel": "Import",
+      "summary": "Import HS bulk semaine 2",
+      "details": "Import HS bulk semaine 2",
+      "after": {
+        "results": [
+          {
+            "department": "Production",
+            "status": "imported",
+            "imported": 1,
+            "skipped": 0
+          }
+        ],
+        "importedMatriculeKeys": {},
+        "totalImported": 1,
+        "totalSkipped": 0
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002521",
       "at": "2026-12-15T13:17:55.030Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1484216,5 +1484244,5 @@
       }
     }
   ],
-  "nextSeq": 2522
+  "nextSeq": 2523
 }
