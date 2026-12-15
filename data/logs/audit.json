@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002491",
+      "at": "2026-12-15T11:14:52.956Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxolu2b9-t02a7j",
+      "summary": "Cas santé — LUZOLAWO MANKELA RODRIGUE · GRIPPE",
+      "details": "Cas santé — LUZOLAWO MANKELA RODRIGUE · GRIPPE",
+      "after": {
+        "id": "sante-mxolu2b9-t02a7j",
+        "date": "2026-12-12",
+        "nom": "LUZOLAWO",
+        "postnom": "MANKELA RODRIGUE",
+        "sexe": "M",
+        "age": 39,
+        "typeMalade": "AGENT",
+        "pathologie": "GRIPPE",
+        "traitement": "ANTI GRIPPALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000059",
+        "employeeNom": "LUZOLAWO MANKELA RODRIGUE",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T11:14:50.037Z",
+        "updatedAt": "2026-12-15T11:14:50.037Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002490",
       "at": "2026-12-15T11:06:52.913Z",
       "userId": "admin",
@@ -1483324,5 +1483366,5 @@
       }
     }
   ],
-  "nextSeq": 2491
+  "nextSeq": 2492
 }
