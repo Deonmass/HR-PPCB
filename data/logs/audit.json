@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002475",
+      "at": "2026-12-15T10:31:08.923Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxok9toi-qoscet",
+      "summary": "Cas santé — KILUMONIKO DIAWAWANA RACHIE · GRIPPE",
+      "details": "Cas santé — KILUMONIKO DIAWAWANA RACHIE · GRIPPE",
+      "after": {
+        "id": "sante-mxok9toi-qoscet",
+        "date": "2026-12-07",
+        "nom": "KILUMONIKO",
+        "postnom": "DIAWAWANA RACHIE",
+        "sexe": "M",
+        "age": 42,
+        "typeMalade": "AGENT",
+        "pathologie": "GRIPPE",
+        "traitement": "ANTI  GRIPPALE ET GOUTTE NASALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000129",
+        "employeeNom": "KILUMONIKO DIAWAWANA RACHIE",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-15T10:31:06.114Z",
+        "updatedAt": "2026-12-15T10:31:06.114Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002474",
       "at": "2026-12-15T10:28:33.932Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1482747,5 +1482789,5 @@
       }
     }
   ],
-  "nextSeq": 2475
+  "nextSeq": 2476
 }
