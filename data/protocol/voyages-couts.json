@@ -581,8 +581,8 @@
       "date": "2026-10-01",
       "voyageur": "Lui Huazhog CSSP",
       "voyageurMatricule": "",
-      "departement": "",
-      "centreCout": "",
+      "departement": "Engineering",
+      "centreCout": "KM5310",
       "destination": "Chine Kinshasa Chine",
       "voyageScope": "national",
       "ticketAvion": 2451,
@@ -598,7 +598,7 @@
       "autresCharges": 0,
       "coutTotal": 3386,
       "createdAt": "2026-10-08T16:49:29.065Z",
-      "updatedAt": "2026-10-16T17:48:02.589Z"
+      "updatedAt": "2026-12-16T18:35:20.756Z"
     },
     {
       "id": "pvc-027",
