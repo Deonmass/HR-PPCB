@@ -1,6 +1,49 @@
 {
   "entries": [
     {
+      "id": "log-002597",
+      "at": "2026-12-16T18:38:53.480Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "delete",
+      "actionLabel": "Suppression",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-889",
+      "summary": "Suppression voyage PVC-0889 MR KANANGA NSUMBU HASSAN",
+      "details": "Suppression voyage PVC-0889 MR KANANGA NSUMBU HASSAN",
+      "before": {
+        "id": "pvc-889",
+        "numero": "PVC-0889",
+        "date": "2026-08-11",
+        "voyageur": "MR KANANGA NSUMBU HASSAN",
+        "voyageurMatricule": "",
+        "departement": "",
+        "centreCout": "",
+        "destination": "Arrival Transfer 50 / Assistance 10 = 60 USD",
+        "voyageScope": "national",
+        "ticketAvion": 60,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 60,
+        "createdAt": "2026-12-16T18:31:10.724Z",
+        "updatedAt": "2026-12-16T18:31:10.724Z"
+      },
+      "after": null,
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002596",
       "at": "2026-12-16T18:38:40.273Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1490334,5 +1490377,5 @@
       }
     }
   ],
-  "nextSeq": 2597
+  "nextSeq": 2598
 }
