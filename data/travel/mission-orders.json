@@ -6577,6 +6577,29 @@
       "recordId": "cr-1797411367741",
       "source": "app",
       "createdAt": "2026-12-16T08:56:07.741Z"
+    },
+    {
+      "id": "mo-cr-1797413703645",
+      "site": "kinshasa",
+      "sr": "158",
+      "registerDate": "2026-12-16",
+      "missionRef": "PPCB-DOC-HR-KN 269/12/2026",
+      "matricule": "70000256",
+      "employeeName": "KAHASHA MBASHA PATRICK ; KILENDA BANGI ALI",
+      "category": "",
+      "title": "Managing Director",
+      "purpose": "Visite Mensuelle",
+      "destination": "Zamba",
+      "transportMeans": "Routier (Route)",
+      "departureDate": "2026-12-12",
+      "returnDate": "2026-12-16",
+      "days": 5,
+      "type": "",
+      "amount": 3100,
+      "observation": "",
+      "recordId": "cr-1797413703645",
+      "source": "app",
+      "createdAt": "2026-12-16T09:35:03.645Z"
     }
   ]
 }
