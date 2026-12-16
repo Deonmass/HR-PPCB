@@ -6975,9 +6975,16 @@
               "ot16": 4.2,
               "ot2": 0,
               "night": 4
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9,
+              "night": 0
             }
           },
-          "updatedAt": "2026-12-15T14:20:59.030Z",
+          "updatedAt": "2026-12-16T06:41:50.823Z",
           "updatedBy": "admin"
         },
         "Engineering::1": {
