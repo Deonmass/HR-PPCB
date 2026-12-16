@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002566",
+      "at": "2026-12-16T08:05:41.715Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxpuim8m-r2xxvn",
+      "summary": "Cas santé — TANDU XENA · GRIPPE",
+      "details": "Cas santé — TANDU XENA · GRIPPE",
+      "after": {
+        "id": "sante-mxpuim8m-r2xxvn",
+        "date": "2026-12-15",
+        "nom": "TANDU",
+        "postnom": "XENA",
+        "sexe": "F",
+        "age": 3,
+        "typeMalade": "ENFANT",
+        "pathologie": "GRIPPE",
+        "traitement": "ANTI GRIPPAL ET GOUTTE NASALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "",
+        "employeeNom": "",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-16T08:05:38.710Z",
+        "updatedAt": "2026-12-16T08:05:38.710Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002565",
       "at": "2026-12-16T07:58:52.389Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1486676,5 +1486718,5 @@
       }
     }
   ],
-  "nextSeq": 2566
+  "nextSeq": 2567
 }
