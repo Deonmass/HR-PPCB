@@ -16031,14 +16031,14 @@
       "date": "2026-04-16",
       "voyageur": "Kyangwi Paul Samson Mikindo",
       "voyageurMatricule": "",
-      "departement": "",
-      "centreCout": "",
+      "departement": "Engineering",
+      "centreCout": "KM5310",
       "destination": "Departure Transfer + Asssitance",
       "voyageScope": "national",
-      "ticketAvion": 50,
+      "ticketAvion": 0,
       "visaVolant": 0,
       "lettreLegaliser": 0,
-      "goPass": 0,
+      "goPass": 50,
       "transfert": 0,
       "hotelNuit": 0,
       "nbreNuits": 0,
@@ -16048,7 +16048,7 @@
       "autresCharges": 0,
       "coutTotal": 50,
       "createdAt": "2026-12-16T18:31:10.721Z",
-      "updatedAt": "2026-12-16T18:31:10.721Z"
+      "updatedAt": "2026-12-16T18:41:51.815Z"
     },
     {
       "id": "pvc-646",
