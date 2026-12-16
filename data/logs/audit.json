@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002599",
+      "at": "2026-12-16T18:44:28.595Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-1182",
+      "summary": "Modification voyage PVC-1182 Samson",
+      "details": "Modification voyage PVC-1182 Samson",
+      "before": {
+        "id": "pvc-1182",
+        "numero": "PVC-1182",
+        "date": "2026-11-29",
+        "voyageur": "Samson",
+        "voyageurMatricule": "",
+        "departement": "",
+        "centreCout": "",
+        "destination": "6 June - 6 june Hotel Platinum 100 USD",
+        "voyageScope": "national",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 0,
+        "createdAt": "2026-12-16T18:31:10.727Z",
+        "updatedAt": "2026-12-16T18:31:10.727Z"
+      },
+      "after": {
+        "id": "pvc-1182",
+        "numero": "PVC-1182",
+        "date": "2026-11-29",
+        "voyageur": "Samson",
+        "voyageurMatricule": "",
+        "departement": "Engineering",
+        "centreCout": "KM5310",
+        "destination": "6 June - 6 june Hotel Platinum 100 USD",
+        "voyageScope": "national",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 1,
+        "nbreNuits": 100,
+        "coutHotel": 100,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 100,
+        "createdAt": "2026-12-16T18:31:10.727Z",
+        "updatedAt": "2026-12-16T18:44:22.501Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002598",
       "at": "2026-12-16T18:41:57.949Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1490444,5 +1490511,5 @@
       }
     }
   ],
-  "nextSeq": 2599
+  "nextSeq": 2600
 }
