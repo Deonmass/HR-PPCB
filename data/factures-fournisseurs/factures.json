@@ -15750,7 +15750,26 @@
       "commentaire": "Au PR — en attente du PO.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2190",
+      "date": "11/12/2026",
+      "societe": "Capital HR",
+      "facture": "Facture n° FC/CD02002360/1-171/2026",
+      "montant": 29948.06,
+      "echeance": "",
+      "pr": "11214959",
+      "datePr": "",
+      "po": "",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PR — en attente du PO.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2190
+  "nextFactureSeq": 2191
 }
