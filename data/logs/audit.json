@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002564",
+      "at": "2026-12-16T07:23:25.985Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000283 — Engineering (12/2026)",
+      "details": "Enregistrement timesheet 70000283 — Engineering (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Engineering",
+        "matricule": "70000283",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002563",
       "at": "2026-12-16T07:11:46.382Z",
       "userId": "admin",
@@ -1486611,5 +1486634,5 @@
       }
     }
   ],
-  "nextSeq": 2564
+  "nextSeq": 2565
 }
