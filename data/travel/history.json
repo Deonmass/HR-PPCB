@@ -124,7 +124,22 @@
       "matricule": "70000237",
       "destinationPlace": "kisangani",
       "isInternationalTravel": false
+    },
+    {
+      "rowIndex": 20,
+      "date": "2026-12-16",
+      "ref": "PPCB-DOC-HR-KN 268/12/2026",
+      "employee": "TSHIOMBE BADIBANGA CALEB (70000274)",
+      "department": "Finance — Junior Tax",
+      "travelDates": "13/12/2026 → 19/12/2026",
+      "tripDays": 7,
+      "totalBudget": 0,
+      "recordId": "cr-1797411367741",
+      "type": "individuel",
+      "matricule": "70000274",
+      "destinationPlace": "kisangani",
+      "isInternationalTravel": false
     }
   ],
-  "nextRowIndex": 20
+  "nextRowIndex": 21
 }
