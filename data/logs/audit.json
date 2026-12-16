@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002582",
+      "at": "2026-12-16T11:30:22.240Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-486",
+      "summary": "Modification voyage PVC-0486 Mr Fely",
+      "details": "Modification voyage PVC-0486 Mr Fely",
+      "before": {
+        "id": "pvc-486",
+        "numero": "PVC-0486",
+        "date": "2025-12-18",
+        "voyageur": "Mr Fely",
+        "voyageurMatricule": "",
+        "departement": "",
+        "centreCout": "",
+        "destination": "15 Dec - 17 Dec Hotel Royal 330 USD For Room 35 U",
+        "voyageScope": "national",
+        "ticketAvion": 345,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 345,
+        "createdAt": "2026-12-16T10:57:50.600Z",
+        "updatedAt": "2026-12-16T10:57:50.600Z"
+      },
+      "after": {
+        "id": "pvc-486",
+        "numero": "PVC-0486",
+        "date": "2025-12-18",
+        "voyageur": "Mr Fely",
+        "voyageurMatricule": "",
+        "departement": "Mining",
+        "centreCout": "KQ1910",
+        "destination": "15 Dec - 17 Dec Hotel Royal 330 USD For Room 35 U",
+        "voyageScope": "national",
+        "ticketAvion": 345,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 345,
+        "createdAt": "2026-12-16T10:57:50.600Z",
+        "updatedAt": "2026-12-16T11:30:17.175Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002581",
       "at": "2026-12-16T11:27:37.550Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1489862,5 +1489929,5 @@
       }
     }
   ],
-  "nextSeq": 2582
+  "nextSeq": 2583
 }
