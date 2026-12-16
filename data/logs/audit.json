@@ -1,6 +1,49 @@
 {
   "entries": [
     {
+      "id": "log-002596",
+      "at": "2026-12-16T18:38:40.273Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "delete",
+      "actionLabel": "Suppression",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-924",
+      "summary": "Suppression voyage PVC-0924 Hassan",
+      "details": "Suppression voyage PVC-0924 Hassan",
+      "before": {
+        "id": "pvc-924",
+        "numero": "PVC-0924",
+        "date": "2026-08-27",
+        "voyageur": "Hassan",
+        "voyageurMatricule": "",
+        "departement": "",
+        "centreCout": "",
+        "destination": "FIH-JNB-CPT-JNB-FIH",
+        "voyageScope": "national",
+        "ticketAvion": 153,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 153,
+        "createdAt": "2026-12-16T18:31:10.724Z",
+        "updatedAt": "2026-12-16T18:31:10.724Z"
+      },
+      "after": null,
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002595",
       "at": "2026-12-16T18:35:26.031Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1490291,5 +1490334,5 @@
       }
     }
   ],
-  "nextSeq": 2596
+  "nextSeq": 2597
 }
