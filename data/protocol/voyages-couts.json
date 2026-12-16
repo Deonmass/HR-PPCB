@@ -12056,8 +12056,8 @@
       "date": "2025-12-18",
       "voyageur": "Mr Fely",
       "voyageurMatricule": "",
-      "departement": "",
-      "centreCout": "",
+      "departement": "Mining",
+      "centreCout": "KQ1910",
       "destination": "15 Dec - 17 Dec Hotel Royal 330 USD For Room 35 U",
       "voyageScope": "national",
       "ticketAvion": 345,
@@ -12073,7 +12073,7 @@
       "autresCharges": 0,
       "coutTotal": 345,
       "createdAt": "2026-12-16T10:57:50.600Z",
-      "updatedAt": "2026-12-16T10:57:50.600Z"
+      "updatedAt": "2026-12-16T11:30:17.175Z"
     }
   ],
   "nextSeq": 487
