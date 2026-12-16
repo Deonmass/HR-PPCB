@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002565",
+      "at": "2026-12-16T07:58:52.389Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxpu9uob-8v6jxx",
+      "summary": "Cas santé — BAFUIDINSONI LUZOLO · CONGESTION NASALE",
+      "details": "Cas santé — BAFUIDINSONI LUZOLO · CONGESTION NASALE",
+      "after": {
+        "id": "sante-mxpu9uob-8v6jxx",
+        "date": "2026-12-15",
+        "nom": "BAFUIDINSONI",
+        "postnom": "LUZOLO",
+        "sexe": "M",
+        "age": 13,
+        "typeMalade": "ENFANT",
+        "pathologie": "CONGESTION NASALE",
+        "traitement": "GOUTTE NASALE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000015",
+        "employeeNom": "LUZOLO NSEMBOLO THOMAS",
+        "dependantId": 235,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-16T07:58:49.739Z",
+        "updatedAt": "2026-12-16T07:58:49.739Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002564",
       "at": "2026-12-16T07:23:25.985Z",
       "userId": "admin",
@@ -1486634,5 +1486676,5 @@
       }
     }
   ],
-  "nextSeq": 2565
+  "nextSeq": 2566
 }
