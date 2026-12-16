@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "log-002591",
+      "at": "2026-12-16T16:46:39.393Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 1 facture(s)",
+      "details": "Création lot de 1 facture(s)",
+      "after": [
+        {
+          "id": "fac-2193",
+          "date": "16/12/2026",
+          "societe": "Aquafina",
+          "facture": "FACT AQUAFINA1-2",
+          "montant": 6847.83,
+          "echeance": "",
+          "pr": "11214989",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002590",
       "at": "2026-12-16T15:28:06.213Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1490143,5 +1490179,5 @@
       }
     }
   ],
-  "nextSeq": 2591
+  "nextSeq": 2592
 }
