@@ -139,7 +139,22 @@
       "matricule": "70000274",
       "destinationPlace": "kisangani",
       "isInternationalTravel": false
+    },
+    {
+      "rowIndex": 21,
+      "date": "2026-12-16",
+      "ref": "PPCB-DOC-HR-KN 269/12/2026",
+      "employee": "KAHASHA MBASHA PATRICK (70000256)",
+      "department": "MD Office — Managing Director",
+      "travelDates": "12/12/2026 → 16/12/2026",
+      "tripDays": 5,
+      "totalBudget": 3100,
+      "recordId": "cr-1797413703645",
+      "type": "collectif",
+      "matricule": "70000256",
+      "destinationPlace": "Zamba",
+      "isInternationalTravel": false
     }
   ],
-  "nextRowIndex": 21
+  "nextRowIndex": 22
 }
