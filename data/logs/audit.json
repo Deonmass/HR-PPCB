@@ -1,6 +1,73 @@
 {
   "entries": [
     {
+      "id": "log-002598",
+      "at": "2026-12-16T18:41:57.949Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "protocol.voyage",
+      "entityId": "pvc-645",
+      "summary": "Modification voyage PVC-0645 Kyangwi Paul Samson Mikindo",
+      "details": "Modification voyage PVC-0645 Kyangwi Paul Samson Mikindo",
+      "before": {
+        "id": "pvc-645",
+        "numero": "PVC-0645",
+        "date": "2026-04-16",
+        "voyageur": "Kyangwi Paul Samson Mikindo",
+        "voyageurMatricule": "",
+        "departement": "",
+        "centreCout": "",
+        "destination": "Departure Transfer + Asssitance",
+        "voyageScope": "national",
+        "ticketAvion": 50,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 0,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 50,
+        "createdAt": "2026-12-16T18:31:10.721Z",
+        "updatedAt": "2026-12-16T18:31:10.721Z"
+      },
+      "after": {
+        "id": "pvc-645",
+        "numero": "PVC-0645",
+        "date": "2026-04-16",
+        "voyageur": "Kyangwi Paul Samson Mikindo",
+        "voyageurMatricule": "",
+        "departement": "Engineering",
+        "centreCout": "KM5310",
+        "destination": "Departure Transfer + Asssitance",
+        "voyageScope": "national",
+        "ticketAvion": 0,
+        "visaVolant": 0,
+        "lettreLegaliser": 0,
+        "goPass": 50,
+        "transfert": 0,
+        "hotelNuit": 0,
+        "nbreNuits": 0,
+        "coutHotel": 0,
+        "categorieHotel": "",
+        "appartement": 0,
+        "autresCharges": 0,
+        "coutTotal": 50,
+        "createdAt": "2026-12-16T18:31:10.721Z",
+        "updatedAt": "2026-12-16T18:41:51.815Z"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002597",
       "at": "2026-12-16T18:38:53.480Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1490377,5 +1490444,5 @@
       }
     }
   ],
-  "nextSeq": 2598
+  "nextSeq": 2599
 }
