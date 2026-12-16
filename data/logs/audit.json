@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002581",
+      "at": "2026-12-16T11:27:37.550Z",
+      "userId": "Tresor.Maneka@ppcdrc.cd",
+      "userName": "Tresor Maneka",
+      "userEmail": "Tresor.Maneka@ppcdrc.cd",
+      "module": "protocol.voyages",
+      "moduleLabel": "Gestion de voyage",
+      "action": "import",
+      "actionLabel": "Import",
+      "summary": "Import gestion de voyage (gestion-voyage-2026.xlsx) — +0 / ignoré 36",
+      "details": "Import gestion de voyage (gestion-voyage-2026.xlsx) — +0 / ignoré 36",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002580",
       "at": "2026-12-16T11:05:45.846Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1489847,5 +1489862,5 @@
       }
     }
   ],
-  "nextSeq": 2581
+  "nextSeq": 2582
 }
