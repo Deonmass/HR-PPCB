@@ -1,6 +1,94 @@
 {
   "entries": [
     {
+      "id": "log-002568",
+      "at": "2026-12-16T08:56:10.727Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1797411367741",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 268/12/2026",
+      "details": "Documents générés (SSE) pour TSHIOMBE BADIBANGA CALEB (PPCB-DOC-HR-KN 268/12/2026)",
+      "after": {
+        "id": "cr-1797411367741",
+        "type": "cash-request",
+        "createdAt": "2026-12-16T08:56:07.741Z",
+        "missionRef": "PPCB-DOC-HR-KN 268/12/2026",
+        "employeeMatricule": "70000274",
+        "employeeName": "TSHIOMBE BADIBANGA CALEB",
+        "employeeDepartment": "Finance",
+        "costCenter": "KC8411",
+        "requestorLine": "TSHIOMBE BADIBANGA CALEB (70000274)        Department : Finance        Coast center : KC8411",
+        "objet": "Billboard inspection",
+        "requestDate": "2026-12-16",
+        "travel": {
+          "position": "Junior Tax",
+          "department": "Finance",
+          "tripPurpose": "Billboard inspection",
+          "costCenter": "KC8411",
+          "documentDate": "2026-12-16",
+          "departureDate": "2026-12-13",
+          "departurePlace": "",
+          "destinationPlace": "kisangani",
+          "returnDate": "2026-12-19",
+          "peopleCount": 1,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "air",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "individuel",
+          "missionPeople": [
+            {
+              "name": "TSHIOMBE BADIBANGA CALEB",
+              "matricule": "70000274",
+              "position": "Junior Tax",
+              "allowanceCategory": "others"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "1",
+            "description": "N/A",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 0,
+        "fileName": "Ordre de mission - TSHIOMBE BADIBANGA CALEB.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - TSHIOMBE BADIBANGA CALEB.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - TSHIOMBE BADIBANGA CALEB.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - TSHIOMBE BADIBANGA CALEB.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002567",
       "at": "2026-12-16T08:10:35.530Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -1486760,5 +1486848,5 @@
       }
     }
   ],
-  "nextSeq": 2568
+  "nextSeq": 2569
 }
