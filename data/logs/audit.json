@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002612",
+      "at": "2026-12-17T08:25:31.321Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.compilation",
+      "moduleLabel": "Timesheet — Compilation",
+      "action": "other",
+      "actionLabel": "Autre",
+      "summary": "Ajout compilation OT 12/2026 — 3 agent(s)",
+      "details": "70000302, 70000304, 70000305",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002611",
       "at": "2026-12-17T08:23:23.111Z",
       "userId": "admin",
@@ -1490985,5 +1491000,5 @@
       }
     }
   ],
-  "nextSeq": 2612
+  "nextSeq": 2613
 }
