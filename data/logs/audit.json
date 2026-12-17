@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002604",
+      "at": "2026-12-17T06:45:45.736Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000102 — Mining (12/2026)",
+      "details": "Enregistrement timesheet 70000102 — Mining (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Mining",
+        "matricule": "70000102",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002603",
       "at": "2026-12-17T06:43:28.274Z",
       "userId": "admin",
@@ -1490647,5 +1490670,5 @@
       }
     }
   ],
-  "nextSeq": 2604
+  "nextSeq": 2605
 }
