@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "log-002617",
+      "at": "2026-12-17T09:12:04.066Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 1 facture(s)",
+      "details": "Création lot de 1 facture(s)",
+      "after": [
+        {
+          "id": "fac-2194",
+          "date": "17/12/2026",
+          "societe": "Crafod",
+          "facture": "Facture n 45/WBD/FBB/2026",
+          "montant": 600,
+          "echeance": "",
+          "pr": "11210270",
+          "datePr": "",
+          "po": "450084104",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PO — en attente de paiement.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002616",
       "at": "2026-12-17T08:41:01.948Z",
       "userId": "admin",
@@ -1493227,5 +1493263,5 @@
       }
     }
   ],
-  "nextSeq": 2617
+  "nextSeq": 2618
 }
