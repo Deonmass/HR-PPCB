@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002616",
+      "at": "2026-12-17T08:41:01.948Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet.compilation",
+      "moduleLabel": "Timesheet — Compilation",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export simulation compilation OT 12/2026",
+      "details": "Export Excel simulation compilation OT",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002615",
       "at": "2026-12-17T08:39:14.994Z",
       "userId": "admin",
@@ -1493212,5 +1493227,5 @@
       }
     }
   ],
-  "nextSeq": 2616
+  "nextSeq": 2617
 }
