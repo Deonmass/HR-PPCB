@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002601",
+      "at": "2026-12-17T06:36:34.105Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000097 — Mining (12/2026)",
+      "details": "Enregistrement timesheet 70000097 — Mining (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Mining",
+        "matricule": "70000097",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002600",
       "at": "2026-12-16T18:47:34.537Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -1490578,5 +1490601,5 @@
       }
     }
   ],
-  "nextSeq": 2601
+  "nextSeq": 2602
 }
