@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "log-002618",
+      "at": "2026-12-17T10:00:41.098Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 1 facture(s)",
+      "details": "Création lot de 1 facture(s)",
+      "after": [
+        {
+          "id": "fac-2195",
+          "date": "20/11/2026",
+          "societe": "Gringo",
+          "facture": "Facture n° FC/CD02015819/123/ 2026",
+          "montant": 11240.4,
+          "echeance": "",
+          "pr": "11210463",
+          "datePr": "",
+          "po": "4500840031",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PO — en attente de paiement.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002617",
       "at": "2026-12-17T09:12:04.066Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1493263,5 +1493299,5 @@
       }
     }
   ],
-  "nextSeq": 2618
+  "nextSeq": 2619
 }
