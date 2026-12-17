@@ -2,7 +2,7 @@
   "year": 2026,
   "month": 12,
   "department": "__ALL__",
-  "savedAt": "2026-12-17T08:08:21.506Z",
+  "savedAt": "2026-12-17T08:25:25.088Z",
   "savedBy": "admin",
   "source": "export",
   "data": {
@@ -4642,6 +4642,144 @@
           }
         ],
         "nightNormal": 0
+      },
+      {
+        "matricule": "70000302",
+        "nom": "MIKINDO KYANGWI PAUL SAMSON",
+        "departement": "MD Office",
+        "localisation": "Lubudi",
+        "grade": "C4",
+        "weeks": [
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 10.5,
+            "night": 3.5
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 13,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          }
+        ],
+        "nightNormal": 0
+      },
+      {
+        "matricule": "70000304",
+        "nom": "YUMBA LUSA LYSTHA",
+        "departement": "MD Office",
+        "localisation": "Lubudi",
+        "grade": "C4",
+        "weeks": [
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 10.5,
+            "night": 3.5
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          }
+        ],
+        "nightNormal": 0
+      },
+      {
+        "matricule": "70000305",
+        "nom": "PANDA KYALEVA PATRICK",
+        "departement": "MD Office",
+        "localisation": "Lubudi",
+        "grade": "C2",
+        "weeks": [
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 7,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          },
+          {
+            "ot13": 0,
+            "ot16": 0,
+            "ot2": 0,
+            "night": 0
+          }
+        ],
+        "nightNormal": 0
       }
     ],
     "frozen": true
@@ -9212,6 +9350,144 @@
           "ot13": 0,
           "ot16": 0,
           "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        }
+      ],
+      "nightNormal": 0
+    },
+    {
+      "matricule": "70000302",
+      "nom": "MIKINDO KYANGWI PAUL SAMSON",
+      "departement": "MD Office",
+      "localisation": "Lubudi",
+      "grade": "C4",
+      "weeks": [
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 10.5,
+          "night": 3.5
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 13,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        }
+      ],
+      "nightNormal": 0
+    },
+    {
+      "matricule": "70000304",
+      "nom": "YUMBA LUSA LYSTHA",
+      "departement": "MD Office",
+      "localisation": "Lubudi",
+      "grade": "C4",
+      "weeks": [
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 10.5,
+          "night": 3.5
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        },
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 0,
+          "night": 0
+        }
+      ],
+      "nightNormal": 0
+    },
+    {
+      "matricule": "70000305",
+      "nom": "PANDA KYALEVA PATRICK",
+      "departement": "MD Office",
+      "localisation": "Lubudi",
+      "grade": "C2",
+      "weeks": [
+        {
+          "ot13": 0,
+          "ot16": 0,
+          "ot2": 7,
           "night": 0
         },
         {
