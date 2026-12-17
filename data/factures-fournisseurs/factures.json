@@ -15826,7 +15826,26 @@
       "commentaire": "Au PR — en attente du PO.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2194",
+      "date": "17/12/2026",
+      "societe": "Crafod",
+      "facture": "Facture n 45/WBD/FBB/2026",
+      "montant": 600,
+      "echeance": "",
+      "pr": "11210270",
+      "datePr": "",
+      "po": "450084104",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PO — en attente de paiement.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2194
+  "nextFactureSeq": 2195
 }
