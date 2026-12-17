@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002622",
+      "at": "2026-12-17T15:19:18.422Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000111 — Sales and Marketing (12/2026)",
+      "details": "Enregistrement timesheet 70000111 — Sales and Marketing (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Sales and Marketing",
+        "matricule": "70000111",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002621",
       "at": "2026-12-17T15:16:59.369Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -1493360,5 +1493383,5 @@
       }
     }
   ],
-  "nextSeq": 2622
+  "nextSeq": 2623
 }
