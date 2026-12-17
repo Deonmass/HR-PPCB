@@ -12356,6 +12356,18 @@
           }
         },
         {
+          "menuId": "documents.confirmation-letter",
+          "label": "Lettre de confirmation",
+          "actions": {
+            "view": false,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "export": false,
+            "undo": false
+          }
+        },
+        {
           "menuId": "documents.newcomer",
           "label": "Newcomer",
           "actions": {
@@ -12371,12 +12383,12 @@
           "menuId": "travel.mission.kinshasa",
           "label": "Ordre de mission — Kinshasa",
           "actions": {
-            "view": false,
-            "create": false,
-            "edit": false,
-            "delete": false,
-            "export": false,
-            "undo": false
+            "view": true,
+            "create": true,
+            "edit": true,
+            "delete": true,
+            "export": true,
+            "undo": true
           }
         },
         {
@@ -12466,6 +12478,18 @@
         {
           "menuId": "employes.airtime",
           "label": "Airtime",
+          "actions": {
+            "view": false,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "export": false,
+            "undo": false
+          }
+        },
+        {
+          "menuId": "employes.discipline",
+          "label": "Cas disciplinaires",
           "actions": {
             "view": false,
             "create": false,
@@ -12670,6 +12694,18 @@
         {
           "menuId": "employes.offres",
           "label": "Offres",
+          "actions": {
+            "view": false,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "export": false,
+            "undo": false
+          }
+        },
+        {
+          "menuId": "employes.organigramme",
+          "label": "Organigramme",
           "actions": {
             "view": false,
             "create": false,
@@ -13102,6 +13138,18 @@
         {
           "menuId": "exco.rapport",
           "label": "EXCO",
+          "actions": {
+            "view": false,
+            "create": false,
+            "edit": false,
+            "delete": false,
+            "export": false,
+            "undo": false
+          }
+        },
+        {
+          "menuId": "sante.conge-maladie",
+          "label": "Santé — Congé maladie",
           "actions": {
             "view": false,
             "create": false,
