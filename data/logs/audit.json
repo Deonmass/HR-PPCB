@@ -1,6 +1,29 @@
 {
   "entries": [
     {
+      "id": "log-002620",
+      "at": "2026-12-17T15:15:07.961Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "timesheet",
+      "moduleLabel": "Timesheet",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Enregistrement timesheet 70000164 — Sales and Marketing (12/2026)",
+      "details": "Enregistrement timesheet 70000164 — Sales and Marketing (12/2026)",
+      "undoable": false,
+      "undone": false,
+      "meta": {
+        "year": 2026,
+        "month": 12,
+        "department": "Sales and Marketing",
+        "matricule": "70000164",
+        "mode": "employee-month",
+        "count": 42
+      }
+    },
+    {
       "id": "log-002619",
       "at": "2026-12-17T15:10:03.161Z",
       "userId": "admin",
@@ -1493322,5 +1493345,5 @@
       }
     }
   ],
-  "nextSeq": 2620
+  "nextSeq": 2621
 }
