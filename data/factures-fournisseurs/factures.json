@@ -15845,7 +15845,26 @@
       "commentaire": "Au PO — en attente de paiement.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2195",
+      "date": "20/11/2026",
+      "societe": "Gringo",
+      "facture": "Facture n° FC/CD02015819/123/ 2026",
+      "montant": 11240.4,
+      "echeance": "",
+      "pr": "11210463",
+      "datePr": "",
+      "po": "4500840031",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PO — en attente de paiement.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2195
+  "nextFactureSeq": 2196
 }
