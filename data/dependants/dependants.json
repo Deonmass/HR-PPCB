@@ -12845,8 +12845,8 @@
       "dateNaissance": "02/01/1996",
       "age": 30,
       "compositionFamille": 1,
-      "enfants": 0,
-      "total": 2,
+      "enfants": 1,
+      "total": 3,
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
@@ -15372,6 +15372,27 @@
       "lienDocument": "",
       "createdAt": "2026-10-27T07:14:18.076Z",
       "updatedAt": "2026-10-27T09:47:26.987Z"
+    },
+    {
+      "id": 740,
+      "employeeId": "59660f83-5f40-4ca6-828e-edf5bcd86dfb",
+      "matricule": "70000259",
+      "pactilis": "178861",
+      "statut": "Enfant",
+      "sexe": "M",
+      "nom": "NSINABAU PIEMA Ilan Marc",
+      "localisation": "Zamba",
+      "numeroVilla": "",
+      "typeMaison": "",
+      "dateNaissance": "27/11/2026",
+      "age": 0,
+      "compositionFamille": null,
+      "enfants": null,
+      "total": null,
+      "commentaires": "",
+      "lienDocument": "",
+      "createdAt": "2026-12-18T13:46:22.604Z",
+      "updatedAt": "2026-12-18T13:46:22.604Z"
     }
   ]
 }
