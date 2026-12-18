@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002625",
+      "at": "2026-12-18T17:59:01.219Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion admin",
+      "details": "Connexion de Administrateur (admin)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002624",
       "at": "2026-12-18T17:34:47.299Z",
       "userId": "Tresor.Maneka@ppcdrc.cd",
@@ -2126453,5 +2126468,5 @@
       }
     }
   ],
-  "nextSeq": 2625
+  "nextSeq": 2626
 }
