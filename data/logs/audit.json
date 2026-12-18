@@ -1,6 +1,43 @@
 {
   "entries": [
     {
+      "id": "log-002623",
+      "at": "2026-12-18T13:46:27.817Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "dependants",
+      "moduleLabel": "Dépendants",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "dependant",
+      "entityId": "740",
+      "summary": "Création dépendant NSINABAU PIEMA Ilan Marc (70000259)",
+      "details": "Création dépendant NSINABAU PIEMA Ilan Marc (70000259)",
+      "after": {
+        "id": 740,
+        "matricule": "70000259",
+        "pactilis": "178861",
+        "statut": "Enfant",
+        "sexe": "M",
+        "nom": "NSINABAU PIEMA Ilan Marc",
+        "localisation": "Zamba",
+        "numeroVilla": "",
+        "typeMaison": "",
+        "dateNaissance": "27/11/2026",
+        "age": 0,
+        "compositionFamille": null,
+        "enfants": null,
+        "total": null,
+        "commentaires": "",
+        "lienDocument": "",
+        "employeNom": "NSINABAU TAMFUM NATHAN",
+        "departement": "Finance"
+      },
+      "undoable": true,
+      "undone": false
+    },
+    {
       "id": "log-002622",
       "at": "2026-12-17T15:19:18.422Z",
       "userId": "admin",
@@ -1493383,5 +1493420,5 @@
       }
     }
   ],
-  "nextSeq": 2623
+  "nextSeq": 2624
 }
