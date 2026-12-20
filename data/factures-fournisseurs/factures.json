@@ -15864,7 +15864,26 @@
       "commentaire": "Au PO — en attente de paiement.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2196",
+      "date": "17/12/2026",
+      "societe": "kikotech",
+      "facture": "Proforma n 349/2026",
+      "montant": 2850,
+      "echeance": "",
+      "pr": "11215492",
+      "datePr": "",
+      "po": "",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PR — en attente du PO.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2196
+  "nextFactureSeq": 2197
 }
