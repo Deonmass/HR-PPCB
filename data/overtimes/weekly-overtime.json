@@ -6379,6 +6379,20 @@
               "ot2": 4.248,
               "night": 0
             },
+            "70000057": {
+              "matricule": "70000057",
+              "ot13": 2,
+              "ot16": 10,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000059": {
+              "matricule": "70000059",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 24,
+              "night": 0
+            },
             "70000068": {
               "matricule": "70000068",
               "ot13": 2,
@@ -6415,7 +6429,896 @@
               "night": 0
             }
           },
-          "updatedAt": "2026-12-15T12:13:49.286Z",
+          "updatedAt": "2026-12-15T13:25:53.949Z",
+          "updatedBy": "admin"
+        },
+        "Production::1": {
+          "weekIndex": 1,
+          "department": "Production",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 6.027,
+              "ot2": 0,
+              "night": 8.011
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 2,
+              "ot16": 2.068,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 2,
+              "ot16": 8.483,
+              "ot2": 9.519,
+              "night": 8.571
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 4,
+              "ot16": 4.717,
+              "ot2": 11.287,
+              "night": 9.733
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 4,
+              "ot16": 11.724,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T12:49:17.099Z",
+          "updatedBy": "admin"
+        },
+        "Production::2": {
+          "weekIndex": 2,
+          "department": "Production",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 4.366,
+              "ot2": 4.259,
+              "night": 0
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 4,
+              "ot16": 6.913,
+              "ot2": 6.087,
+              "night": 5.564
+            },
+            "70000061": {
+              "matricule": "70000061",
+              "ot13": 2,
+              "ot16": 2.171,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 4,
+              "ot16": 3.4,
+              "ot2": 10.998,
+              "night": 6.121
+            },
+            "70000072": {
+              "matricule": "70000072",
+              "ot13": 4,
+              "ot16": 5.743,
+              "ot2": 6.266,
+              "night": 5.557
+            },
+            "70000171": {
+              "matricule": "70000171",
+              "ot13": 4,
+              "ot16": 1.535,
+              "ot2": 9.389,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.321,
+              "night": 0
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 2,
+              "ot16": 12.709,
+              "ot2": 4.269,
+              "night": 0
+            },
+            "70000264": {
+              "matricule": "70000264",
+              "ot13": 2,
+              "ot16": 5.058,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:19:33.860Z",
+          "updatedBy": "admin"
+        },
+        "Production::3": {
+          "weekIndex": 3,
+          "department": "Production",
+          "weekFromTo": "du 30/11/2026 au 07/12/2026",
+          "locked": false,
+          "entries": {
+            "70000026": {
+              "matricule": "70000026",
+              "ot13": 2,
+              "ot16": 9.274,
+              "ot2": 8.224,
+              "night": 6.022
+            },
+            "70000029": {
+              "matricule": "70000029",
+              "ot13": 4,
+              "ot16": 10.951,
+              "ot2": 0,
+              "night": 8.138
+            },
+            "70000064": {
+              "matricule": "70000064",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000171": {
+              "matricule": "70000171",
+              "ot13": 4,
+              "ot16": 7.035,
+              "ot2": 9.008,
+              "night": 9.519
+            },
+            "70000212": {
+              "matricule": "70000212",
+              "ot13": 4,
+              "ot16": 7.395,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000226": {
+              "matricule": "70000226",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7.95,
+              "night": 0
+            },
+            "70000244": {
+              "matricule": "70000244",
+              "ot13": 2,
+              "ot16": 2.184,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T12:53:30.744Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::0": {
+          "weekIndex": 0,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 09/11/2026 au 16/11/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.5,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 2,
+              "ot16": 3.974,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:09:18.356Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::0": {
+          "weekIndex": 0,
+          "department": "Supply Chain",
+          "weekFromTo": "du 09/11/2026 au 16/11/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 12.654,
+              "night": 0
+            },
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 2,
+              "ot16": 0.816,
+              "ot2": 0,
+              "night": 1.528
+            }
+          },
+          "updatedAt": "2026-12-15T13:10:42.697Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::1": {
+          "weekIndex": 1,
+          "department": "Supply Chain",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.353,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:12:11.358Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::1": {
+          "weekIndex": 1,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000210": {
+              "matricule": "70000210",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 6.014,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:13:14.306Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::2": {
+          "weekIndex": 2,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000080": {
+              "matricule": "70000080",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 3.7,
+              "night": 0
+            },
+            "70000276": {
+              "matricule": "70000276",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 16,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:14:49.626Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::2": {
+          "weekIndex": 2,
+          "department": "Supply Chain",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.57,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:15:47.637Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::3": {
+          "weekIndex": 3,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 30/11/2026 au 07/12/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.494,
+              "night": 0
+            },
+            "70000080": {
+              "matricule": "70000080",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.935,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:22:33.052Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::3": {
+          "weekIndex": 3,
+          "department": "Supply Chain",
+          "weekFromTo": "du 30/11/2026 au 07/12/2026",
+          "locked": false,
+          "entries": {
+            "70000241": {
+              "matricule": "70000241",
+              "ot13": 0.712,
+              "ot16": 0,
+              "ot2": 16.869,
+              "night": 0
+            },
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 2,
+              "ot16": 6.441,
+              "ot2": 0,
+              "night": 3
+            }
+          },
+          "updatedAt": "2026-12-15T13:23:47.135Z",
+          "updatedBy": "admin"
+        },
+        "Mining::4": {
+          "weekIndex": 4,
+          "department": "Mining",
+          "weekFromTo": "du 07/12/2026 au 14/12/2026",
+          "locked": false,
+          "entries": {
+            "70000013": {
+              "matricule": "70000013",
+              "ot13": 4,
+              "ot16": 10.865,
+              "ot2": 8,
+              "night": 8
+            },
+            "70000102": {
+              "matricule": "70000102",
+              "ot13": 2,
+              "ot16": 12.714,
+              "ot2": 4,
+              "night": 4
+            },
+            "70000124": {
+              "matricule": "70000124",
+              "ot13": 4,
+              "ot16": 16.518,
+              "ot2": 8,
+              "night": 4
+            },
+            "70000129": {
+              "matricule": "70000129",
+              "ot13": 2,
+              "ot16": 10.613,
+              "ot2": 8,
+              "night": 8
+            }
+          },
+          "updatedAt": "2026-12-15T13:25:06.651Z",
+          "updatedBy": "admin"
+        },
+        "Quality Assurance::4": {
+          "weekIndex": 4,
+          "department": "Quality Assurance",
+          "weekFromTo": "du 07/12/2026 au 14/12/2026",
+          "locked": false,
+          "entries": {
+            "70000076": {
+              "matricule": "70000076",
+              "ot13": 2,
+              "ot16": 5.3,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000077": {
+              "matricule": "70000077",
+              "ot13": 2,
+              "ot16": 12.002,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000081": {
+              "matricule": "70000081",
+              "ot13": 4,
+              "ot16": 16,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000082": {
+              "matricule": "70000082",
+              "ot13": 2,
+              "ot16": 14.028,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000084": {
+              "matricule": "70000084",
+              "ot13": 2,
+              "ot16": 14.101,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T13:27:06.620Z",
+          "updatedBy": "admin"
+        },
+        "Supply Chain::4": {
+          "weekIndex": 4,
+          "department": "Supply Chain",
+          "weekFromTo": "du 07/12/2026 au 14/12/2026",
+          "locked": false,
+          "entries": {
+            "70000255": {
+              "matricule": "70000255",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 15.644,
+              "night": 1.728
+            }
+          },
+          "updatedAt": "2026-12-15T13:28:56.599Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::0": {
+          "weekIndex": 0,
+          "department": "Engineering",
+          "weekFromTo": "du 09/11/2026 au 16/11/2026",
+          "locked": false,
+          "entries": {
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 5.013,
+              "ot2": 0,
+              "night": 5.982
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 2,
+              "ot16": 7.17,
+              "ot2": 0,
+              "night": 2.086
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 1.713,
+              "ot2": 10.241,
+              "night": 5.713
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 8.108,
+              "night": 0
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 14.15,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 2,
+              "ot16": 9.152,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 4,
+              "ot16": 6.723,
+              "ot2": 0,
+              "night": 12.723
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 4.129,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T14:23:08.531Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::3": {
+          "weekIndex": 3,
+          "department": "Engineering",
+          "weekFromTo": "du 30/11/2026 au 07/12/2026",
+          "locked": false,
+          "entries": {
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 2.194,
+              "ot2": 18.884,
+              "night": 9.858
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 11.804,
+              "ot2": 17.739,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2,
+              "ot16": 2.246,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.549,
+              "night": 4.689
+            },
+            "70000216": {
+              "matricule": "70000216",
+              "ot13": 2,
+              "ot16": 10.647,
+              "ot2": 27.129,
+              "night": 5.696
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 2,
+              "ot16": 7,
+              "ot2": 10.3,
+              "night": 4.3
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.638,
+              "night": 4.788
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 2,
+              "ot16": 3.251,
+              "ot2": 23.954,
+              "night": 13.296
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 2,
+              "ot16": 0.628,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 20,
+              "night": 5.288
+            }
+          },
+          "updatedAt": "2026-12-16T15:16:50.802Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::2": {
+          "weekIndex": 2,
+          "department": "Engineering",
+          "weekFromTo": "du 23/11/2026 au 30/11/2026",
+          "locked": false,
+          "entries": {
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 14.918,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 10,
+              "ot16": 0,
+              "ot2": 8.779,
+              "night": 11.32
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 6.253,
+              "ot2": 37.305,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 13.913,
+              "night": 0
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 11.312,
+              "ot2": 6.493,
+              "night": 6.571
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 2,
+              "ot16": 4.2,
+              "ot2": 0,
+              "night": 4
+            },
+            "70000229": {
+              "matricule": "70000229",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9,
+              "night": 0
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 2,
+              "ot16": 5.989,
+              "ot2": 0,
+              "night": 2.372
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.733,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 6.453,
+              "ot16": 5.037,
+              "ot2": 10.707,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 4.354,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-17T07:28:51.155Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::1": {
+          "weekIndex": 1,
+          "department": "Engineering",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 2.278,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000079": {
+              "matricule": "70000079",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.551,
+              "night": 0
+            },
+            "70000104": {
+              "matricule": "70000104",
+              "ot13": 2,
+              "ot16": 10.762,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 19.616,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000116": {
+              "matricule": "70000116",
+              "ot13": 2.452,
+              "ot16": 10.662,
+              "ot2": 0,
+              "night": 2.452
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 4,
+              "ot2": 18.801,
+              "night": 0
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 4,
+              "ot16": 4,
+              "ot2": 0,
+              "night": 3
+            },
+            "70000232": {
+              "matricule": "70000232",
+              "ot13": 2,
+              "ot16": 1.129,
+              "ot2": 17.459,
+              "night": 0
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 2,
+              "ot16": 4.089,
+              "ot2": 0,
+              "night": 0
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 2.588,
+              "ot2": 13.061,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-16T15:06:52.541Z",
+          "updatedBy": "admin"
+        },
+        "MD Office::0": {
+          "weekIndex": 0,
+          "department": "MD Office",
+          "weekFromTo": "du 09/11/2026 au 16/11/2026",
+          "locked": false,
+          "entries": {
+            "70000302": {
+              "matricule": "70000302",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.5,
+              "night": 3.5
+            },
+            "70000304": {
+              "matricule": "70000304",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 10.5,
+              "night": 3.5
+            },
+            "70000305": {
+              "matricule": "70000305",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 7,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T14:32:52.600Z",
+          "updatedBy": "admin"
+        },
+        "MD Office::1": {
+          "weekIndex": 1,
+          "department": "MD Office",
+          "weekFromTo": "du 16/11/2026 au 23/11/2026",
+          "locked": false,
+          "entries": {
+            "70000302": {
+              "matricule": "70000302",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 13,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-15T14:33:18.534Z",
+          "updatedBy": "admin"
+        },
+        "Engineering::4": {
+          "weekIndex": 4,
+          "department": "Engineering",
+          "weekFromTo": "du 07/12/2026 au 14/12/2026",
+          "locked": false,
+          "entries": {
+            "70000015": {
+              "matricule": "70000015",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 11.739,
+              "night": 0
+            },
+            "70000052": {
+              "matricule": "70000052",
+              "ot13": 2,
+              "ot16": 4,
+              "ot2": 27.676,
+              "night": 16.966
+            },
+            "70000088": {
+              "matricule": "70000088",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 1.723,
+              "night": 0
+            },
+            "70000115": {
+              "matricule": "70000115",
+              "ot13": 2,
+              "ot16": 7.614,
+              "ot2": 0,
+              "night": 6.694
+            },
+            "70000215": {
+              "matricule": "70000215",
+              "ot13": 2,
+              "ot16": 17.757,
+              "ot2": 21.127,
+              "night": 14.76
+            },
+            "70000227": {
+              "matricule": "70000227",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 5.867,
+              "night": 0
+            },
+            "70000261": {
+              "matricule": "70000261",
+              "ot13": 0,
+              "ot16": 0,
+              "ot2": 9.749,
+              "night": 0
+            },
+            "70000284": {
+              "matricule": "70000284",
+              "ot13": 2,
+              "ot16": 1.92,
+              "ot2": 13,
+              "night": 3.92
+            },
+            "70000306": {
+              "matricule": "70000306",
+              "ot13": 4,
+              "ot16": 8.664,
+              "ot2": 35.525,
+              "night": 20.792
+            },
+            "70000309": {
+              "matricule": "70000309",
+              "ot13": 2,
+              "ot16": 3.511,
+              "ot2": 0,
+              "night": 0
+            }
+          },
+          "updatedAt": "2026-12-16T13:53:40.126Z",
           "updatedBy": "admin"
         }
       }
