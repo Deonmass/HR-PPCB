@@ -4,7 +4,7 @@ import { checkPermission } from '@/lib/require-permission';
 import type { TravelFrequencyKind } from '@/lib/travel-frequency';
 import {
   createTravelFrequencyRow,
-  deleteTravelFrequencyRow,
+  deleteTravelFrequencyRows,
   readTravelFrequency,
   updateTravelFrequencyRow,
 } from '@/lib/travel-frequency-store';
@@ -110,17 +110,22 @@ export async function DELETE(request: Request) {
   if (denied) return denied;
   try {
     const { searchParams } = new URL(request.url);
-    const id = searchParams.get('id')?.trim();
-    if (!id) return NextResponse.json({ error: 'Identifiant requis' }, { status: 400 });
-    await deleteTravelFrequencyRow(id);
+    const ids = [
+      ...searchParams.getAll('id'),
+      ...(searchParams.get('ids')?.split(',') ?? []),
+    ].map((id) => id.trim()).filter(Boolean);
+    if (!ids.length) return NextResponse.json({ error: 'Identifiant requis' }, { status: 400 });
+    const deleted = await deleteTravelFrequencyRows(ids);
     await auditSimpleAction({
       module: MENU,
       action: 'other',
-      summary: `Suppression fréquence voyage ${id}`,
+      summary: `Suppression fréquence voyage (${deleted} ligne(s))`,
     });
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, deleted });
   } catch (err) {
-    const { status, message } = excelErrorResponse(err);
-    return NextResponse.json({ error: message }, { status });
+    const message = err instanceof Error ? err.message : 'Erreur inattendue';
+    if (/introuvable/i.test(message)) return NextResponse.json({ ok: true, deleted: 0 });
+    const { status, message: excelMessage } = excelErrorResponse(err);
+    return NextResponse.json({ error: excelMessage }, { status });
   }
 }

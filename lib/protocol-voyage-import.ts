@@ -2,17 +2,26 @@ import 'server-only';
 
 import * as XLSX from 'xlsx-js-style';
 import { isExpatTicketDestination } from './travel-frequency';
+import type { TravelFrequencyRow } from './travel-frequency';
+import { isFrequencyWorkbookSheetName, parseTravelFrequencyAoa } from './travel-frequency-import';
 import { parseProtocolVoyageScope, type ProtocolVoyageCoutInput } from './protocol-voyage-types';
 
+function unwrapCell(value: unknown): unknown {
+  if (value && typeof value === 'object' && !Array.isArray(value) && !(value instanceof Date)) {
+    const cell = value as { v?: unknown; w?: unknown };
+    if (cell.v != null && cell.v !== '') return cell.v;
+    if (cell.w != null && String(cell.w).trim()) return cell.w;
+  }
+  return value;
+}
+
 function cellText(value: unknown): string {
-  if (value == null || value === '') return '';
-  if (typeof value === 'object' && value && 'w' in value && String((value as { w?: unknown }).w ?? '').trim()) {
-    return String((value as { w: unknown }).w).trim();
+  const raw = unwrapCell(value);
+  if (raw == null || raw === '') return '';
+  if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
+    return raw.toISOString().slice(0, 10);
   }
-  if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    return value.toISOString().slice(0, 10);
-  }
-  return String(value).trim();
+  return String(raw).trim();
 }
 
 function excelSerialToIso(serial: number): string {
@@ -21,13 +30,14 @@ function excelSerialToIso(serial: number): string {
 }
 
 function cellDate(value: unknown): string {
-  if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    return value.toISOString().slice(0, 10);
+  const raw = unwrapCell(value);
+  if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
+    return raw.toISOString().slice(0, 10);
   }
-  if (typeof value === 'number' && Number.isFinite(value) && value > 20000 && value < 80000) {
-    return excelSerialToIso(value);
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw > 20000 && raw < 80000) {
+    return excelSerialToIso(raw);
   }
-  const text = cellText(value);
+  const text = cellText(raw);
   if (/^\d{4}-\d{2}-\d{2}/.test(text)) return text.slice(0, 10);
   const fr = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (fr) return `${fr[3]}-${fr[2].padStart(2, '0')}-${fr[1].padStart(2, '0')}`;
@@ -35,8 +45,9 @@ function cellDate(value: unknown): string {
 }
 
 function cellMoney(value: unknown): number {
-  if (typeof value === 'number' && Number.isFinite(value)) return value;
-  const text = cellText(value).replace(/\s/g, '').replace(',', '.');
+  const raw = unwrapCell(value);
+  if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
+  const text = cellText(raw).replace(/\s/g, '').replace(',', '.');
   const n = Number(text);
   return Number.isFinite(n) ? n : 0;
 }
@@ -72,27 +83,17 @@ function colIndex(headers: string[], aliases: string[]): number {
   return -1;
 }
 
-export function parseProtocolVoyageImportBuffer(buffer: Buffer): ProtocolVoyageCoutInput[] {
-  const workbook = XLSX.read(buffer, {
-    type: 'buffer',
-    cellDates: true,
-    cellNF: false,
-    cellStyles: false,
-  });
-  const sheetName = workbook.SheetNames.includes('Voyages')
-    ? 'Voyages'
-    : workbook.SheetNames[0];
-  if (!sheetName) throw new Error('Classeur Excel vide');
-  const sheet = workbook.Sheets[sheetName];
-  const aoa = XLSX.utils.sheet_to_json<(string | number | Date | null)[]>(sheet, {
+function sheetToAoa(sheet: XLSX.WorkSheet): unknown[][] {
+  return XLSX.utils.sheet_to_json<(string | number | Date | null)[]>(sheet, {
     header: 1,
     raw: true,
     defval: '',
   });
+}
+
+function parseVoyagesAoa(aoa: unknown[][]): ProtocolVoyageCoutInput[] {
   const headerIndex = findHeaderRow(aoa);
-  if (headerIndex < 0) {
-    throw new Error('En-têtes introuvables. Utilisez le même format que l’export Gestion de voyage.');
-  }
+  if (headerIndex < 0) return [];
   const headers = (aoa[headerIndex] ?? []).map(normalizeHeader);
   const idx = {
     numero: colIndex(headers, ['n', 'numero']),
@@ -114,23 +115,22 @@ export function parseProtocolVoyageImportBuffer(buffer: Buffer): ProtocolVoyageC
     centreCout: colIndex(headers, ['centredecout', 'centrecout']),
     voyageScope: colIndex(headers, ['typedevoyage', 'voyagescope']),
   };
-  if (idx.voyageur < 0 || idx.date < 0) {
-    throw new Error('Colonnes Date et Voyageur requises (même format que l’export).');
-  }
+  if (idx.voyageur < 0 || idx.date < 0) return [];
 
   const pick = (row: unknown[], col: number): unknown => (col >= 0 ? row[col] : '');
   const rows: ProtocolVoyageCoutInput[] = [];
   for (const raw of aoa.slice(headerIndex + 1)) {
     const row = raw ?? [];
+    const numero = cellText(pick(row, idx.numero));
     const voyageur = cellText(pick(row, idx.voyageur));
-    if (!voyageur || /^total$/i.test(voyageur)) continue;
+    if (!voyageur || /^total$/i.test(voyageur) || /^total$/i.test(numero)) continue;
     const date = cellDate(pick(row, idx.date));
     if (!date) continue;
     const destination = cellText(pick(row, idx.destination));
     if (!destination) continue;
     const parsedScope = parseProtocolVoyageScope(cellText(pick(row, idx.voyageScope)), destination);
     rows.push({
-      numero: cellText(pick(row, idx.numero)),
+      numero,
       date,
       voyageur,
       voyageurMatricule: cellText(pick(row, idx.matricule)),
@@ -152,8 +152,67 @@ export function parseProtocolVoyageImportBuffer(buffer: Buffer): ProtocolVoyageC
       centreCout: cellText(pick(row, idx.centreCout)),
     });
   }
-  if (!rows.length) {
+  return rows;
+}
+
+export interface ProtocolVoyageWorkbookImport {
+  voyages: ProtocolVoyageCoutInput[];
+  frequencies: Array<Partial<TravelFrequencyRow>>;
+}
+
+export function parseProtocolVoyageWorkbook(
+  buffer: Buffer,
+  fallbackYear: number,
+): ProtocolVoyageWorkbookImport {
+  const workbook = XLSX.read(buffer, {
+    type: 'buffer',
+    cellDates: true,
+    cellNF: false,
+    cellStyles: false,
+  });
+  if (!workbook.SheetNames.length) throw new Error('Classeur Excel vide');
+
+  const voyageSheetName = workbook.SheetNames.includes('Voyages')
+    ? 'Voyages'
+    : workbook.SheetNames.find((name) => {
+      const key = name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      return !isFrequencyWorkbookSheetName(name) && !key.includes('synthese');
+    })
+      ?? workbook.SheetNames[0];
+
+  const voyages = voyageSheetName
+    ? parseVoyagesAoa(sheetToAoa(workbook.Sheets[voyageSheetName]))
+    : [];
+
+  const preferredFrequency = workbook.SheetNames.find((name) => isFrequencyWorkbookSheetName(name));
+  const frequencySheetNames = preferredFrequency
+    ? [preferredFrequency, ...workbook.SheetNames.filter((name) => name !== preferredFrequency)]
+    : workbook.SheetNames;
+  let frequencies: Array<Partial<TravelFrequencyRow>> = [];
+  for (const name of frequencySheetNames) {
+    if (name === voyageSheetName) continue;
+    const key = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (key.includes('synthese')) continue;
+    const parsed = parseTravelFrequencyAoa(sheetToAoa(workbook.Sheets[name]), fallbackYear);
+    if (parsed.length) {
+      frequencies = parsed;
+      break;
+    }
+  }
+
+  if (!voyages.length && !frequencies.length) {
     throw new Error('Aucune ligne importable. Vérifiez le format de l’export Gestion de voyage.');
   }
-  return rows;
+  return { voyages, frequencies };
+}
+
+export function parseProtocolVoyageImportBuffer(buffer: Buffer): ProtocolVoyageCoutInput[] {
+  const { voyages } = parseProtocolVoyageWorkbook(buffer, new Date().getFullYear());
+  if (!voyages.length) {
+    throw new Error('Aucune ligne importable. Vérifiez le format de l’export Gestion de voyage.');
+  }
+  return voyages;
 }

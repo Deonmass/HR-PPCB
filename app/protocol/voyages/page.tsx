@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import ProtocolFrequencyPanel from '@/components/protocol/ProtocolFrequencyPanel';
+import ProtocolTableBulkBar, { SelectAllCheckbox } from '@/components/protocol/ProtocolTableBulkBar';
 import CardActionMenu from '@/components/CardActionMenu';
 import DashboardListModal, {
   type DashboardListColumn,
@@ -22,6 +23,7 @@ import {
   groupProtocolVoyageCosts,
   isInterregionalItinerary,
   parseProtocolVoyageScope,
+  PROTOCOL_VOYAGE_SCOPE_OPTIONS,
   type ProtocolVoyageCout,
   type ProtocolVoyageCostNature,
   type ProtocolVoyageScope,
@@ -217,6 +219,8 @@ export default function ProtocolVoyagesPage() {
   const [form, setForm] = useState<FormState | null>(null);
   const [drill, setDrill] = useState<{ title: string; items: ProtocolVoyageCout[] } | null>(null);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number; item: ProtocolVoyageCout } | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number } | null>(null);
 
   const load = useCallback(async (silent = false) => {
     if (silent) setRefreshing(true);
@@ -264,6 +268,10 @@ export default function ProtocolVoyagesPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    setSelectedIds(new Set());
+  }, [tab, year, month, search]);
 
   const years = useMemo(() => {
     const set = new Set<number>([new Date().getFullYear(), 2026]);
@@ -499,6 +507,53 @@ export default function ProtocolVoyagesPage() {
     }
   }
 
+  function toggleSelected(id: string) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleAllSelected(list: ProtocolVoyageCout[]) {
+    setSelectedIds((prev) => {
+      const allOn = list.length > 0 && list.every((item) => prev.has(item.id));
+      return allOn ? new Set() : new Set(list.map((item) => item.id));
+    });
+  }
+
+  async function removeSelected(list: ProtocolVoyageCout[]) {
+    const chosen = list.filter((item) => selectedIds.has(item.id));
+    if (!chosen.length || busy) return;
+    const ok = await confirmDelete(
+      `Supprimer ${chosen.length} voyage(s) ?`,
+      chosen.slice(0, 6).map((item) => item.numero).join(', ')
+        + (chosen.length > 6 ? ` et ${chosen.length - 6} autre(s)` : ''),
+    );
+    if (!ok) return;
+    setBusy(true);
+    setBulkProgress({ current: 0, total: chosen.length });
+    let failed = 0;
+    try {
+      for (let index = 0; index < chosen.length; index += 1) {
+        const response = await fetch(`/api/protocol/voyages/${chosen[index].id}`, { method: 'DELETE' });
+        if (!response.ok) failed += 1;
+        setBulkProgress({ current: index + 1, total: chosen.length });
+      }
+      setSelectedIds(new Set());
+      if (failed) await showError(`${failed} suppression(s) impossible(s)`);
+      else await showSuccess(`${chosen.length} voyage(s) supprimé(s)`);
+      await load(true);
+    } catch (err) {
+      await showError(err instanceof Error ? err.message : 'Suppression impossible');
+      await load(true);
+    } finally {
+      setBusy(false);
+      setBulkProgress(null);
+    }
+  }
+
   async function exportExcel() {
     if (exporting) return;
     setExporting(true);
@@ -529,10 +584,19 @@ export default function ProtocolVoyagesPage() {
     try {
       const body = new FormData();
       body.append('file', file);
+      body.append('year', String(year));
       const response = await fetch('/api/protocol/voyages/import', { method: 'POST', body });
       if (!response.ok) throw new Error(await readError(response));
-      const json = await response.json() as { imported?: number; skipped?: number };
-      await showSuccess(`Import : ${json.imported ?? 0} voyage(s), ${json.skipped ?? 0} ignoré(s)`);
+      const json = await response.json() as {
+        imported?: number;
+        skipped?: number;
+        frequencyImported?: number;
+        frequencySkipped?: number;
+      };
+      const freq = json.frequencyImported || json.frequencySkipped
+        ? `, fréquences ${json.frequencyImported ?? 0} / ignoré ${json.frequencySkipped ?? 0}`
+        : '';
+      await showSuccess(`Import : ${json.imported ?? 0} voyage(s), ${json.skipped ?? 0} ignoré(s)${freq}`);
       await load(true);
     } catch (err) {
       await showError(err instanceof Error ? err.message : 'Import impossible');
@@ -589,6 +653,25 @@ export default function ProtocolVoyagesPage() {
                 <button type="button" className={`tab-btn tab-btn-sm${tab === 'liste' ? ' active' : ''}`} onClick={() => setTab('liste')}>Voyages</button>
                 <button type="button" className={`tab-btn tab-btn-sm${tab === 'frequence' ? ' active' : ''}`} onClick={() => setTab('frequence')}>Fréquence</button>
               </div>
+              {canExport && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-with-icon protocol-voyage-excel"
+                  title="Exporter. Formules sur les coûts, le mois, les fréquences (utilisé / soldes) et liste déroulante Type de voyage."
+                  aria-label="Exporter Excel"
+                  disabled={exporting || loading}
+                  onClick={() => void exportExcel()}
+                >
+                  {exporting ? <span className="btn-spinner" aria-hidden="true" /> : (
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  )}
+                  <span>{exporting ? 'Export…' : 'Export Excel'}</span>
+                </button>
+              )}
               <div className="charroi-voyage-period">
                 <label>
                   Année
@@ -750,7 +833,7 @@ export default function ProtocolVoyagesPage() {
                   <button
                     type="button"
                     className="btn btn-sm btn-with-icon"
-                    title="Importer un Excel au même format que l’export"
+                    title="Importer un Excel au même format que l’export (voyages et fréquences)"
                     disabled={importing || loading}
                     onClick={() => importRef.current?.click()}
                   >
@@ -764,25 +847,6 @@ export default function ProtocolVoyagesPage() {
                     <span>{importing ? 'Import…' : 'Importer'}</span>
                   </button>
                 </>
-              )}
-              {canExport && (
-                <button
-                  type="button"
-                  className="btn btn-sm btn-with-icon protocol-voyage-excel"
-                  title="Exporter. La synthèse est calculée par formules depuis la feuille Voyages, avec le détail mensuel par département et un graphique filtré."
-                  aria-label="Exporter Excel"
-                  disabled={exporting || loading}
-                  onClick={() => void exportExcel()}
-                >
-                  {exporting ? <span className="btn-spinner" aria-hidden="true" /> : (
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                  )}
-                  <span>{exporting ? 'Export…' : 'Export Excel'}</span>
-                </button>
               )}
               {canCreate && (
                 <button type="button" className="btn btn-accent charroi-voyage-add" title="Nouveau voyage" aria-label="Nouveau voyage" onClick={() => setForm(emptyForm())}>
@@ -803,50 +867,85 @@ export default function ProtocolVoyagesPage() {
                 <p>Aucun voyage pour ce filtre.</p>
               </div>
             ) : (
-              <div className="table-wrap charroi-table-wrap">
-                <table className="data-table charroi-table protocol-voyage-table">
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Voyageur</th>
-                      <th>Département</th>
-                      <th>Centre de coût</th>
-                      <th>Destination</th>
-                      <th>Billets</th>
-                      <th>Hôtel</th>
-                      <th>Autres</th>
-                      <th>Total</th>
-                      <th />
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filtered.map((item) => (
-                      <tr
-                        key={item.id}
-                        title="Clic droit pour les actions"
-                        onContextMenu={(event) => {
-                          event.preventDefault();
-                          if (menuItems(item).length === 0) return;
-                          setContextMenu({ x: event.clientX, y: event.clientY, item });
-                        }}
-                      >
-                        <td>{formatDate(item.date)}</td>
-                        <td><strong>{item.voyageur}</strong></td>
-                        <td>{orgLookup.departementOf(item) || '—'}</td>
-                        <td>{orgLookup.centreCoutOf(item) || '—'}</td>
-                        <td>{item.destination}</td>
-                        <td>{moneyLabel(item.ticketAvion)}</td>
-                        <td>{moneyLabel(item.coutHotel)}{item.nbreNuits ? <div className="text-muted">{item.nbreNuits} nuit{item.nbreNuits > 1 ? 's' : ''}</div> : null}</td>
-                        <td>{moneyLabel(item.visaVolant + item.lettreLegaliser + item.goPass + item.transfert + item.appartement + item.autresCharges)}</td>
-                        <td><strong>{moneyLabel(item.coutTotal)}</strong></td>
-                        <td className="charroi-actions-cell">
-                          <CardActionMenu items={menuItems(item)} ariaLabel={`Actions — ${item.numero}`} />
-                        </td>
+              <>
+                {canDelete && selectedIds.size > 0 && (
+                  <ProtocolTableBulkBar
+                    count={filtered.filter((item) => selectedIds.has(item.id)).length}
+                    busy={busy}
+                    progress={bulkProgress}
+                    onDelete={() => void removeSelected(filtered)}
+                  />
+                )}
+                <div className="table-wrap charroi-table-wrap">
+                  <table className="data-table charroi-table protocol-voyage-table">
+                    <thead>
+                      <tr>
+                        {canDelete && (
+                          <th className="charroi-voyage-select-col">
+                            <SelectAllCheckbox
+                              checked={filtered.length > 0 && filtered.every((item) => selectedIds.has(item.id))}
+                              indeterminate={
+                                selectedIds.size > 0
+                                && !filtered.every((item) => selectedIds.has(item.id))
+                                && filtered.some((item) => selectedIds.has(item.id))
+                              }
+                              label="Sélectionner tous les voyages affichés"
+                              onChange={() => toggleAllSelected(filtered)}
+                            />
+                          </th>
+                        )}
+                        <th>Date</th>
+                        <th>Voyageur</th>
+                        <th>Département</th>
+                        <th>Centre de coût</th>
+                        <th>Destination</th>
+                        <th>Billets</th>
+                        <th>Hôtel</th>
+                        <th>Autres</th>
+                        <th>Total</th>
+                        <th />
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {filtered.map((item) => (
+                        <tr
+                          key={item.id}
+                          className={selectedIds.has(item.id) ? 'is-selected' : undefined}
+                          title="Clic droit pour les actions"
+                          onContextMenu={(event) => {
+                            event.preventDefault();
+                            if (menuItems(item).length === 0) return;
+                            setContextMenu({ x: event.clientX, y: event.clientY, item });
+                          }}
+                        >
+                          {canDelete && (
+                            <td className="charroi-voyage-select-col" onClick={(event) => event.stopPropagation()}>
+                              <input
+                                type="checkbox"
+                                checked={selectedIds.has(item.id)}
+                                aria-label={`Sélectionner ${item.numero}`}
+                                onChange={() => toggleSelected(item.id)}
+                              />
+                            </td>
+                          )}
+                          <td>{formatDate(item.date)}</td>
+                          <td><strong>{item.voyageur}</strong></td>
+                          <td>{orgLookup.departementOf(item) || '—'}</td>
+                          <td>{orgLookup.centreCoutOf(item) || '—'}</td>
+                          <td>{item.destination}</td>
+                          <td>{moneyLabel(item.ticketAvion)}</td>
+                          <td>{moneyLabel(item.coutHotel)}{item.nbreNuits ? <div className="text-muted">{item.nbreNuits} nuit{item.nbreNuits > 1 ? 's' : ''}</div> : null}</td>
+                          <td>{moneyLabel(item.visaVolant + item.lettreLegaliser + item.goPass + item.transfert + item.appartement + item.autresCharges)}</td>
+                          <td><strong>{moneyLabel(item.coutTotal)}</strong></td>
+                          <td className="charroi-actions-cell">
+                            <CardActionMenu items={menuItems(item)} ariaLabel={`Actions — ${item.numero}`} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </>
         )}
@@ -917,9 +1016,9 @@ export default function ProtocolVoyagesPage() {
                           voyageScope: parseProtocolVoyageScope(event.target.value, form.destination),
                         })}
                       >
-                        <option value="national">Voyage national</option>
-                        <option value="international">Voyage international</option>
-                        <option value="interregional">Voyage interrégional</option>
+                        {PROTOCOL_VOYAGE_SCOPE_OPTIONS.map((option) => (
+                          <option key={option.id} value={option.id}>{option.label}</option>
+                        ))}
                       </select>
                     </div>
                     <div className="form-group">

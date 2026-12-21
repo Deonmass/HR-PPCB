@@ -4,6 +4,7 @@ import JSZip from 'jszip';
 import * as XLSX from 'xlsx-js-style';
 import {
   PROTOCOL_VOYAGE_COST_NATURES,
+  PROTOCOL_VOYAGE_SCOPE_OPTIONS,
   buildProtocolVoyageOrgLookup,
   protocolVoyageScopeLabel,
   type ProtocolVoyageCout,
@@ -122,8 +123,20 @@ function numberCell(value: number, style: object, format: string): ExportCell {
   return { v: value, t: 'n', z: format, s: style };
 }
 
-function formulaCell(formula: string, style: object, format?: string): ExportCell {
-  return format ? { f: formula, t: 'n', z: format, s: style } : { f: formula, s: style };
+function formulaCell(
+  formula: string,
+  style: object,
+  format?: string,
+  cached?: string | number,
+): ExportCell {
+  const numeric = format != null && typeof cached !== 'string';
+  return {
+    f: formula,
+    ...(cached !== undefined ? { v: cached } : {}),
+    t: numeric ? 'n' : typeof cached === 'string' ? 's' : format ? 'n' : undefined,
+    ...(format ? { z: format } : {}),
+    s: style,
+  };
 }
 
 function colLetter(index: number): string {
@@ -314,14 +327,24 @@ function buildVoyagesSheet(
       numberCell(item.transfert, styleAt(9), '#,##0.00'),
       numberCell(item.hotelNuit, styleAt(10), '#,##0.00'),
       numberCell(item.nbreNuits, styleAt(11), '#,##0'),
-      formulaCell(`K${excelRow}*L${excelRow}`, styleAt(12), '#,##0.00'),
+      formulaCell(`K${excelRow}*L${excelRow}`, styleAt(12), '#,##0.00', item.coutHotel),
       textCell(item.categorieHotel, styleAt(13)),
       numberCell(item.appartement, styleAt(14), '#,##0.00'),
       numberCell(item.autresCharges, styleAt(15), '#,##0.00'),
-      formulaCell(`F${excelRow}+G${excelRow}+H${excelRow}+I${excelRow}+J${excelRow}+M${excelRow}+O${excelRow}+P${excelRow}`, styleAt(16), '#,##0.00'),
+      formulaCell(
+        `F${excelRow}+G${excelRow}+H${excelRow}+I${excelRow}+J${excelRow}+M${excelRow}+O${excelRow}+P${excelRow}`,
+        styleAt(16),
+        '#,##0.00',
+        item.coutTotal,
+      ),
       textCell(departmentOf(item).trim(), styleAt(17)),
       textCell(centreCoutOf(item).trim(), styleAt(18)),
-      formulaCell(`CHOOSE(MONTH(B${excelRow}),${MONTH_FORMULA_LIST})`, styleAt(19)),
+      formulaCell(
+        `CHOOSE(MONTH(B${excelRow}),${MONTH_FORMULA_LIST})`,
+        styleAt(19),
+        undefined,
+        MONTHS[Number(item.date.slice(5, 7)) - 1] ?? '',
+      ),
       textCell(protocolVoyageScopeLabel(item.voyageScope), styleAt(20)),
     ]);
   });
@@ -338,7 +361,18 @@ function buildVoyagesSheet(
   }));
 
   const ws = XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols'] = [12, 12, 32, 14, 36, 14, 14, 18, 12, 14, 14, 10, 14, 18, 14, 16, 16, 22, 16, 14, 16].map((wch) => ({ wch }));
+  PROTOCOL_VOYAGE_SCOPE_OPTIONS.forEach((option, index) => {
+    ws[`AA${index + 1}`] = { t: 's', v: option.label };
+  });
+  const decoded = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+  decoded.e.c = Math.max(decoded.e.c, 26);
+  decoded.e.r = Math.max(decoded.e.r, PROTOCOL_VOYAGE_SCOPE_OPTIONS.length - 1, rows.length - 1);
+  ws['!ref'] = XLSX.utils.encode_range(decoded);
+  const cols: { wch: number; hidden?: boolean }[] = [12, 12, 32, 14, 36, 14, 14, 18, 12, 14, 14, 10, 14, 18, 14, 16, 16, 22, 16, 14, 16]
+    .map((wch) => ({ wch }));
+  while (cols.length < 26) cols.push({ wch: 3 });
+  cols[26] = { hidden: true, wch: 16 };
+  ws['!cols'] = cols;
   ws['!rows'] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 30 }];
   ws['!merges'] = [
     { s: { r: 0, c: 0 }, e: { r: 0, c: VOYAGE_LAST_COL } },
@@ -659,21 +693,77 @@ function drawingXml(fromRow: number, toRow: number): string {
 </xdr:wsDr>`;
 }
 
-async function attachSummaryChart(buffer: Buffer, chart: SummaryChartSpec): Promise<Buffer> {
+function injectDataValidations(sheetXml: string, validationsXml: string): string {
+  if (sheetXml.includes('<dataValidations')) {
+    return sheetXml.replace('</dataValidations>', `${validationsXml.replace(/^<dataValidations[^>]*>/, '').replace(/<\/dataValidations>$/, '')}</dataValidations>`);
+  }
+  if (sheetXml.includes('</autoFilter>')) {
+    return sheetXml.replace('</autoFilter>', `</autoFilter>${validationsXml}`);
+  }
+  if (sheetXml.includes('<ignoredErrors')) {
+    return sheetXml.replace('<ignoredErrors', `${validationsXml}<ignoredErrors`);
+  }
+  return sheetXml.replace('</worksheet>', `${validationsXml}</worksheet>`);
+}
+
+async function sheetPathForName(
+  zip: JSZip,
+  workbookXml: string,
+  relsXml: string,
+  name: string,
+): Promise<string | null> {
+  const sheetMatch = new RegExp(`<sheet[^>]*name="${name}"[^>]*r:id="([^"]+)"`).exec(workbookXml);
+  const relMatch = sheetMatch
+    ? new RegExp(`Id="${sheetMatch[1]}"[^>]*Target="([^"]+)"`).exec(relsXml)
+    : null;
+  const target = relMatch?.[1];
+  if (!target) return null;
+  const sheetPath = target.startsWith('/') ? target.slice(1) : `xl/${target.replace(/^\//, '')}`;
+  const normalizedSheetPath = sheetPath.replace(/^xl\/xl\//, 'xl/');
+  return zip.file(normalizedSheetPath) ? normalizedSheetPath : null;
+}
+
+async function enhanceProtocolVoyageWorkbook(
+  buffer: Buffer,
+  extras: { chart: SummaryChartSpec | null; voyageScopeSqref: string },
+): Promise<Buffer> {
   const zip = await JSZip.loadAsync(buffer);
   const workbookXml = await zip.file('xl/workbook.xml')?.async('string');
   const relsXml = await zip.file('xl/_rels/workbook.xml.rels')?.async('string');
   if (!workbookXml || !relsXml) return buffer;
+
+  const voyagePath = await sheetPathForName(zip, workbookXml, relsXml, 'Voyages');
+  if (voyagePath) {
+    const voyageFile = zip.file(voyagePath);
+    if (voyageFile) {
+      const voyageXml = await voyageFile.async('string');
+      const validation = `<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" showDropDown="0" sqref="${extras.voyageScopeSqref}"><formula1>'Voyages'!$AA$1:$AA$${PROTOCOL_VOYAGE_SCOPE_OPTIONS.length}</formula1></dataValidation></dataValidations>`;
+      zip.file(voyagePath, injectDataValidations(voyageXml, validation));
+    }
+  }
+
+  let workbook = workbookXml;
+  if (!workbook.includes('fullCalcOnLoad')) {
+    workbook = workbook.includes('<calcPr')
+      ? workbook.replace('<calcPr', '<calcPr fullCalcOnLoad="1"')
+      : workbook.replace('</workbook>', '<calcPr calcMode="auto" fullCalcOnLoad="1"/></workbook>');
+    zip.file('xl/workbook.xml', workbook);
+  }
+
+  if (!extras.chart) {
+    return zip.generateAsync({ type: 'nodebuffer' });
+  }
+  const chart = extras.chart;
   const sheetMatch = /<sheet[^>]*name="Synthèse"[^>]*r:id="([^"]+)"/.exec(workbookXml);
   const relMatch = sheetMatch
     ? new RegExp(`Id="${sheetMatch[1]}"[^>]*Target="([^"]+)"`).exec(relsXml)
     : null;
   const target = relMatch?.[1];
-  if (!target) return buffer;
+  if (!target) return zip.generateAsync({ type: 'nodebuffer' });
   const sheetPath = target.startsWith('/') ? target.slice(1) : `xl/${target.replace(/^\//, '')}`;
   const normalizedSheetPath = sheetPath.replace(/^xl\/xl\//, 'xl/');
   const sheetFile = zip.file(normalizedSheetPath);
-  if (!sheetFile) return buffer;
+  if (!sheetFile) return zip.generateAsync({ type: 'nodebuffer' });
   let sheetXml = await sheetFile.async('string');
   const validation = `<dataValidations count="1"><dataValidation type="list" allowBlank="0" showErrorMessage="1" showDropDown="0" sqref="${chart.filterCell}"><formula1>${chart.listRange}</formula1></dataValidation></dataValidations>`;
   const drawing = '<drawing r:id="rIdChart1"/>';
@@ -709,13 +799,6 @@ async function attachSummaryChart(buffer: Buffer, chart: SummaryChartSpec): Prom
     );
   }
   zip.file(contentPath, content);
-  let workbook = workbookXml;
-  if (!workbook.includes('fullCalcOnLoad')) {
-    workbook = workbook.includes('<calcPr')
-      ? workbook.replace('<calcPr', '<calcPr fullCalcOnLoad="1"')
-      : workbook.replace('</workbook>', '<calcPr calcMode="auto" fullCalcOnLoad="1"/></workbook>');
-    zip.file('xl/workbook.xml', workbook);
-  }
   return zip.generateAsync({ type: 'nodebuffer' });
 }
 
@@ -732,14 +815,43 @@ const FREQUENCY_HEADERS = [
   'Soldes',
 ] as const;
 
-function buildFrequencySheet(rows: ProtocolVoyageFrequencyExportRow[]): XLSX.WorkSheet {
+const INTERREGIONAL_LABEL = protocolVoyageScopeLabel('interregional');
+
+function frequencyUtiliseFormula(
+  excelRow: number,
+  row: ProtocolVoyageFrequencyExportRow,
+  source: VoyageSource,
+): string {
+  if (source.lastRow < source.firstRow) return '0';
+  const first = source.firstRow;
+  const last = source.lastRow;
+  const typeRange = `Voyages!$U$${first}:$U$${last}`;
+  const exclude = `"<>${INTERREGIONAL_LABEL}"`;
+  if (row.dependantNom.trim()) {
+    return `COUNTIFS(Voyages!$C$${first}:$C$${last},F${excelRow},${typeRange},${exclude})`;
+  }
+  if (row.matricule.trim()) {
+    return `COUNTIFS(Voyages!$D$${first}:$D$${last},C${excelRow},${typeRange},${exclude})`;
+  }
+  return `COUNTIFS(Voyages!$C$${first}:$C$${last},E${excelRow},${typeRange},${exclude})`;
+}
+
+function buildFrequencySheet(
+  rows: ProtocolVoyageFrequencyExportRow[],
+  source: VoyageSource,
+): XLSX.WorkSheet {
   const headerRow = FREQUENCY_HEADERS.map((label) => textCell(label, HEADER_STYLE));
   const aoa: ExportCell[][] = [
     [textCell('Fréquence billets', TITLE_STYLE)],
-    [textCell('Quota annuel et voyages Protocol effectués (utilisé / soldes)', SUBTITLE_STYLE)],
+    [textCell(
+      'Quota annuel : Utilisé = COUNTIFS sur Voyages (hors interrégional) · Soldes = Total − Utilisé',
+      SUBTITLE_STYLE,
+    )],
     headerRow,
   ];
+  const firstDataRow = 4;
   rows.forEach((row, index) => {
+    const excelRow = firstDataRow + index;
     const zebra = index % 2 === 1;
     const styleAt = (column: number) => bodyStyle(column, zebra);
     aoa.push([
@@ -751,8 +863,8 @@ function buildFrequencySheet(rows: ProtocolVoyageFrequencyExportRow[]): XLSX.Wor
       textCell(row.dependantNom, styleAt(5)),
       textCell(row.destination, styleAt(6)),
       numberCell(row.totalBillets, styleAt(7), '0'),
-      numberCell(row.utilise, styleAt(8), '0'),
-      numberCell(row.soldes, styleAt(9), '0'),
+      formulaCell(frequencyUtiliseFormula(excelRow, row, source), styleAt(8), '0', row.utilise),
+      formulaCell(`H${excelRow}-I${excelRow}`, styleAt(9), '0', row.soldes),
     ]);
   });
   const ws = XLSX.utils.aoa_to_sheet(aoa);
@@ -786,10 +898,11 @@ export async function buildProtocolVoyageExportBuffer(
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, source.sheet, 'Voyages');
   XLSX.utils.book_append_sheet(wb, summary.sheet, 'Synthèse');
-  if (options?.frequencyRows?.length) {
-    XLSX.utils.book_append_sheet(wb, buildFrequencySheet(options.frequencyRows), 'Fréquence');
-  }
+  XLSX.utils.book_append_sheet(wb, buildFrequencySheet(options?.frequencyRows ?? [], source), 'Fréquence');
   const buffer = XLSX.write(wb, { bookType: 'xlsx', type: 'buffer' }) as Buffer;
-  if (!summary.chart) return buffer;
-  return attachSummaryChart(buffer, summary.chart);
+  const scopeTo = Math.max(source.lastRow, source.firstRow + 40);
+  return enhanceProtocolVoyageWorkbook(buffer, {
+    chart: summary.chart,
+    voyageScopeSqref: `U${source.firstRow}:U${scopeTo}`,
+  });
 }

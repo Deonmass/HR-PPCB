@@ -85,10 +85,15 @@ export function parseProtocolVoyageScope(value: unknown, destination = ''): Prot
   return 'national';
 }
 
+export const PROTOCOL_VOYAGE_SCOPE_OPTIONS: Array<{ id: ProtocolVoyageScope; label: string }> = [
+  { id: 'national', label: 'National' },
+  { id: 'international', label: 'International' },
+  { id: 'interregional', label: 'Interrégional' },
+];
+
 export function protocolVoyageScopeLabel(scope: ProtocolVoyageScope | undefined): string {
-  if (scope === 'international') return 'International';
-  if (scope === 'interregional') return 'Interrégional';
-  return 'National';
+  return PROTOCOL_VOYAGE_SCOPE_OPTIONS.find((item) => item.id === scope)?.label
+    ?? PROTOCOL_VOYAGE_SCOPE_OPTIONS[0].label;
 }
 
 export function voyageCountsTowardFrequency(

@@ -7,6 +7,7 @@ import DashboardListModal, {
   type DashboardListRow,
 } from '@/components/DashboardListModal';
 import TravelFrequencyModal from '@/components/travel/TravelFrequencyModal';
+import ProtocolTableBulkBar, { SelectAllCheckbox } from '@/components/protocol/ProtocolTableBulkBar';
 import type { ProtocolVoyageCout } from '@/lib/protocol-voyage-types';
 import {
   frequencyTableDisplay,
@@ -65,6 +66,9 @@ export default function ProtocolFrequencyPanel({
   const [search, setSearch] = useState('');
   const [importing, setImporting] = useState(false);
   const [deletingTripId, setDeletingTripId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number } | null>(null);
+  const [busy, setBusy] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async (silent = false) => {
@@ -90,6 +94,10 @@ export default function ProtocolFrequencyPanel({
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    setSelectedIds(new Set());
+  }, [year, search]);
 
   const voyageStamp = voyages.map((voyage) => `${voyage.id}:${voyage.coutTotal}:${voyage.voyageur}`).join('|');
   const skipVoyageReload = useRef(true);
@@ -151,13 +159,23 @@ export default function ProtocolFrequencyPanel({
       body.append('file', file);
       body.append('year', String(year));
       const res = await fetch('/api/protocol/voyages/frequency/import', { method: 'POST', body });
-      const json = await res.json().catch(() => ({})) as { error?: string; imported?: number; skipped?: number };
+      const json = await res.json().catch(() => ({})) as {
+        error?: string;
+        imported?: number;
+        skipped?: number;
+        voyagesImported?: number;
+        voyagesSkipped?: number;
+      };
       if (!res.ok) {
         await showError(json.error || 'Import impossible');
         return;
       }
-      await showSuccess(`Import fréquences : ${json.imported ?? 0} ligne(s), ${json.skipped ?? 0} ignorée(s)`);
+      const voyages = json.voyagesImported || json.voyagesSkipped
+        ? `, voyages ${json.voyagesImported ?? 0} / ignoré ${json.voyagesSkipped ?? 0}`
+        : '';
+      await showSuccess(`Import fréquences : ${json.imported ?? 0} ligne(s), ${json.skipped ?? 0} ignorée(s)${voyages}`);
       await load();
+      onVoyageChanged();
     } catch {
       await showError('Import impossible');
     } finally {
@@ -186,6 +204,56 @@ export default function ProtocolFrequencyPanel({
       await showError('Suppression impossible');
     }
   };
+
+  function toggleSelected(id: string) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleAllSelected(list: TravelFrequencyComputedRow[]) {
+    setSelectedIds((prev) => {
+      const allOn = list.length > 0 && list.every((item) => prev.has(item.id));
+      return allOn ? new Set() : new Set(list.map((item) => item.id));
+    });
+  }
+
+  async function removeSelected(list: TravelFrequencyComputedRow[]) {
+    const chosen = list.filter((item) => selectedIds.has(item.id));
+    if (!chosen.length || busy) return;
+    const confirmed = await confirmDelete(
+      `Supprimer ${chosen.length} fréquence(s) ?`,
+      chosen.slice(0, 6).map((item) => item.nom).join(', ')
+        + (chosen.length > 6 ? ` et ${chosen.length - 6} autre(s)` : ''),
+    );
+    if (!confirmed) return;
+    setBusy(true);
+    setBulkProgress({ current: 0, total: chosen.length });
+    try {
+      const params = new URLSearchParams();
+      for (const row of chosen) params.append('id', row.id);
+      const res = await fetch(`/api/protocol/voyages/frequency?${params}`, { method: 'DELETE' });
+      setBulkProgress({ current: chosen.length, total: chosen.length });
+      if (!res.ok) {
+        const json = await res.json().catch(() => ({})) as { error?: string };
+        await showError(json.error || 'Suppression impossible');
+        await load();
+        return;
+      }
+      setSelectedIds(new Set());
+      await showSuccess(`${chosen.length} fréquence(s) supprimée(s)`);
+      await load();
+    } catch {
+      await showError('Suppression impossible');
+      await load();
+    } finally {
+      setBusy(false);
+      setBulkProgress(null);
+    }
+  }
 
   const handleDeleteTrip = async (trip: TravelFrequencyTrip) => {
     const voyage = voyageById.get(trip.id);
@@ -270,7 +338,7 @@ export default function ProtocolFrequencyPanel({
               type="button"
               className="btn btn-sm btn-with-icon"
               disabled={importing}
-              title="Importer un Excel au format de l’onglet Fréquence"
+              title="Importer un Excel au format de l’export (fréquences et voyages)"
               onClick={() => importRef.current?.click()}
             >
               {importing ? <span className="btn-spinner" aria-hidden="true" /> : (
@@ -338,10 +406,33 @@ export default function ProtocolFrequencyPanel({
       ) : visibleRows.length === 0 ? (
         <p className="empty-state">Aucun résultat pour « {search} ».</p>
       ) : (
+        <>
+        {canDelete && selectedIds.size > 0 && (
+          <ProtocolTableBulkBar
+            count={visibleRows.filter((row) => selectedIds.has(row.id)).length}
+            busy={busy}
+            progress={bulkProgress}
+            onDelete={() => void removeSelected(visibleRows)}
+          />
+        )}
         <div className="table-wrap charroi-table-wrap protocol-voyage-frequency-table">
           <table className="data-table charroi-table protocol-voyage-table travel-frequency-table">
             <thead>
               <tr>
+                {canDelete && (
+                  <th className="charroi-voyage-select-col">
+                    <SelectAllCheckbox
+                      checked={visibleRows.length > 0 && visibleRows.every((row) => selectedIds.has(row.id))}
+                      indeterminate={
+                        selectedIds.size > 0
+                        && !visibleRows.every((row) => selectedIds.has(row.id))
+                        && visibleRows.some((row) => selectedIds.has(row.id))
+                      }
+                      label="Sélectionner toutes les fréquences affichées"
+                      onChange={() => toggleAllSelected(visibleRows)}
+                    />
+                  </th>
+                )}
                 <th>Sr</th>
                 <th>Matricule</th>
                 <th>Cost Center</th>
@@ -364,8 +455,19 @@ export default function ProtocolFrequencyPanel({
                     className={[
                       row.kind === 'dependant' ? 'is-dependant-row' : '',
                       exhausted ? 'is-quota-exhausted' : '',
+                      selectedIds.has(row.id) ? 'is-selected' : '',
                     ].filter(Boolean).join(' ') || undefined}
                   >
+                    {canDelete && (
+                      <td className="charroi-voyage-select-col">
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.has(row.id)}
+                          aria-label={`Sélectionner ${row.nom}`}
+                          onChange={() => toggleSelected(row.id)}
+                        />
+                      </td>
+                    )}
                     <td>{index + 1}</td>
                     <td>{display.matricule || 'N/A'}</td>
                     <td>{display.costCenter || 'N/A'}</td>
@@ -411,6 +513,7 @@ export default function ProtocolFrequencyPanel({
             </tbody>
           </table>
         </div>
+        </>
       )}
       <TravelFrequencyModal
         open={modalOpen}

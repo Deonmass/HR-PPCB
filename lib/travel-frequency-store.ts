@@ -30,6 +30,16 @@ import { readEmployees } from './employees-json-store';
 
 interface TravelFrequencyStoreData {
   rows: TravelFrequencyRow[];
+  /** Présent après une suppression volontaire de toutes les lignes — ne pas réinjecter le seed. */
+  cleared?: boolean;
+}
+
+let frequencyLock: Promise<unknown> = Promise.resolve();
+
+function withFrequencyLock<T>(fn: () => Promise<T>): Promise<T> {
+  const run = frequencyLock.then(fn, fn);
+  frequencyLock = run.then(() => undefined, () => undefined);
+  return run;
 }
 
 function resolveStorePath(): string {
@@ -88,7 +98,7 @@ async function readJsonFile(): Promise<TravelFrequencyStoreData> {
         .map((row) => normalizeRow(row, 2026))
         .filter((row): row is TravelFrequencyRow => row !== null)
       : [];
-    return { rows };
+    return { rows, cleared: parsed.cleared === true };
   } catch (err) {
     const code = (err as NodeJS.ErrnoException)?.code;
     if (code === 'ENOENT') return { rows: [...TRAVEL_FREQUENCY_SEED_2026] };
@@ -98,7 +108,11 @@ async function readJsonFile(): Promise<TravelFrequencyStoreData> {
 
 async function writeJsonFile(data: TravelFrequencyStoreData): Promise<void> {
   const storePath = resolveStorePath();
-  const payload: TravelFrequencyStoreData = { rows: compactFrequencyRows(data.rows) };
+  const rows = compactFrequencyRows(data.rows);
+  const payload: TravelFrequencyStoreData = {
+    rows,
+    ...(rows.length === 0 ? { cleared: true } : {}),
+  };
   await fsPromises.mkdir(path.dirname(storePath), { recursive: true });
   await fsPromises.writeFile(storePath, JSON.stringify(payload, null, 2), 'utf8');
   await persistDurableFile(DURABLE_TRAVEL_FREQUENCY_KEY, storePath);
@@ -114,6 +128,7 @@ async function ensureSeeded(): Promise<TravelFrequencyStoreData> {
   }
   const data = await readJsonFile();
   if (data.rows.length === 0) {
+    if (data.cleared) return { rows: [] };
     const seeded = { rows: [...TRAVEL_FREQUENCY_SEED_2026] };
     await writeJsonFile(seeded);
     return seeded;
@@ -231,11 +246,21 @@ export async function updateTravelFrequencyRow(
   return enrichFrequencyRow(kept, trips, saved, aliases);
 }
 
-export async function deleteTravelFrequencyRow(id: string): Promise<void> {
-  const store = await ensureSeeded();
-  const next = store.rows.filter((row) => row.id !== id && row.parentId !== id);
-  if (next.length === store.rows.length) throw new Error('Ligne de fréquence introuvable');
-  await writeJsonFile({ rows: next });
+export async function deleteTravelFrequencyRow(id: string): Promise<boolean> {
+  return (await deleteTravelFrequencyRows([id])) > 0;
+}
+
+export async function deleteTravelFrequencyRows(ids: string[]): Promise<number> {
+  return withFrequencyLock(async () => {
+    const requested = new Set(ids.map((id) => id.trim()).filter(Boolean));
+    if (!requested.size) return 0;
+    const store = await ensureSeeded();
+    const next = store.rows.filter((row) => !requested.has(row.id) && !requested.has(row.parentId || ''));
+    const removed = store.rows.length - next.length;
+    if (removed === 0) return 0;
+    await writeJsonFile({ rows: next });
+    return removed;
+  });
 }
 
 export async function importTravelFrequencyRows(
