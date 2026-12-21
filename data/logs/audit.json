@@ -1,6 +1,244 @@
 {
   "entries": [
     {
+      "id": "log-002631",
+      "at": "2026-12-21T08:18:40.830Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "travel.etablir",
+      "moduleLabel": "Cash request",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "travel.cash-request",
+      "entityId": "cr-1797841117218",
+      "summary": "Génération documents voyage PPCB-DOC-HR-KN 270/12/2026",
+      "details": "Documents générés (SSE) pour KAHASHA MBASHA PATRICK (PPCB-DOC-HR-KN 270/12/2026)",
+      "after": {
+        "id": "cr-1797841117218",
+        "type": "cash-request",
+        "createdAt": "2026-12-21T08:18:37.218Z",
+        "missionRef": "PPCB-DOC-HR-KN 270/12/2026",
+        "employeeMatricule": "70000256",
+        "employeeName": "KAHASHA MBASHA PATRICK",
+        "employeeDepartment": "MD Office",
+        "costCenter": "KC9211",
+        "requestorLine": "KAHASHA MBASHA PATRICK (70000256)        Department : MD Office        Coast center : KC9211",
+        "objet": "Meetings",
+        "requestDate": "2026-12-21",
+        "travel": {
+          "position": "Managing Director",
+          "department": "MD Office",
+          "tripPurpose": "Meetings",
+          "costCenter": "KC9211",
+          "documentDate": "2026-12-21",
+          "departureDate": "2026-12-21",
+          "departurePlace": "",
+          "destinationPlace": "Zamba",
+          "returnDate": "2026-12-24",
+          "peopleCount": 2,
+          "companyName": "PPC Barnet Manufacturing SA",
+          "departmentToWorkWith": "",
+          "contactPerson": "",
+          "transportMeans": "road",
+          "transportMeansOther": "",
+          "paymentOrderSignatory": "EWULI SUKA Carine",
+          "budgetLines": [
+            {
+              "label": "N/A",
+              "amount": 0
+            }
+          ],
+          "budgetPeople": [
+            {
+              "name": "KAHASHA MBASHA PATRICK",
+              "matricule": "70000256",
+              "allowanceCategory": "directors",
+              "budgetLines": [
+                {
+                  "label": "Accommodation ( Required)",
+                  "amount": 200
+                },
+                {
+                  "label": "Food allowance",
+                  "amount": 100
+                },
+                {
+                  "label": "Trip allowance",
+                  "amount": 100
+                },
+                {
+                  "label": "Transport (if required)",
+                  "amount": 10
+                },
+                {
+                  "label": "Airport Tax ( If required)",
+                  "amount": 0
+                },
+                {
+                  "label": "Toll ( if required)",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "name": "KILENDA BANGI ALI",
+              "matricule": "70000176",
+              "allowanceCategory": "others",
+              "budgetLines": [
+                {
+                  "label": "Accommodation ( Required)",
+                  "amount": 100
+                },
+                {
+                  "label": "Food allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Trip allowance",
+                  "amount": 50
+                },
+                {
+                  "label": "Transport (if required)",
+                  "amount": 10
+                },
+                {
+                  "label": "Airport Tax ( If required)",
+                  "amount": 0
+                },
+                {
+                  "label": "Toll ( if required)",
+                  "amount": 0
+                }
+              ]
+            }
+          ],
+          "isInternationalTravel": false,
+          "missionSite": "kinshasa",
+          "missionCategory": "",
+          "missionType": "",
+          "missionObservation": "",
+          "documentLanguage": "fr",
+          "missionOrderKind": "collectif",
+          "missionPeople": [
+            {
+              "name": "KAHASHA MBASHA PATRICK",
+              "matricule": "70000256",
+              "position": "Directeur général",
+              "allowanceCategory": "directors"
+            },
+            {
+              "name": "KILENDA BANGI ALI",
+              "matricule": "70000176",
+              "position": "Chauffeur",
+              "allowanceCategory": "others"
+            }
+          ]
+        },
+        "lines": [
+          {
+            "ref": "",
+            "description": "KAHASHA MBASHA PATRICK",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "1",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 800
+          },
+          {
+            "ref": "2",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 400
+          },
+          {
+            "ref": "3",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 400
+          },
+          {
+            "ref": "4",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 40
+          },
+          {
+            "ref": "5",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "6",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "",
+            "description": "KILENDA BANGI ALI",
+            "currency": "",
+            "amount": 0,
+            "separator": true
+          },
+          {
+            "ref": "7",
+            "description": "Accommodation ( Required)",
+            "currency": "USD",
+            "amount": 400
+          },
+          {
+            "ref": "8",
+            "description": "Food allowance",
+            "currency": "USD",
+            "amount": 200
+          },
+          {
+            "ref": "9",
+            "description": "Trip allowance",
+            "currency": "USD",
+            "amount": 200
+          },
+          {
+            "ref": "10",
+            "description": "Transport (if required)",
+            "currency": "USD",
+            "amount": 40
+          },
+          {
+            "ref": "11",
+            "description": "Airport Tax ( If required)",
+            "currency": "USD",
+            "amount": 0
+          },
+          {
+            "ref": "12",
+            "description": "Toll ( if required)",
+            "currency": "USD",
+            "amount": 0
+          }
+        ],
+        "total": 2480,
+        "fileName": "Ordre de mission - KAHASHA MBASHA PATRICK.docx",
+        "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - KAHASHA MBASHA PATRICK.docx",
+        "files": [
+          {
+            "type": "mission-order",
+            "fileName": "Ordre de mission - KAHASHA MBASHA PATRICK.docx",
+            "filePath": "/tmp/hr-rh-app/travel/output/Ordre de mission - KAHASHA MBASHA PATRICK.docx"
+          }
+        ],
+        "saveDirectory": "/tmp/hr-rh-app/travel/output"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002630",
       "at": "2026-12-20T17:43:05.416Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2128731,5 +2128969,5 @@
       }
     }
   ],
-  "nextSeq": 2631
+  "nextSeq": 2632
 }
