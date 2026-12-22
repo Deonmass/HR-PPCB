@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002636",
+      "at": "2026-12-22T09:50:56.295Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion admin",
+      "details": "Connexion de Administrateur (admin)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002635",
       "at": "2026-12-22T08:58:18.489Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2129056,5 +2129071,5 @@
       }
     }
   ],
-  "nextSeq": 2636
+  "nextSeq": 2637
 }
