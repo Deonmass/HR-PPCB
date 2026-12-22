@@ -1,6 +1,61 @@
 {
   "entries": [
     {
+      "id": "log-002639",
+      "at": "2026-12-22T13:31:40.009Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "facture.suivi",
+      "entityId": "fac-2198",
+      "summary": "Modification facture Facture n 012B/2025",
+      "details": "Modification facture Facture n 012B/2025",
+      "before": {
+        "id": "fac-2198",
+        "date": "22/12/2026",
+        "societe": "Vivi Palace",
+        "facture": "Facture n 012B/2025",
+        "montant": 9,
+        "echeance": "",
+        "pr": "11215593",
+        "datePr": "",
+        "po": "",
+        "datePo": "",
+        "grn": "",
+        "dateGrn": "",
+        "payment": "",
+        "datePym": "",
+        "commentaire": "Au PR — en attente du PO.",
+        "statut": "unpaid",
+        "statutLabel": "unpaid"
+      },
+      "after": {
+        "id": "fac-2198",
+        "date": "08/03/2025",
+        "societe": "Vivi Palace",
+        "facture": "Facture n 012B/2025",
+        "montant": 9,
+        "echeance": "",
+        "pr": "11215593",
+        "datePr": "",
+        "po": "",
+        "datePo": "",
+        "grn": "",
+        "dateGrn": "",
+        "payment": "",
+        "datePym": "",
+        "commentaire": "Au PR — en attente du PO.",
+        "statut": "unpaid",
+        "statutLabel": "unpaid"
+      },
+      "undoable": true,
+      "undone": false
+    },
+    {
       "id": "log-002638",
       "at": "2026-12-22T13:25:48.329Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2129143,5 +2129198,5 @@
       }
     }
   ],
-  "nextSeq": 2639
+  "nextSeq": 2640
 }
