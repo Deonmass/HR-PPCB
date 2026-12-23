@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002647",
+      "at": "2026-12-23T07:42:21.040Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxztrk35-eiqi1s",
+      "summary": "Cas santé — TULOMBA BALELE OVIE · SYNDROME DYSPEPTIQUE",
+      "details": "Cas santé — TULOMBA BALELE OVIE · SYNDROME DYSPEPTIQUE",
+      "after": {
+        "id": "sante-mxztrk35-eiqi1s",
+        "date": "2026-12-23",
+        "nom": "TULOMBA",
+        "postnom": "BALELE OVIE",
+        "sexe": "M",
+        "age": 34,
+        "typeMalade": "AGENT",
+        "pathologie": "SYNDROME DYSPEPTIQUE",
+        "traitement": "ANTI ACIDE SIROP",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000088",
+        "employeeNom": "TULOMBA BALELE OVIE",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-23T07:42:17.969Z",
+        "updatedAt": "2026-12-23T07:42:17.969Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002646",
       "at": "2026-12-23T07:38:49.323Z",
       "userId": "admin",
@@ -2129378,5 +2129420,5 @@
       }
     }
   ],
-  "nextSeq": 2647
+  "nextSeq": 2648
 }
