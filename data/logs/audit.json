@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002654",
+      "at": "2026-12-23T13:04:43.877Z",
+      "userId": "Marie.Yowali",
+      "userName": "Marie Yowali",
+      "userEmail": "Marie.Yowali@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion Marie.Yowali@ppcdrc.cd",
+      "details": "Connexion de Marie Yowali (Marie.Yowali@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002653",
       "at": "2026-12-23T13:04:22.413Z",
       "userId": "Marie.Yowali",
@@ -2129618,5 +2129633,5 @@
       }
     }
   ],
-  "nextSeq": 2654
+  "nextSeq": 2655
 }
