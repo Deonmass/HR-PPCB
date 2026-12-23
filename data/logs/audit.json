@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002649",
+      "at": "2026-12-23T07:46:06.239Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxztwdia-enuqh5",
+      "summary": "Cas santé — NSAKALA KUNIEKI GAYLOR · PALUDISME SIMPLE",
+      "details": "Cas santé — NSAKALA KUNIEKI GAYLOR · PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-mxztwdia-enuqh5",
+        "date": "2026-12-20",
+        "nom": "NSAKALA",
+        "postnom": "KUNIEKI GAYLOR",
+        "sexe": "M",
+        "age": 43,
+        "typeMalade": "AGENT",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000056",
+        "employeeNom": "NSAKALA KUNIEKI GAYLOR",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-23T07:46:02.722Z",
+        "updatedAt": "2026-12-23T07:46:02.722Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002648",
       "at": "2026-12-23T07:44:00.824Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129462,5 +2129504,5 @@
       }
     }
   ],
-  "nextSeq": 2649
+  "nextSeq": 2650
 }
