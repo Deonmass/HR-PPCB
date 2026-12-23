@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002646",
+      "at": "2026-12-23T07:38:49.323Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion admin",
+      "details": "Connexion de Administrateur (admin)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002645",
       "at": "2026-12-23T07:16:21.479Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129363,5 +2129378,5 @@
       }
     }
   ],
-  "nextSeq": 2646
+  "nextSeq": 2647
 }
