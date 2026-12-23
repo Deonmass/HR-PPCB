@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002644",
+      "at": "2026-12-23T07:15:26.809Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxzssyed-8txbei",
+      "summary": "Cas santé — TULOMBA BALELE OVIE · ASTHME BRONCHIQUE",
+      "details": "Cas santé — TULOMBA BALELE OVIE · ASTHME BRONCHIQUE",
+      "after": {
+        "id": "sante-mxzssyed-8txbei",
+        "date": "2026-12-23",
+        "nom": "TULOMBA",
+        "postnom": "BALELE OVIE",
+        "sexe": "M",
+        "age": 34,
+        "typeMalade": "AGENT",
+        "pathologie": "ASTHME BRONCHIQUE",
+        "traitement": "SALBUTAMOLE SIROP",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000088",
+        "employeeNom": "TULOMBA BALELE OVIE",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-23T07:15:23.557Z",
+        "updatedAt": "2026-12-23T07:15:23.557Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002643",
       "at": "2026-12-23T07:10:33.909Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129279,5 +2129321,5 @@
       }
     }
   ],
-  "nextSeq": 2644
+  "nextSeq": 2645
 }
