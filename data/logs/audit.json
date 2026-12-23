@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002652",
+      "at": "2026-12-23T10:25:37.314Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxzzlirz-mis9dv",
+      "summary": "Cas santé — NDONGA NGANGULA NOEL · CEPHALEE D'ORIGINE INCONNU",
+      "details": "Cas santé — NDONGA NGANGULA NOEL · CEPHALEE D'ORIGINE INCONNU",
+      "after": {
+        "id": "sante-mxzzlirz-mis9dv",
+        "date": "2026-12-23",
+        "nom": "NDONGA",
+        "postnom": "NGANGULA NOEL",
+        "sexe": "M",
+        "age": 35,
+        "typeMalade": "AGENT",
+        "pathologie": "CEPHALEE D'ORIGINE INCONNU",
+        "traitement": "PARACETAMOLE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000072",
+        "employeeNom": "NDONGA NGANGULA NOEL",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-23T10:25:34.031Z",
+        "updatedAt": "2026-12-23T10:25:34.031Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002651",
       "at": "2026-12-23T10:16:11.723Z",
       "userId": "gd.mwankana@capitalhrsolutions.net",
@@ -2129561,5 +2129603,5 @@
       }
     }
   ],
-  "nextSeq": 2652
+  "nextSeq": 2653
 }
