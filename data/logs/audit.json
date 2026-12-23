@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002645",
+      "at": "2026-12-23T07:16:21.479Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-mxzsu6aq-nfrm10",
+      "summary": "Cas santé — ZIWANUKA KIANGEBENI MITHA · COURBATURE",
+      "details": "Cas santé — ZIWANUKA KIANGEBENI MITHA · COURBATURE",
+      "after": {
+        "id": "sante-mxzsu6aq-nfrm10",
+        "date": "2026-12-23",
+        "nom": "ZIWANUKA",
+        "postnom": "KIANGEBENI MITHA",
+        "sexe": "F",
+        "age": 42,
+        "typeMalade": "AGENT",
+        "pathologie": "COURBATURE",
+        "traitement": "DOLA CR",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000087",
+        "employeeNom": "ZIWANUKA KIANGEBENI MITHA",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-23T07:16:20.450Z",
+        "updatedAt": "2026-12-23T07:16:20.450Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002644",
       "at": "2026-12-23T07:15:26.809Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129321,5 +2129363,5 @@
       }
     }
   ],
-  "nextSeq": 2645
+  "nextSeq": 2646
 }
