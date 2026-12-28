@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002659",
+      "at": "2026-12-28T14:18:31.596Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-my7d4ajx-9quces",
+      "summary": "Cas santé — ADHULE NYADRIA JOEL · SUSPUCION PALUDISME",
+      "details": "Cas santé — ADHULE NYADRIA JOEL · SUSPUCION PALUDISME",
+      "after": {
+        "id": "sante-my7d4ajx-9quces",
+        "date": "2026-12-27",
+        "nom": "ADHULE",
+        "postnom": "NYADRIA JOEL",
+        "sexe": "M",
+        "age": 43,
+        "typeMalade": "AGENT",
+        "pathologie": "SUSPUCION PALUDISME",
+        "traitement": "ANTI PALUDEEN  ET ANTI PYRETIQUE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000112",
+        "employeeNom": "ADHULE NYADRIA JOEL",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-28T14:18:28.077Z",
+        "updatedAt": "2026-12-28T14:18:28.077Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002658",
       "at": "2026-12-28T14:17:28.409Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129747,5 +2129789,5 @@
       }
     }
   ],
-  "nextSeq": 2659
+  "nextSeq": 2660
 }
