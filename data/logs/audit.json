@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002658",
+      "at": "2026-12-28T14:17:28.409Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-my7d2xxd-i8geaz",
+      "summary": "Cas santé — BILANGA LINGOMA Jonas · PALUDISME SIMPLE",
+      "details": "Cas santé — BILANGA LINGOMA Jonas · PALUDISME SIMPLE",
+      "after": {
+        "id": "sante-my7d2xxd-i8geaz",
+        "date": "2026-12-27",
+        "nom": "BILANGA",
+        "postnom": "LINGOMA Jonas",
+        "sexe": "M",
+        "age": 32,
+        "typeMalade": "AGENT",
+        "pathologie": "PALUDISME SIMPLE",
+        "traitement": "ANTI PALUDEEN  ET ANTI PYRETIQUE",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000255",
+        "employeeNom": "BILANGA LINGOMA Jonas",
+        "dependantId": null,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-28T14:17:25.057Z",
+        "updatedAt": "2026-12-28T14:17:25.057Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002657",
       "at": "2026-12-28T14:16:18.158Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129705,5 +2129747,5 @@
       }
     }
   ],
-  "nextSeq": 2658
+  "nextSeq": 2659
 }
