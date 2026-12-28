@@ -1,6 +1,48 @@
 {
   "entries": [
     {
+      "id": "log-002657",
+      "at": "2026-12-28T14:16:18.158Z",
+      "userId": "karine.mvutu@ppcdrc.cd",
+      "userName": "Karine Mvutu",
+      "userEmail": "karine.mvutu@ppcdrc.cd",
+      "module": "sante",
+      "moduleLabel": "Santé",
+      "action": "create",
+      "actionLabel": "Création",
+      "entityType": "sante.visit",
+      "entityId": "sante-my7d1hh9-6awn06",
+      "summary": "Cas santé — NZUZI TOKO · TORTICOLIS",
+      "details": "Cas santé — NZUZI TOKO · TORTICOLIS",
+      "after": {
+        "id": "sante-my7d1hh9-6awn06",
+        "date": "2026-12-26",
+        "nom": "NZUZI",
+        "postnom": "TOKO",
+        "sexe": "F",
+        "age": 36,
+        "typeMalade": "EPOUSE",
+        "pathologie": "TORTICOLIS",
+        "traitement": "RUFENAC",
+        "reference": "NON",
+        "year": 2026,
+        "month": 12,
+        "employeeMatricule": "70000081",
+        "employeeNom": "TANDU NKWALA BERTIN",
+        "dependantId": 466,
+        "commentaire": "",
+        "contractantId": "",
+        "contractantNom": "",
+        "contractantEmployeeId": "",
+        "createdAt": "2026-12-28T14:16:17.085Z",
+        "updatedAt": "2026-12-28T14:16:17.085Z",
+        "createdBy": "karine.mvutu@ppcdrc.cd",
+        "updatedBy": "karine.mvutu@ppcdrc.cd"
+      },
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002656",
       "at": "2026-12-28T14:14:33.622Z",
       "userId": "karine.mvutu@ppcdrc.cd",
@@ -2129663,5 +2129705,5 @@
       }
     }
   ],
-  "nextSeq": 2657
+  "nextSeq": 2658
 }
