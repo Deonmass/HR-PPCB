@@ -40,6 +40,7 @@ interface Props {
   canDelete: boolean;
   onAddAttestation: (row: SickLeaveCompareRow) => void;
   onEditAttestation: (row: SickLeaveCompareRow) => void;
+  onEditRow: (row: SickLeaveCompareRow) => void;
   onDeleteAttestation: (row: SickLeaveCompareRow) => void;
   onPatchRow: (row: SickLeaveCompareRow, patch: { attestationImported?: string; provenance?: string }) => void;
 }
@@ -50,6 +51,7 @@ export default function SickLeaveDataView({
   canDelete,
   onAddAttestation,
   onEditAttestation,
+  onEditRow,
   onDeleteAttestation,
   onPatchRow,
 }: Props) {
@@ -106,12 +108,20 @@ export default function SickLeaveDataView({
   const items: ContextMenuItem[] = menu
     ? [
         ...(canEdit
-          ? [{
-              id: menu.row.attestationId ? 'edit' : 'add',
-              label: menu.row.attestationId ? 'Modifier l’attestation' : 'Saisir l’attestation',
-              icon: 'edit' as const,
-              onClick: () => (menu.row.attestationId ? onEditAttestation(menu.row) : onAddAttestation(menu.row)),
-            }]
+          ? [
+              {
+                id: 'edit-row',
+                label: 'Modifier la ligne',
+                icon: 'edit' as const,
+                onClick: () => onEditRow(menu.row),
+              },
+              {
+                id: menu.row.attestationId ? 'edit' : 'add',
+                label: menu.row.attestationId ? 'Modifier l’attestation' : 'Saisir l’attestation',
+                icon: 'edit' as const,
+                onClick: () => (menu.row.attestationId ? onEditAttestation(menu.row) : onAddAttestation(menu.row)),
+              },
+            ]
           : []),
         ...(menu.row.attestationId && canDelete
           ? [{ id: 'delete', label: 'Supprimer l’attestation', icon: 'delete' as const, danger: true, onClick: () => onDeleteAttestation(menu.row) }]

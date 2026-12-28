@@ -2,6 +2,7 @@ import type {
   SickLeaveAttestation,
   SickLeaveAttestationInput,
   SickLeaveBalance,
+  SickLeaveBalanceInput,
   SickLeaveCompareRow,
   SickLeaveDashboard,
   SickLeaveDeptCount,
@@ -67,6 +68,12 @@ export function normalizeSickProvenance(value: string | null | undefined): strin
 
 export function isSickAttestationYes(value: string | null | undefined): boolean {
   return /^(oui|yes|y|present)$/i.test(String(value ?? '').trim());
+}
+
+export function normalizeSickYesNo(value: string | null | undefined, fallback: 'Oui' | 'Non' = 'Non'): 'Oui' | 'Non' {
+  const raw = String(value ?? '').trim();
+  if (!raw) return fallback;
+  return isSickAttestationYes(raw) ? 'Oui' : 'Non';
 }
 
 function countByDept(rows: SickLeaveCompareRow[]): SickLeaveDeptCount[] {
@@ -200,6 +207,29 @@ export function buildSickLeaveDashboard(
     byDeptApplicationOnly: countByDept(applicationOnly),
     byDeptBoth: countByDept(both),
     byMonth,
+  };
+}
+
+export function emptySickLeaveBalanceInput(): SickLeaveBalanceInput {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const iso = `${year}-${String(month).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  return {
+    matricule: '',
+    nom: '',
+    site: '',
+    department: '',
+    year,
+    month,
+    days: 0,
+    attestationImported: 'Non',
+    observations: '',
+    provenance: '',
+    hospital: '',
+    startDate: iso,
+    endDate: iso,
+    confirmation: 'Non',
   };
 }
 

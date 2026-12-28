@@ -57,6 +57,23 @@ export interface SickLeaveAttestationInput {
   provenance?: string;
 }
 
+export interface SickLeaveBalanceInput {
+  matricule: string;
+  nom: string;
+  site: string;
+  department: string;
+  year: number;
+  month: number;
+  days: number;
+  attestationImported: string;
+  observations: string;
+  provenance: string;
+  hospital: string;
+  startDate: string;
+  endDate: string;
+  confirmation: string;
+}
+
 export interface SickLeaveDeptCount {
   label: string;
   value: number;

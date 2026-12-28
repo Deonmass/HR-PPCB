@@ -2,12 +2,14 @@ import { NextResponse } from 'next/server';
 import { isRealExitRaison } from '@/lib/employee-columns';
 import { readEmployeesBundle } from '@/lib/employees-json-store';
 import { checkAnyPermission } from '@/lib/require-permission';
-import { patchSickLeaveBalance, readSickLeaveStore } from '@/lib/sick-leave-store';
+import { patchSickLeaveBalance, readSickLeaveStore, upsertSickLeaveBalance } from '@/lib/sick-leave-store';
+import type { SickLeaveBalanceInput } from '@/lib/sick-leave-types';
 import {
   buildSickLeaveCompareRows,
   buildSickLeaveDashboard,
   normalizeSickMatricule,
 } from '@/lib/sick-leave-utils';
+import { getAuditActor, withAudit } from '@/lib/with-audit';
 
 const VIEW = [
   { menuId: 'sante.conge-maladie', action: 'view' as const },
@@ -53,6 +55,38 @@ export async function GET() {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Erreur de chargement';
     return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+export async function POST(request: Request) {
+  const denied = await checkAnyPermission([
+    { menuId: 'sante.conge-maladie', action: 'create' },
+    { menuId: 'sante.conge-maladie', action: 'edit' },
+    { menuId: 'sante', action: 'create' },
+    { menuId: 'sante', action: 'edit' },
+  ]);
+  if (denied) return denied;
+  try {
+    const body = (await request.json()) as SickLeaveBalanceInput;
+    const actor = await getAuditActor();
+    const saved = await withAudit(
+      {
+        module: 'sante.conge-maladie',
+        action: 'create',
+        entityType: 'sante.sick-leave.balance',
+        entityId: (result) => (result as { balance?: { id?: string } })?.balance?.id,
+        summary: `Congé maladie — ${body.nom} (${body.matricule}) · ${body.month}/${body.year}`,
+        path: '/api/sante/conge-maladie',
+        method: 'POST',
+        defer: true,
+      },
+      () => upsertSickLeaveBalance(body, actor?.userEmail || actor?.userName),
+    );
+    return NextResponse.json(saved, { status: saved.created ? 201 : 200 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Erreur d’enregistrement';
+    const status = /requis|invalide/i.test(message) ? 400 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
 }
 

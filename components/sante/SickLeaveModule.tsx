@@ -5,6 +5,7 @@ import PermissionGate from '@/components/PermissionGate';
 import RefreshButton from '@/components/RefreshButton';
 import { EmployeeSuggestInput } from '@/components/EmployeePicker';
 import SickLeaveDashboardView from '@/components/sante/SickLeaveDashboardView';
+import SickLeaveDataModal from '@/components/sante/SickLeaveDataModal';
 import SickLeaveDataView from '@/components/sante/SickLeaveDataView';
 import { usePermissions } from '@/contexts/PermissionContext';
 import { SANTE_MONTH_NAMES } from '@/lib/sante-utils';
@@ -12,11 +13,13 @@ import {
   attestationToInput,
   buildSickLeaveDashboard,
   emptySickLeaveAttestationInput,
+  emptySickLeaveBalanceInput,
   SICK_LEAVE_PROVENANCES,
 } from '@/lib/sick-leave-utils';
 import type {
   SickLeaveAttestation,
   SickLeaveAttestationInput,
+  SickLeaveBalanceInput,
   SickLeaveCompareRow,
   SickLeaveDashboard,
 } from '@/lib/sick-leave-types';
@@ -62,6 +65,8 @@ export default function SickLeaveModule({ initialView = 'dashboard' }: Props) {
   const [bucket, setBucket] = useState<SickLeaveCompareRow['bucket'] | 'all'>('all');
   const [q, setQ] = useState('');
   const [form, setForm] = useState<SickLeaveAttestationInput | null>(null);
+  const [dataForm, setDataForm] = useState<SickLeaveBalanceInput | null>(null);
+  const [editingData, setEditingData] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [importYear, setImportYear] = useState(new Date().getFullYear());
   const [view, setView] = useState<'dashboard' | 'donnees'>(initialView);
@@ -169,6 +174,47 @@ export default function SickLeaveModule({ initialView = 'dashboard' }: Props) {
     }
   };
 
+  const saveData = async () => {
+    if (!dataForm) return;
+    if (!dataForm.matricule.trim() || !dataForm.nom.trim()) {
+      await showError('Matricule et nom sont requis');
+      return;
+    }
+    if (!dataForm.year || !dataForm.month) {
+      await showError('Année et mois sont requis');
+      return;
+    }
+    if (!dataForm.startDate) {
+      await showError('La date de début est requise');
+      return;
+    }
+    if (dataForm.endDate && dataForm.endDate < dataForm.startDate) {
+      await showError('La date de fin doit être après la date de début');
+      return;
+    }
+    setSaving(true);
+    try {
+      const res = await fetch('/api/sante/conge-maladie', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dataForm),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        await showError(json?.error || 'Enregistrement impossible');
+        return;
+      }
+      await showSuccess(json?.created ? 'Ligne enregistrée' : 'Ligne mise à jour');
+      setDataForm(null);
+      setEditingData(false);
+      await load(true);
+    } catch {
+      await showError('Erreur d’enregistrement');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const saveAttestation = async () => {
     if (!form) return;
     if (!form.matricule.trim() || !form.nom.trim() || !form.startDate) {
@@ -236,6 +282,32 @@ export default function SickLeaveModule({ initialView = 'dashboard' }: Props) {
     }
   };
 
+  const openDataForm = (row?: SickLeaveCompareRow) => {
+    if (!row) {
+      setEditingData(false);
+      setDataForm(emptySickLeaveBalanceInput());
+      return;
+    }
+    setEditingData(true);
+    setDataForm({
+      ...emptySickLeaveBalanceInput(),
+      matricule: row.matricule,
+      nom: row.nom,
+      site: row.site,
+      department: row.department,
+      year: row.year,
+      month: row.month,
+      days: row.days ?? 0,
+      attestationImported: row.hasAttestation ? 'Oui' : 'Non',
+      observations: row.observations || '',
+      provenance: row.provenance || '',
+      hospital: row.hospital || '',
+      startDate: row.startDate || `${row.year}-${String(row.month).padStart(2, '0')}-01`,
+      endDate: row.endDate || row.startDate || `${row.year}-${String(row.month).padStart(2, '0')}-01`,
+      confirmation: row.confirmation || 'Non',
+    });
+  };
+
   const openFromRow = (row: SickLeaveCompareRow, edit: boolean) => {
     const existing = payload?.attestations.find((item) => item.id === row.attestationId);
     if (edit && existing) {
@@ -281,6 +353,15 @@ export default function SickLeaveModule({ initialView = 'dashboard' }: Props) {
             </p>
           </div>
           <div className="page-header-actions mvt-header-actions sante-header-actions">
+            {canCreate || canEdit ? (
+              <button
+                type="button"
+                className="btn btn-sm sante-btn-add"
+                onClick={() => openDataForm()}
+              >
+                Ajouter
+              </button>
+            ) : null}
             {canImport ? (
               <>
                 <select
@@ -384,10 +465,24 @@ export default function SickLeaveModule({ initialView = 'dashboard' }: Props) {
             canDelete={can('sante.conge-maladie', 'delete') || can('sante', 'delete')}
             onAddAttestation={(row) => openFromRow(row, false)}
             onEditAttestation={(row) => openFromRow(row, true)}
+            onEditRow={(row) => openDataForm(row)}
             onDeleteAttestation={(row) => void removeAttestation(row)}
             onPatchRow={(row, patch) => void patchRow(row, patch)}
           />
         )}
+
+        {dataForm ? (
+          <SickLeaveDataModal
+            title={editingData ? 'Modifier la ligne' : 'Ajouter une ligne'}
+            value={dataForm}
+            employees={employees}
+            years={payload?.years || []}
+            saving={saving}
+            onChange={setDataForm}
+            onClose={() => { setDataForm(null); setEditingData(false); }}
+            onSubmit={() => void saveData()}
+          />
+        ) : null}
 
         {form ? (
           <div className="modal-overlay" onClick={() => { setForm(null); setEditingId(null); }}>
@@ -447,7 +542,13 @@ export default function SickLeaveModule({ initialView = 'dashboard' }: Props) {
                 </div>
                 <div className="form-group">
                   <label>Confirmation sick leave</label>
-                  <input value={form.confirmation} onChange={(e) => setForm({ ...form, confirmation: e.target.value })} />
+                  <select
+                    value={/^(oui|yes|y)$/i.test(form.confirmation || '') ? 'Oui' : 'Non'}
+                    onChange={(e) => setForm({ ...form, confirmation: e.target.value })}
+                  >
+                    <option value="Non">Non</option>
+                    <option value="Oui">Oui</option>
+                  </select>
                 </div>
                 <div className="form-group">
                   <label>Provenance</label>

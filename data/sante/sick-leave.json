@@ -36812,6 +36812,27 @@
       "sourceSheet": "Gen Leave database Jan-Oct",
       "sourceFile": "Conge maladie vs SICK LEAVE.xlsx",
       "updatedAt": "2026-11-16T08:55:42.839Z"
+    },
+    {
+      "id": "slb-my76ku7g-3lxl7b",
+      "matricule": "70000308",
+      "firstName": "MASSADI",
+      "lastName": "GEDEON GEDEON",
+      "nom": "MASSADI GEDEON GEDEON",
+      "department": "Human Resources",
+      "site": "Zamba",
+      "leaveType": "Sick",
+      "leaveDescription": "",
+      "year": 2026,
+      "month": 12,
+      "days": 0,
+      "attestationImported": "Non",
+      "observations": "",
+      "provenance": "",
+      "statut": "",
+      "sourceSheet": "Saisie manuelle",
+      "sourceFile": "",
+      "updatedAt": "2026-12-28T11:15:22.732Z"
     }
   ],
   "attestations": []

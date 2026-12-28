@@ -14,12 +14,14 @@ import type {
   SickLeaveAttestation,
   SickLeaveAttestationInput,
   SickLeaveBalance,
+  SickLeaveBalanceInput,
   SickLeaveStoreData,
 } from './sick-leave-types';
 import {
   isSickAttestationYes,
   normalizeSickMatricule,
   normalizeSickProvenance,
+  normalizeSickYesNo,
   parseIsoDateParts,
   parseSickMonth,
   sickLeaveKey,
@@ -147,6 +149,105 @@ async function writeStore(store: SickLeaveStoreData): Promise<void> {
 
 export async function readSickLeaveStore(): Promise<SickLeaveStoreData> {
   return readStore();
+}
+
+function splitSickName(nom: string): { firstName: string; lastName: string } {
+  const parts = nom.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return { firstName: '', lastName: '' };
+  if (parts.length === 1) return { firstName: parts[0], lastName: '' };
+  return { firstName: parts[0], lastName: parts.slice(1).join(' ') };
+}
+
+function attestationDays(startDate: string, endDate: string): number | null {
+  const start = parseIsoDateParts(startDate);
+  const end = parseIsoDateParts(endDate) || start;
+  if (!start || !end) return null;
+  const from = Date.parse(`${start.iso}T00:00:00`);
+  const to = Date.parse(`${end.iso}T00:00:00`);
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to < from) return 1;
+  return Math.round((to - from) / 86400000) + 1;
+}
+
+export async function upsertSickLeaveBalance(
+  input: SickLeaveBalanceInput,
+  actor?: string,
+): Promise<{ balance: SickLeaveBalance; created: boolean }> {
+  const matricule = normalizeSickMatricule(input.matricule);
+  if (!matricule) throw new Error('Matricule requis');
+  const nom = String(input.nom || '').trim();
+  if (!nom) throw new Error('Nom requis');
+  const year = Number(input.year);
+  const month = Number(input.month);
+  if (!Number.isFinite(year) || year < 2000 || year > 2100) throw new Error('Année invalide');
+  if (!Number.isFinite(month) || month < 1 || month > 12) throw new Error('Mois invalide');
+  const days = Number(input.days);
+  if (!Number.isFinite(days)) throw new Error('Jours SL invalides');
+
+  const store = await readStore();
+  const key = sickLeaveKey(matricule, year, month);
+  const index = store.balances.findIndex((row) => sickLeaveKey(row.matricule, row.year, row.month) === key);
+  const existing = index >= 0 ? store.balances[index] : null;
+  const now = new Date().toISOString();
+  const names = splitSickName(nom);
+  const attestationImported = isSickAttestationYes(input.attestationImported) ? 'Oui' : 'Non';
+  const balance: SickLeaveBalance = {
+    id: existing?.id || uid('slb'),
+    matricule,
+    firstName: existing?.firstName || names.firstName,
+    lastName: existing?.lastName || names.lastName,
+    nom,
+    department: String(input.department || '').trim(),
+    site: String(input.site || '').trim(),
+    leaveType: existing?.leaveType || 'Sick',
+    leaveDescription: existing?.leaveDescription || '',
+    year,
+    month,
+    days,
+    attestationImported,
+    observations: String(input.observations || '').trim(),
+    provenance: normalizeSickProvenance(input.provenance),
+    statut: existing?.statut || '',
+    sourceSheet: existing?.sourceSheet || 'Saisie manuelle',
+    sourceFile: existing?.sourceFile || '',
+    updatedAt: now,
+  };
+
+  if (index >= 0) store.balances[index] = balance;
+  else store.balances.push(balance);
+
+  const start = parseIsoDateParts(String(input.startDate || ''));
+  if (!start) throw new Error('Date de début requise');
+  const end = parseIsoDateParts(String(input.endDate || '')) || start;
+  if (end.iso < start.iso) throw new Error('La date de fin doit être après la date de début');
+  const attIndex = store.attestations.findIndex(
+    (item) => sickLeaveKey(item.matricule, item.year, item.month) === key,
+  );
+  const previous = attIndex >= 0 ? store.attestations[attIndex] : null;
+  const attestation: SickLeaveAttestation = {
+    id: previous?.id || uid('sla'),
+    matricule,
+    nom,
+    site: balance.site,
+    department: balance.department,
+    startDate: start.iso,
+    endDate: end.iso,
+    year,
+    month,
+    days: attestationDays(start.iso, end.iso),
+    hospital: String(input.hospital || '').trim(),
+    confirmation: normalizeSickYesNo(input.confirmation),
+    observations: balance.observations,
+    provenance: balance.provenance,
+    createdAt: previous?.createdAt || now,
+    updatedAt: now,
+    createdBy: previous?.createdBy || actor,
+    updatedBy: actor,
+  };
+  if (attIndex >= 0) store.attestations[attIndex] = attestation;
+  else store.attestations.push(attestation);
+
+  await writeStore(store);
+  return { balance, created: index < 0 };
 }
 
 export async function mergeSickLeaveBalances(
