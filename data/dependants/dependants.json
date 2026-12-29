@@ -7149,7 +7149,7 @@
       "sexe": "M",
       "nom": "MUBA KAYEMBE JEREMIE",
       "localisation": "Zamba",
-      "numeroVilla": "20",
+      "numeroVilla": "15",
       "typeMaison": "Free Style",
       "dateNaissance": "10/08/1989",
       "age": 36,
@@ -7159,7 +7159,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-08-19T13:51:20.926Z"
+      "updatedAt": "2026-12-29T14:57:34.314Z",
+      "dateEntreeVillage": "2026-12-29"
     },
     {
       "id": 336,
@@ -7170,7 +7171,7 @@
       "sexe": "F",
       "nom": "VICTORINA NSHIMBA Acacia",
       "localisation": "Zamba",
-      "numeroVilla": "20",
+      "numeroVilla": "15",
       "typeMaison": "Free Style",
       "dateNaissance": "17/06/2000",
       "age": 26,
@@ -7180,7 +7181,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-08-19T13:51:20.926Z"
+      "updatedAt": "2026-12-29T14:57:34.314Z",
+      "dateEntreeVillage": "2026-12-29"
     },
     {
       "id": 337,
@@ -7191,7 +7193,7 @@
       "sexe": "M",
       "nom": "KAYEMBE MUBA FARANDEL",
       "localisation": "Zamba",
-      "numeroVilla": "20",
+      "numeroVilla": "15",
       "typeMaison": "Free Style",
       "dateNaissance": "25/10/2023",
       "age": 2,
@@ -7201,7 +7203,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-08-19T13:51:20.926Z"
+      "updatedAt": "2026-12-29T14:57:34.314Z",
+      "dateEntreeVillage": "2026-12-29"
     },
     {
       "id": 338,
@@ -7212,7 +7215,7 @@
       "sexe": "M",
       "nom": "MULUMBA MUBA GAD",
       "localisation": "Zamba",
-      "numeroVilla": "20",
+      "numeroVilla": "15",
       "typeMaison": "Free Style",
       "dateNaissance": "15/04/2025",
       "age": 1,
@@ -7222,7 +7225,8 @@
       "commentaires": "",
       "lienDocument": "",
       "createdAt": "2026-07-28T09:40:39.809Z",
-      "updatedAt": "2026-08-19T13:51:20.926Z"
+      "updatedAt": "2026-12-29T14:57:34.314Z",
+      "dateEntreeVillage": "2026-12-29"
     },
     {
       "id": 339,
