@@ -1,6 +1,66 @@
 {
   "entries": [
     {
+      "id": "log-002664",
+      "at": "2026-12-29T11:28:46.714Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "guest-house",
+      "moduleLabel": "Guest house",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export guest house (GUEST_HOUSE_202610_2026-12-29.xlsx)",
+      "details": "Export guest house (GUEST_HOUSE_202610_2026-12-29.xlsx)",
+      "undoable": false,
+      "undone": false
+    },
+    {
+      "id": "log-002663",
+      "at": "2026-12-29T11:28:09.389Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "guest-house",
+      "moduleLabel": "Guest house",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export guest house (GUEST_HOUSE_202610_2026-12-29.xlsx)",
+      "details": "Export guest house (GUEST_HOUSE_202610_2026-12-29.xlsx)",
+      "undoable": false,
+      "undone": false
+    },
+    {
+      "id": "log-002662",
+      "at": "2026-12-29T11:24:31.475Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "guest-house",
+      "moduleLabel": "Guest house",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export guest house (GUEST_HOUSE_202612_2026-12-29.xlsx)",
+      "details": "Export guest house (GUEST_HOUSE_202612_2026-12-29.xlsx)",
+      "undoable": false,
+      "undone": false
+    },
+    {
+      "id": "log-002661",
+      "at": "2026-12-29T11:00:24.154Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion admin",
+      "details": "Connexion de Administrateur (admin)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002660",
       "at": "2026-12-28T18:05:23.034Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2129804,5 +2129864,5 @@
       }
     }
   ],
-  "nextSeq": 2661
+  "nextSeq": 2665
 }
