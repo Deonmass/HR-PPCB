@@ -15940,7 +15940,26 @@
       "commentaire": "Au PR — en attente du PO.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2200",
+      "date": "29/12/2026",
+      "societe": "Kikotech - Transport",
+      "facture": "Proforma n 248/2026",
+      "montant": 450,
+      "echeance": "",
+      "pr": "11216185",
+      "datePr": "",
+      "po": "",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PR — en attente du PO.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2200
+  "nextFactureSeq": 2201
 }
