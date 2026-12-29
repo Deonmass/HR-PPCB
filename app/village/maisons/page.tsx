@@ -2,10 +2,6 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import DashboardListModal, {
-  type DashboardListColumn,
-  type DashboardListRow,
-} from '@/components/DashboardListModal';
 import PermissionGate from '@/components/PermissionGate';
 import RefreshButton from '@/components/RefreshButton';
 import RowContextMenu, { type ContextMenuItem } from '@/components/RowContextMenu';
@@ -13,7 +9,10 @@ import SideDrawer from '@/components/SideDrawer';
 import TableHeaderFilter from '@/components/TableHeaderFilter';
 import EmployeePicker, { type EmployeeSelection } from '@/components/EmployeePicker';
 import VillageDashboardTab from '@/components/village/VillageDashboardTab';
-import VillageEquipmentCatalogModal from '@/components/village/VillageEquipmentCatalogModal';
+import VillageEquipmentCatalogModal, {
+  type VillageEquipmentCatalogTab,
+  type VillageEquipmentMaisonFilter,
+} from '@/components/village/VillageEquipmentCatalogModal';
 import VillageEquipmentIcon from '@/components/village/VillageEquipmentIcon';
 import VillageMaisonEquipmentModal from '@/components/village/VillageMaisonEquipmentModal';
 import VillageHouseDoorModal, {
@@ -315,8 +314,9 @@ function VillageMaisonsPageInner() {
   >({});
   const [equipment, setEquipment] = useState<VillageEquipmentStoreData>(emptyVillageEquipmentStore);
   const [equipmentCatalogOpen, setEquipmentCatalogOpen] = useState(false);
+  const [equipmentCatalogTab, setEquipmentCatalogTab] = useState<VillageEquipmentCatalogTab>('base');
+  const [equipmentMaisonFilter, setEquipmentMaisonFilter] = useState<VillageEquipmentMaisonFilter>('tous');
   const [equipmentMaison, setEquipmentMaison] = useState<string | null>(null);
-  const [equipmentListModal, setEquipmentListModal] = useState<'complet' | 'incomplet' | null>(null);
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [dependants, setDependants] = useState<Dependant[]>([]);
   const [suggestions, setSuggestions] = useState<SuggestionRow[]>([]);
@@ -487,7 +487,6 @@ function VillageMaisonsPageInner() {
     setFilterEquipement('');
     setEquipmentCatalogOpen(false);
     setEquipmentMaison(null);
-    setEquipmentListModal(null);
     setTailleColFilters(EMPTY_TAILLE_FILTERS);
     setVideColFilters(EMPTY_VIDE_FILTERS);
     setDrawerOpen(false);
@@ -1610,7 +1609,11 @@ function VillageMaisonsPageInner() {
                       type="button"
                       className="btn btn-secondary btn-sm"
                       title="Base des équipements"
-                      onClick={() => setEquipmentCatalogOpen(true)}
+                      onClick={() => {
+                        setEquipmentCatalogTab('base');
+                        setEquipmentMaisonFilter('tous');
+                        setEquipmentCatalogOpen(true);
+                      }}
                     >
                       Équipements
                     </button>
@@ -1618,7 +1621,11 @@ function VillageMaisonsPageInner() {
                       type="button"
                       className="btn btn-ghost btn-sm dependants-kpi-clickable"
                       title="Voir la liste — maisons complètes"
-                      onClick={() => setEquipmentListModal('complet')}
+                      onClick={() => {
+                        setEquipmentCatalogTab('maisons');
+                        setEquipmentMaisonFilter('complet');
+                        setEquipmentCatalogOpen(true);
+                      }}
                     >
                       {equipmentCounts.complete} {equipmentCounts.complete > 1 ? 'complets' : 'complet'}
                     </button>
@@ -1626,7 +1633,11 @@ function VillageMaisonsPageInner() {
                       type="button"
                       className="btn btn-ghost btn-sm dependants-kpi-clickable"
                       title="Voir la liste — maisons incomplètes"
-                      onClick={() => setEquipmentListModal('incomplet')}
+                      onClick={() => {
+                        setEquipmentCatalogTab('maisons');
+                        setEquipmentMaisonFilter('incomplet');
+                        setEquipmentCatalogOpen(true);
+                      }}
                     >
                       {equipmentCounts.incomplete} {equipmentCounts.incomplete > 1 ? 'incomplets' : 'incomplet'}
                     </button>
@@ -2573,8 +2584,14 @@ function VillageMaisonsPageInner() {
         {equipmentCatalogOpen ? (
           <VillageEquipmentCatalogModal
             data={equipment}
-            maisonNumeros={maisons.map((m) => m.numero)}
+            maisons={occupancy.map((m) => ({
+              numero: m.numero,
+              type: m.typeMaison || m.taille,
+              occupant: maisonDisplayLabel(m),
+            }))}
             canEdit={canEdit}
+            initialTab={equipmentCatalogTab}
+            initialMaisonFilter={equipmentMaisonFilter}
             onClose={() => setEquipmentCatalogOpen(false)}
             onChanged={setEquipment}
           />
@@ -2587,38 +2604,6 @@ function VillageMaisonsPageInner() {
             canEdit={canEdit}
             onClose={() => setEquipmentMaison(null)}
             onChanged={setEquipment}
-          />
-        ) : null}
-
-        {equipmentListModal ? (
-          <DashboardListModal
-            title={equipmentListModal === 'complet' ? 'Maisons — équipements complets' : 'Maisons — équipements incomplets'}
-            columns={[
-              { key: 'numero', label: 'Maison' },
-              { key: 'type', label: 'Type' },
-              { key: 'occupant', label: 'Occupant' },
-              { key: 'etat', label: 'Équipements' },
-              { key: 'manquants', label: 'Manquants' },
-            ] satisfies DashboardListColumn[]}
-            rows={occupancy
-              .filter((m) => {
-                const complete = maisonEquipmentCompleteness(m.numero, equipment.types, equipment.items).complete;
-                return equipmentListModal === 'complet' ? complete : !complete;
-              })
-              .map((m): DashboardListRow => {
-                const equip = maisonEquipmentCompleteness(m.numero, equipment.types, equipment.items);
-                return {
-                  id: m.numero,
-                  cells: {
-                    numero: m.numero,
-                    type: m.typeMaison || m.taille,
-                    occupant: maisonDisplayLabel(m),
-                    etat: equip.complete ? 'Complet' : 'Incomplet',
-                    manquants: equip.missing.join(', ') || '—',
-                  },
-                };
-              })}
-            onClose={() => setEquipmentListModal(null)}
           />
         ) : null}
       </div>

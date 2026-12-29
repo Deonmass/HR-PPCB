@@ -47787,6 +47787,48 @@ html[data-theme="light"] .hrco-table thead th {
   background: var(--panel, #111116);
 }
 
+.village-equipment-catalog-modal {
+  width: min(1080px, 96vw);
+  max-width: min(1080px, 96vw);
+}
+
+.village-equipment-catalog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.65rem 1.15rem 0;
+}
+
+.village-equipment-maison-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.village-equipment-maison-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.village-equipment-wrap-table {
+  width: 100%;
+  table-layout: auto;
+}
+
+.village-equipment-wrap-table th,
+.village-equipment-wrap-table td {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  word-break: break-word;
+  vertical-align: top;
+}
+
+.village-equipment-maisons-table {
+  max-height: min(58vh, 520px);
+}
+
 .village-equipment-split-modal {
   width: min(1080px, 96vw);
   max-width: min(1080px, 96vw);
@@ -48001,7 +48043,7 @@ html[data-theme='light'] .village-equipment-modal .modal-body {
 }
 
 .village-equipment-inventory {
-  max-height: 280px;
+  max-height: min(58vh, 520px);
 }
 
 .village-equipment-form {
