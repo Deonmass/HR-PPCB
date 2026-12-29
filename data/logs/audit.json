@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002664",
+      "at": "2026-12-29T11:28:46.714Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "guest-house",
+      "moduleLabel": "Guest house",
+      "action": "export",
+      "actionLabel": "Export",
+      "summary": "Export guest house (GUEST_HOUSE_202610_2026-12-29.xlsx)",
+      "details": "Export guest house (GUEST_HOUSE_202610_2026-12-29.xlsx)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002663",
       "at": "2026-12-29T11:28:09.389Z",
       "userId": "admin",
@@ -2129849,5 +2129864,5 @@
       }
     }
   ],
-  "nextSeq": 2664
+  "nextSeq": 2665
 }
