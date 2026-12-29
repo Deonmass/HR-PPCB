@@ -28,6 +28,18 @@
       "etat": "ok",
       "notes": "ffff",
       "updatedAt": "2026-12-29T11:55:29.552Z"
+    },
+    {
+      "id": "047c4e88-1201-4b70-9e93-3496ab85983b",
+      "maisonNumero": "11",
+      "typeId": "ac",
+      "marque": "",
+      "modele": "",
+      "numeroSerie": "",
+      "dateInstallation": "2026-12-29",
+      "etat": "ok",
+      "notes": "ff",
+      "updatedAt": "2026-12-29T14:56:16.359Z"
     }
   ]
 }
