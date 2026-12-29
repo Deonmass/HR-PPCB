@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import DashboardListModal, {
   type DashboardListColumn,
   type DashboardListRow,
@@ -642,9 +642,10 @@ function ReservationDetailBody({
   );
 }
 
-async function downloadGuestHouseExport(monthKey?: string): Promise<void> {
+async function downloadGuestHouseExport(monthKey?: string, kind: 'calendar' | 'data' = 'calendar'): Promise<void> {
   const qs = monthKey ? `?month=${encodeURIComponent(monthKey)}` : '';
-  const response = await fetch(`/api/village/guest-house/export${qs}`);
+  const path = kind === 'data' ? '/api/village/guest-house/data-export' : '/api/village/guest-house/export';
+  const response = await fetch(`${path}${qs}`);
   if (!response.ok) {
     let message = 'Export impossible';
     try {
@@ -693,6 +694,9 @@ export default function VillageGuestHousePage() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [exportingData, setExportingData] = useState(false);
+  const [importingData, setImportingData] = useState(false);
+  const dataImportRef = useRef<HTMLInputElement | null>(null);
   const [drawer, setDrawer] = useState<DrawerKind | null>(null);
   const [editingRoom, setEditingRoom] = useState<GuestRoom | null>(null);
   const [editingReservation, setEditingReservation] = useState<GuestReservation | null>(null);
@@ -1464,6 +1468,39 @@ export default function VillageGuestHousePage() {
     }
   };
 
+  const importGuestHouseData = async (file: File) => {
+    setImportingData(true);
+    try {
+      const form = new FormData();
+      form.append('file', file);
+      const res = await fetch('/api/village/guest-house/data-import', {
+        method: 'POST',
+        body: form,
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        created?: number;
+        updated?: number;
+        errors?: string[];
+      };
+      if (!res.ok) {
+        await showError(json.error || `Import impossible (HTTP ${res.status})`);
+        return;
+      }
+      const extra = json.errors?.length
+        ? `\n${json.errors.slice(0, 8).join('\n')}${json.errors.length > 8 ? '\n…' : ''}`
+        : '';
+      await showSuccess(
+        `${json.created ?? 0} créée(s), ${json.updated ?? 0} mise(s) à jour.${extra}`,
+      );
+      void load(true);
+    } catch (err) {
+      await showError(err instanceof Error ? err.message : 'Import impossible (réseau)');
+    } finally {
+      setImportingData(false);
+    }
+  };
+
   const saveReservation = async () => {
     if (!isStayOrderValid(
       reservationForm.startDate,
@@ -1934,11 +1971,57 @@ export default function VillageGuestHousePage() {
                     aria-label="Mois affiché"
                     title="Filtre mois / année (listes, dashboard, export)"
                   />
+                  {canCreate && (
+                    <>
+                      <input
+                        ref={dataImportRef}
+                        type="file"
+                        accept=".xlsx,.xls"
+                        hidden
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = '';
+                          if (file) void importGuestHouseData(file);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={importingData}
+                        title="Importer un Excel au même format que l’export des données"
+                        onClick={() => dataImportRef.current?.click()}
+                      >
+                        {importingData ? 'Import…' : 'Importer'}
+                      </button>
+                    </>
+                  )}
                   {canExport && (
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm btn-with-icon"
+                      disabled={exportingData}
+                      title="Exporter les données Excel pour les réimporter ensuite"
+                      onClick={async () => {
+                        setExportingData(true);
+                        try {
+                          await downloadGuestHouseExport(viewMonth, 'data');
+                        } catch (err) {
+                          await showError(err instanceof Error ? err.message : 'Export impossible');
+                        } finally {
+                          setExportingData(false);
+                        }
+                      }}
+                    >
+                      {exportingData ? <span className="btn-spinner" aria-hidden="true" /> : <IconExport size={12} />}
+                      {exportingData ? 'Export…' : 'Exporter'}
+                    </button>
+                  )}
+                  {canExport && (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
                       disabled={exporting}
+                      title="Exporter le calendrier d’occupation"
                       onClick={async () => {
                         setExporting(true);
                         try {
@@ -1950,8 +2033,7 @@ export default function VillageGuestHousePage() {
                         }
                       }}
                     >
-                      {exporting ? <span className="btn-spinner" aria-hidden="true" /> : <IconExport size={12} />}
-                      {exporting ? 'Export…' : 'Exporter'}
+                      {exporting ? 'Calendrier…' : 'Calendrier'}
                     </button>
                   )}
                 </div>
@@ -2381,6 +2463,38 @@ export default function VillageGuestHousePage() {
                     </p>
                   </div>
                   <div className="guest-house-reservations-head-actions">
+                    {canCreate && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        disabled={importingData}
+                        title="Importer un Excel au même format que l’export des données"
+                        onClick={() => dataImportRef.current?.click()}
+                      >
+                        {importingData ? 'Import…' : 'Importer'}
+                      </button>
+                    )}
+                    {canExport && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm btn-with-icon"
+                        disabled={exportingData}
+                        title="Exporter les données avec le template d’import"
+                        onClick={async () => {
+                          setExportingData(true);
+                          try {
+                            await downloadGuestHouseExport(viewMonth, 'data');
+                          } catch (err) {
+                            await showError(err instanceof Error ? err.message : 'Export impossible');
+                          } finally {
+                            setExportingData(false);
+                          }
+                        }}
+                      >
+                        {exportingData ? <span className="btn-spinner" aria-hidden="true" /> : <IconExport size={12} />}
+                        {exportingData ? 'Export…' : 'Exporter'}
+                      </button>
+                    )}
                     {canCreate && (
                       <button
                         type="button"

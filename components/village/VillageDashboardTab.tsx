@@ -22,6 +22,11 @@ import {
 } from '@/lib/village-agents';
 import type { VillageMaison, VillageTaille } from '@/lib/village-types';
 import { formatRate, ratioToRate } from '@/lib/format-rate';
+import {
+  emptyVillageEquipmentStore,
+  maisonEquipmentCompleteness,
+  type VillageEquipmentStoreData,
+} from '@/lib/village-equipment-types';
 
 function ClickNum({
   value,
@@ -54,6 +59,7 @@ export default function VillageDashboardTab() {
   const [dependants, setDependants] = useState<Dependant[]>([]);
   const [maisons, setMaisons] = useState<VillageMaison[]>([]);
   const [tailles, setTailles] = useState<VillageTaille[]>([]);
+  const [equipment, setEquipment] = useState<VillageEquipmentStoreData>(emptyVillageEquipmentStore());
   const [loading, setLoading] = useState(true);
   const [drilldown, setDrilldown] = useState<{
     title: string;
@@ -64,10 +70,11 @@ export default function VillageDashboardTab() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [resEmployees, resDependants, resMaisons] = await Promise.all([
+      const [resEmployees, resDependants, resMaisons, resEquipment] = await Promise.all([
         fetch('/api/employees', { cache: 'no-store' }),
         fetch('/api/dependants', { cache: 'no-store' }),
         fetch('/api/village/maisons', { cache: 'no-store' }),
+        fetch('/api/village/equipements', { cache: 'no-store' }).catch(() => null),
       ]);
       const employeesJson = (await resEmployees.json()) as Employee[] | { error?: string };
       const dependantsJson = (await resDependants.json()) as { dependants?: Dependant[] };
@@ -80,11 +87,20 @@ export default function VillageDashboardTab() {
       setDependants(dependantsJson.dependants ?? []);
       setMaisons(maisonsJson.maisons ?? []);
       setTailles(maisonsJson.tailles ?? []);
+      const equipmentJson = resEquipment
+        ? ((await resEquipment.json().catch(() => ({}))) as VillageEquipmentStoreData & { error?: string })
+        : ({} as VillageEquipmentStoreData & { error?: string });
+      setEquipment(
+        Array.isArray(equipmentJson.types)
+          ? { types: equipmentJson.types, items: equipmentJson.items ?? [] }
+          : emptyVillageEquipmentStore(),
+      );
     } catch {
       setEmployees([]);
       setDependants([]);
       setMaisons([]);
       setTailles([]);
+      setEquipment(emptyVillageEquipmentStore());
     } finally {
       setLoading(false);
     }
@@ -109,6 +125,19 @@ export default function VillageDashboardTab() {
     () => buildMaisonOccupancy(maisons, tailles, village, dependants),
     [maisons, tailles, village, dependants],
   );
+
+  const equipmentStats = useMemo(() => {
+    const complete: typeof occupancy = [];
+    const incomplete: typeof occupancy = [];
+    for (const maison of occupancy) {
+      if (maisonEquipmentCompleteness(maison.numero, equipment.types, equipment.items).complete) {
+        complete.push(maison);
+      } else {
+        incomplete.push(maison);
+      }
+    }
+    return { complete, incomplete };
+  }, [occupancy, equipment]);
 
   const kimpeseByDept = useMemo(() => {
     const personnesByMat = new Map<string, number>();
@@ -278,6 +307,41 @@ export default function VillageDashboardTab() {
           >
             <div className="card-label">Maisons vides</div>
             <div className="card-value">{stats.maisonsVides}</div>
+          </button>
+        </div>
+
+        <div style={{ height: 14 }} />
+
+        <div className="travel-history-cards village-dependants-kpis village-equipment-kpi-row">
+          <button
+            type="button"
+            className="card card-glow card-glow-green travel-history-card dependants-kpi-clickable"
+            onClick={() =>
+              setDrilldown({
+                title: 'Maisons — équipements complets',
+                rows: buildVillageDrilldownFromMaisons(equipmentStats.complete, dependants),
+              })
+            }
+            title="Voir la liste — maisons aux équipements complets"
+          >
+            <div className="card-label">Équipements complets</div>
+            <div className="card-value">{equipmentStats.complete.length}</div>
+            <div className="card-sub">Maisons avec AC, réchaud et chauffe-eau</div>
+          </button>
+          <button
+            type="button"
+            className="card card-glow card-glow-amber travel-history-card dependants-kpi-clickable"
+            onClick={() =>
+              setDrilldown({
+                title: 'Maisons — équipements incomplets',
+                rows: buildVillageDrilldownFromMaisons(equipmentStats.incomplete, dependants),
+              })
+            }
+            title="Voir la liste — maisons aux équipements incomplets"
+          >
+            <div className="card-label">Équipements incomplets</div>
+            <div className="card-value">{equipmentStats.incomplete.length}</div>
+            <div className="card-sub">Maisons auxquelles il manque un équipement</div>
           </button>
         </div>
 

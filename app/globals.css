@@ -21106,8 +21106,9 @@ html:not([data-theme='light']) .village-house-door-modal.is-empty {
 }
 
 .village-house-door-modal.is-expanded .village-house-door-modal-room {
-  max-height: 22rem;
+  max-height: none;
   opacity: 1;
+  overflow: visible;
 }
 
 .village-house-door-modal-content {
@@ -21221,6 +21222,73 @@ html[data-theme='dark'] .village-house-door-modal-close {
   word-break: break-word;
 }
 
+.village-house-door-modal-equip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0.7rem 0 0.15rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--vh-ink) 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--vh-fill) 72%, #fff);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.village-house-door-modal-equip:disabled {
+  cursor: default;
+}
+
+.village-house-door-modal-equip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.village-house-door-modal-equip-head em {
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.7rem;
+}
+
+.village-house-door-modal-equip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.village-house-door-modal-equip-list > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.village-house-door-modal-equip-list > span.is-on {
+  color: #15803d;
+}
+
+.village-house-door-modal-equip-list > span.is-off {
+  color: #94a3b8;
+  opacity: 0.7;
+}
+
+html[data-theme='dark'] .village-house-door-modal-equip-list > span.is-on,
+html:not([data-theme='light']) .village-house-door-modal-equip-list > span.is-on {
+  color: #4ade80;
+}
+
 .village-house-door-modal-add {
   display: inline-flex;
   flex-direction: column;
@@ -21242,8 +21310,10 @@ html[data-theme='dark'] .village-house-door-modal-close {
 .village-house-door-modal-room-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 0.4rem;
   margin: 0 0 0.65rem;
+  padding-right: 2.15rem;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -21268,40 +21338,28 @@ html[data-theme='dark'] .village-house-door-modal-close {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  max-height: 14rem;
-  overflow: auto;
+  gap: 0.28rem;
 }
 
 .village-house-door-modal-room-list li {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.45rem 0.5rem;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--vh-fill) 60%, #fff);
-  border: 1px solid color-mix(in srgb, var(--vh-edge) 70%, transparent);
-}
-
-.village-house-door-modal-room-member {
-  display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-  min-width: 0;
+  gap: 0.05rem;
+  padding: 0;
+  background: none;
+  border: 0;
 }
 
-.village-house-door-modal-room-member strong {
+.village-house-door-modal-room-name {
   font-size: 0.82rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-.village-house-door-modal-room-member span,
-.village-house-door-modal-room-age {
-  font-size: 0.68rem;
-  opacity: 0.7;
+.village-house-door-modal-room-meta {
+  font-size: 0.7rem;
+  opacity: 0.72;
+  line-height: 1.25;
 }
 
 .village-house-door-modal-door {
@@ -21961,6 +22019,11 @@ html:not([data-theme='light']) .project-picker-list {
 
 .village-maisons-kpi-row {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex-shrink: 0;
+}
+
+.village-equipment-kpi-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   flex-shrink: 0;
 }
 
@@ -47712,4 +47775,299 @@ html[data-theme="light"] .hrco-table thead th {
   margin: 0.25rem 0 0;
   color: #6b7280;
   font-size: 0.85rem;
+}
+
+.modal-overlay.village-equipment-overlay {
+  z-index: 2900;
+}
+
+.village-equipment-modal {
+  width: min(860px, 96vw);
+  max-width: min(860px, 96vw);
+  background: var(--panel, #111116);
+}
+
+.village-equipment-split-modal {
+  width: min(1080px, 96vw);
+  max-width: min(1080px, 96vw);
+}
+
+.village-equipment-split-body {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.village-equipment-split-form {
+  margin-top: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.village-equipment-split-form .village-equipment-form-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.village-equipment-split-form .form-group {
+  margin: 0;
+}
+
+.village-equipment-split-form textarea {
+  min-height: 4.2rem;
+  resize: vertical;
+}
+
+.village-equipment-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+.village-equipment-split-table {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.village-equipment-split-table h4 {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.village-equipment-split-table .table-wrap {
+  max-height: min(52vh, 420px);
+  overflow: auto;
+}
+
+.village-equipment-split-table tr.is-selected td {
+  background: color-mix(in srgb, #22c55e 12%, transparent);
+}
+
+.village-equipment-type-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.village-equipment-type-cell svg {
+  flex: 0 0 auto;
+  color: #15803d;
+}
+
+.village-equipment-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.village-equipment-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.village-equipment-icon-btn .btn-spinner {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  border-top-color: currentColor;
+}
+
+.village-equipment-icon-btn.is-edit {
+  color: #2563eb;
+  background: color-mix(in srgb, #2563eb 14%, transparent);
+}
+
+.village-equipment-icon-btn.is-delete {
+  color: #dc2626;
+  background: color-mix(in srgb, #dc2626 14%, transparent);
+}
+
+.village-equipment-icon-btn:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.village-equipment-icon-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+html[data-theme='dark'] .village-equipment-type-cell svg,
+html:not([data-theme='light']) .village-equipment-type-cell svg {
+  color: #4ade80;
+}
+
+html[data-theme='dark'] .village-equipment-icon-btn.is-edit,
+html:not([data-theme='light']) .village-equipment-icon-btn.is-edit {
+  color: #60a5fa;
+  background: color-mix(in srgb, #2563eb 22%, transparent);
+}
+
+html[data-theme='dark'] .village-equipment-icon-btn.is-delete,
+html:not([data-theme='light']) .village-equipment-icon-btn.is-delete {
+  color: #f87171;
+  background: color-mix(in srgb, #dc2626 22%, transparent);
+}
+
+.village-equipment-modal .modal-header,
+.village-equipment-modal .modal-footer,
+.village-equipment-modal .modal-body {
+  background: var(--panel, #111116);
+}
+
+html[data-theme='light'] .village-equipment-modal,
+html[data-theme='light'] .village-equipment-modal .modal-header,
+html[data-theme='light'] .village-equipment-modal .modal-footer,
+html[data-theme='light'] .village-equipment-modal .modal-body {
+  background: #fff;
+}
+
+.village-equipment-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+}
+
+.village-equipment-section h4,
+.village-equipment-form h4 {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.village-equipment-type-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.village-equipment-type-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.village-equipment-type-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.village-equipment-add-type {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.village-equipment-add-type input {
+  flex: 1 1 220px;
+}
+
+.village-equipment-pill {
+  display: inline-flex;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.village-equipment-pill.is-required,
+.village-equipment-pill.is-complete {
+  background: color-mix(in srgb, #22c55e 18%, transparent);
+  color: #15803d;
+}
+
+.village-equipment-pill.is-incomplete {
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  color: #b45309;
+}
+
+.village-equipment-inventory {
+  max-height: 280px;
+}
+
+.village-equipment-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.village-equipment-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.village-equipment-form-span {
+  grid-column: 1 / -1;
+}
+
+.village-house-equip-list {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  margin-top: 0.18rem;
+}
+
+.village-house-equip-list span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.village-house-equip-list span.is-on {
+  color: #15803d;
+  background: color-mix(in srgb, #22c55e 18%, transparent);
+}
+
+.village-house-equip-list span.is-off {
+  color: #94a3b8;
+  background: color-mix(in srgb, #94a3b8 16%, transparent);
+  opacity: 0.55;
+}
+
+html[data-theme='dark'] .village-house-equip-list span.is-on,
+html:not([data-theme='light']) .village-house-equip-list span.is-on {
+  color: #4ade80;
+  background: color-mix(in srgb, #22c55e 22%, transparent);
+}
+
+html[data-theme='dark'] .village-house-equip-list span.is-off,
+html:not([data-theme='light']) .village-house-equip-list span.is-off {
+  color: #64748b;
+  background: color-mix(in srgb, #64748b 18%, transparent);
+}
+
+@media (max-width: 860px) {
+  .village-equipment-split-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .village-equipment-form-grid {
+    grid-template-columns: 1fr;
+  }
 }

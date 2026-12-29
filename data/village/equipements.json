@@ -1,0 +1,33 @@
+{
+  "types": [
+    {
+      "id": "ac",
+      "name": "Climatisation AC",
+      "required": true
+    },
+    {
+      "id": "rechaud",
+      "name": "Réchaud",
+      "required": true
+    },
+    {
+      "id": "chauffe-eau",
+      "name": "Chauffe-eau",
+      "required": true
+    }
+  ],
+  "items": [
+    {
+      "id": "64045185-6209-46ce-9199-f533af081c1c",
+      "maisonNumero": "5",
+      "typeId": "ac",
+      "marque": "",
+      "modele": "",
+      "numeroSerie": "",
+      "dateInstallation": "2026-12-29",
+      "etat": "ok",
+      "notes": "ffff",
+      "updatedAt": "2026-12-29T11:55:29.552Z"
+    }
+  ]
+}

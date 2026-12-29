@@ -2,6 +2,10 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import DashboardListModal, {
+  type DashboardListColumn,
+  type DashboardListRow,
+} from '@/components/DashboardListModal';
 import PermissionGate from '@/components/PermissionGate';
 import RefreshButton from '@/components/RefreshButton';
 import RowContextMenu, { type ContextMenuItem } from '@/components/RowContextMenu';
@@ -9,6 +13,9 @@ import SideDrawer from '@/components/SideDrawer';
 import TableHeaderFilter from '@/components/TableHeaderFilter';
 import EmployeePicker, { type EmployeeSelection } from '@/components/EmployeePicker';
 import VillageDashboardTab from '@/components/village/VillageDashboardTab';
+import VillageEquipmentCatalogModal from '@/components/village/VillageEquipmentCatalogModal';
+import VillageEquipmentIcon from '@/components/village/VillageEquipmentIcon';
+import VillageMaisonEquipmentModal from '@/components/village/VillageMaisonEquipmentModal';
 import VillageHouseDoorModal, {
   type HouseDoorAction,
   type HouseDoorFamilyMember,
@@ -40,6 +47,11 @@ import {
 import type { GuestMaisonLodgingSummary } from '@/lib/guest-house-types';
 import { downloadVillageExport } from '@/lib/village-export';
 import type { VillageMaison, VillageMaisonOccupancy, VillageTaille } from '@/lib/village-types';
+import {
+  emptyVillageEquipmentStore,
+  maisonEquipmentCompleteness,
+  type VillageEquipmentStoreData,
+} from '@/lib/village-equipment-types';
 
 type Tab = 'dashboard' | 'liste' | 'maisons' | 'vides' | 'tailles' | 'photo';
 type DrawerKind = 'maison' | 'taille';
@@ -301,6 +313,10 @@ function VillageMaisonsPageInner() {
   const [guestHouseByMaison, setGuestHouseByMaison] = useState<
     Record<string, GuestMaisonLodgingSummary>
   >({});
+  const [equipment, setEquipment] = useState<VillageEquipmentStoreData>(emptyVillageEquipmentStore);
+  const [equipmentCatalogOpen, setEquipmentCatalogOpen] = useState(false);
+  const [equipmentMaison, setEquipmentMaison] = useState<string | null>(null);
+  const [equipmentListModal, setEquipmentListModal] = useState<'complet' | 'incomplet' | null>(null);
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [dependants, setDependants] = useState<Dependant[]>([]);
   const [suggestions, setSuggestions] = useState<SuggestionRow[]>([]);
@@ -355,6 +371,7 @@ function VillageMaisonsPageInner() {
   const [search, setSearch] = useState('');
   const [filterTaille, setFilterTaille] = useState('');
   const [filterStatut, setFilterStatut] = useState('');
+  const [filterEquipement, setFilterEquipement] = useState('');
   const [tailleColFilters, setTailleColFilters] =
     useState<Record<TailleFilterKey, string[]>>(EMPTY_TAILLE_FILTERS);
   const [videColFilters, setVideColFilters] =
@@ -415,11 +432,12 @@ function VillageMaisonsPageInner() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [resMaisons, resEmployees, resDependants, resSuggestions] = await Promise.all([
+      const [resMaisons, resEmployees, resDependants, resSuggestions, resEquipment] = await Promise.all([
         fetch('/api/village/maisons', { cache: 'no-store' }),
         fetch('/api/employees', { cache: 'no-store' }),
         fetch('/api/dependants', { cache: 'no-store' }),
         fetch('/api/village/suggestions', { cache: 'no-store' }),
+        fetch('/api/village/equipements', { cache: 'no-store' }).catch(() => null),
       ]);
       const maisonsJson = (await resMaisons.json()) as {
         maisons?: VillageMaison[];
@@ -432,17 +450,26 @@ function VillageMaisonsPageInner() {
         suggestions?: SuggestionRow[];
         error?: string;
       };
+      const equipmentJson = resEquipment
+        ? ((await resEquipment.json().catch(() => ({}))) as VillageEquipmentStoreData & { error?: string })
+        : ({} as VillageEquipmentStoreData & { error?: string });
       setMaisons(maisonsJson.maisons ?? []);
       setTailles(maisonsJson.tailles ?? []);
       setGuestHouseByMaison(maisonsJson.guestHouseByMaison ?? {});
       setEmployees(Array.isArray(employeesJson) ? employeesJson : []);
       setDependants(dependantsJson.dependants ?? []);
       setSuggestions(suggestionsJson.suggestions ?? []);
+      setEquipment(
+        Array.isArray(equipmentJson.types)
+          ? { types: equipmentJson.types, items: equipmentJson.items ?? [] }
+          : emptyVillageEquipmentStore(),
+      );
     } catch {
       setMaisons([]);
       setTailles([]);
       setGuestHouseByMaison({});
       setSuggestions([]);
+      setEquipment(emptyVillageEquipmentStore());
     } finally {
       setLoading(false);
     }
@@ -457,6 +484,10 @@ function VillageMaisonsPageInner() {
     setSearch('');
     setFilterTaille('');
     setFilterStatut('');
+    setFilterEquipement('');
+    setEquipmentCatalogOpen(false);
+    setEquipmentMaison(null);
+    setEquipmentListModal(null);
     setTailleColFilters(EMPTY_TAILLE_FILTERS);
     setVideColFilters(EMPTY_VIDE_FILTERS);
     setDrawerOpen(false);
@@ -465,6 +496,16 @@ function VillageMaisonsPageInner() {
     setAssignOpen(false);
     setDoorPeek(null);
   }, [tab]);
+
+  const equipmentCounts = useMemo(() => {
+    let complete = 0;
+    let incomplete = 0;
+    for (const maison of maisons) {
+      if (maisonEquipmentCompleteness(maison.numero, equipment.types, equipment.items).complete) complete += 1;
+      else incomplete += 1;
+    }
+    return { complete, incomplete };
+  }, [maisons, equipment]);
 
   const occupancy = useMemo((): MaisonDisplay[] => {
     const zamba = buildZambaAgentsFromEmployees(employees, dependants);
@@ -942,6 +983,15 @@ function VillageMaisonsPageInner() {
       });
     }
     items.push({
+      id: 'equipment',
+      label: 'Équipements',
+      icon: 'equipment',
+      onClick: () => {
+        closeDoorPeek();
+        setEquipmentMaison(m.numero);
+      },
+    });
+    items.push({
       id: 'history',
       label: 'Historique',
       icon: 'view',
@@ -981,6 +1031,9 @@ function VillageMaisonsPageInner() {
       if (filterTaille && tailleLabel !== filterTaille) return false;
       if (filterStatut === 'occupee' && !shownOccupied) return false;
       if (filterStatut === 'vide' && shownOccupied) return false;
+      const equip = maisonEquipmentCompleteness(m.numero, equipment.types, equipment.items);
+      if (filterEquipement === 'complet' && !equip.complete) return false;
+      if (filterEquipement === 'incomplet' && equip.complete) return false;
       if (!q) return true;
       const hay = [
         m.numero,
@@ -997,7 +1050,7 @@ function VillageMaisonsPageInner() {
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [occupancy, search, filterTaille, filterStatut, tailles]);
+  }, [occupancy, search, filterTaille, filterStatut, filterEquipement, tailles, equipment]);
 
   const groupedByTaille = useMemo(() => {
     const map = new Map<string, MaisonDisplay[]>();
@@ -1402,6 +1455,12 @@ function VillageMaisonsPageInner() {
         });
       }
       items.push({
+        id: 'equipment',
+        label: 'Équipements',
+        icon: 'expenses',
+        onClick: () => setEquipmentMaison(m.numero),
+      });
+      items.push({
         id: 'history',
         label: 'Historique',
         icon: 'view',
@@ -1546,8 +1605,33 @@ function VillageMaisonsPageInner() {
                     </>
                   )}
                 </div>
+                <div className="village-maisons-export-group">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      title="Base des équipements"
+                      onClick={() => setEquipmentCatalogOpen(true)}
+                    >
+                      Équipements
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm dependants-kpi-clickable"
+                      title="Voir la liste — maisons complètes"
+                      onClick={() => setEquipmentListModal('complet')}
+                    >
+                      {equipmentCounts.complete} {equipmentCounts.complete > 1 ? 'complets' : 'complet'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm dependants-kpi-clickable"
+                      title="Voir la liste — maisons incomplètes"
+                      onClick={() => setEquipmentListModal('incomplet')}
+                    >
+                      {equipmentCounts.incomplete} {equipmentCounts.incomplete > 1 ? 'incomplets' : 'incomplet'}
+                    </button>
                 {canExport && (
-                  <div className="village-maisons-export-group">
+                  <>
                     <button
                       type="button"
                       className="btn btn-secondary btn-sm btn-with-icon"
@@ -1575,8 +1659,9 @@ function VillageMaisonsPageInner() {
                       {exporting ? <span className="btn-spinner" aria-hidden="true" /> : <ExportIcon />}
                       {exporting ? 'Export…' : 'Exporter'}
                     </button>
-                  </div>
+                  </>
                 )}
+                  </div>
               </div>
             </div>
           </div>
@@ -1908,6 +1993,15 @@ function VillageMaisonsPageInner() {
                 <option value="occupee">Occupées</option>
                 <option value="vide">Vides</option>
               </select>
+              <select
+                className="filter-select village-toolbar-filter"
+                value={filterEquipement}
+                onChange={(e) => setFilterEquipement(e.target.value)}
+              >
+                <option value="">Tous équipements</option>
+                <option value="complet">Complet</option>
+                <option value="incomplet">Incomplet</option>
+              </select>
               {canEdit && (
                 <button type="button" className="btn btn-primary" onClick={openCreateMaison}>
                   Nouvelle maison
@@ -1939,6 +2033,7 @@ function VillageMaisonsPageInner() {
                             const guestOnly = !m.occupied && Boolean(m.guestHouse?.occupied || m.guestHouse?.reserved);
                             const label = maisonDisplayLabel(m);
                             const isSource = doorPeek?.maison.numero === m.numero;
+                            const equip = maisonEquipmentCompleteness(m.numero, equipment.types, equipment.items);
                             return (
                               <div
                                 key={m.numero}
@@ -2019,6 +2114,24 @@ function VillageMaisonsPageInner() {
                                   {m.typeMaison && m.typeMaison !== tailleLabel ? (
                                     <div className="village-house-type">{m.typeMaison}</div>
                                   ) : null}
+                                  <div
+                                    className="village-house-equip-list"
+                                    title={equip.missing.length ? `Manque : ${equip.missing.join(', ')}` : 'Équipements complets'}
+                                  >
+                                    {equipment.types.filter((type) => type.required).map((type) => {
+                                      const present = !equip.missing.includes(type.name);
+                                      return (
+                                        <span
+                                          key={type.id}
+                                          className={present ? 'is-on' : 'is-off'}
+                                          title={present ? `${type.name} présent` : `${type.name} absent`}
+                                          aria-label={present ? `${type.name} présent` : `${type.name} absent`}
+                                        >
+                                          <VillageEquipmentIcon typeId={type.id} name={type.name} size={13} />
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
                                   <span className="village-house-window" aria-hidden />
                                   <span className="village-house-door" aria-hidden />
                                 </div>
@@ -2196,6 +2309,12 @@ function VillageMaisonsPageInner() {
             phase={doorPeek.phase}
             familyMembers={doorFamilyMembers}
             actions={doorActions}
+            equipment={equipment}
+            onEquipmentClick={() => {
+              const numero = doorPeek.maison.numero;
+              closeDoorPeek();
+              setEquipmentMaison(numero);
+            }}
             onRequestClose={closeDoorPeek}
             onClosed={finishDoorPeek}
           />
@@ -2450,6 +2569,58 @@ function VillageMaisonsPageInner() {
           canExport={canExport}
           onClose={() => setPresentationOpen(false)}
         />
+
+        {equipmentCatalogOpen ? (
+          <VillageEquipmentCatalogModal
+            data={equipment}
+            maisonNumeros={maisons.map((m) => m.numero)}
+            canEdit={canEdit}
+            onClose={() => setEquipmentCatalogOpen(false)}
+            onChanged={setEquipment}
+          />
+        ) : null}
+
+        {equipmentMaison ? (
+          <VillageMaisonEquipmentModal
+            maisonNumero={equipmentMaison}
+            data={equipment}
+            canEdit={canEdit}
+            onClose={() => setEquipmentMaison(null)}
+            onChanged={setEquipment}
+          />
+        ) : null}
+
+        {equipmentListModal ? (
+          <DashboardListModal
+            title={equipmentListModal === 'complet' ? 'Maisons — équipements complets' : 'Maisons — équipements incomplets'}
+            columns={[
+              { key: 'numero', label: 'Maison' },
+              { key: 'type', label: 'Type' },
+              { key: 'occupant', label: 'Occupant' },
+              { key: 'etat', label: 'Équipements' },
+              { key: 'manquants', label: 'Manquants' },
+            ] satisfies DashboardListColumn[]}
+            rows={occupancy
+              .filter((m) => {
+                const complete = maisonEquipmentCompleteness(m.numero, equipment.types, equipment.items).complete;
+                return equipmentListModal === 'complet' ? complete : !complete;
+              })
+              .map((m): DashboardListRow => {
+                const equip = maisonEquipmentCompleteness(m.numero, equipment.types, equipment.items);
+                return {
+                  id: m.numero,
+                  cells: {
+                    numero: m.numero,
+                    type: m.typeMaison || m.taille,
+                    occupant: maisonDisplayLabel(m),
+                    etat: equip.complete ? 'Complet' : 'Incomplet',
+                    manquants: equip.missing.join(', ') || '—',
+                  },
+                };
+              })}
+            onClose={() => setEquipmentListModal(null)}
+          />
+        ) : null}
       </div>
     </PermissionGate>
   );

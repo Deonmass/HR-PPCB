@@ -1,8 +1,13 @@
 'use client';
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import VillageEquipmentIcon from '@/components/village/VillageEquipmentIcon';
 import { formatDisplayName } from '@/lib/format-display-name';
 import { isSpouseStatut } from '@/lib/dependants-utils';
+import {
+  maisonEquipmentCompleteness,
+  type VillageEquipmentStoreData,
+} from '@/lib/village-equipment-types';
 import type { VillageMaisonOccupancy } from '@/lib/village-types';
 
 export type HouseDoorPhase = 'open' | 'closing';
@@ -28,7 +33,8 @@ export type HouseDoorActionIcon =
   | 'view'
   | 'delete'
   | 'add'
-  | 'cancel';
+  | 'cancel'
+  | 'equipment';
 
 export interface HouseDoorAction {
   id: string;
@@ -66,6 +72,8 @@ interface Props {
   phase: HouseDoorPhase;
   familyMembers?: HouseDoorFamilyMember[];
   actions?: HouseDoorAction[];
+  equipment?: VillageEquipmentStoreData;
+  onEquipmentClick?: () => void;
   onRequestClose: () => void;
   onClosed: () => void;
 }
@@ -237,6 +245,15 @@ function ActionIconSvg({ name }: { name: HouseDoorActionIcon }) {
       </svg>
     );
   }
+  if (name === 'equipment') {
+    return (
+      <svg {...props}>
+        <rect x="3.5" y="5" width="17" height="10.5" rx="2" />
+        <path d="M6.5 9h11M6.5 12h11" />
+        <path d="M8 18.5c.6.7 1.4.7 2 0s1.4-.7 2 0 1.4.7 2 0 1.4-.7 2 0" />
+      </svg>
+    );
+  }
   return (
     <svg {...props}>
       <path d="M12 5v14M5 12h14" />
@@ -275,6 +292,8 @@ export default function VillageHouseDoorModal({
   phase,
   familyMembers = [],
   actions = [],
+  equipment,
+  onEquipmentClick,
   onRequestClose,
   onClosed,
 }: Props) {
@@ -292,6 +311,10 @@ export default function VillageHouseDoorModal({
   );
   const occupant = maison.occupants[0];
   const occupied = maison.occupied && Boolean(occupant);
+  const equipmentTypes = equipment?.types.filter((type) => type.required) ?? [];
+  const equipmentState = equipment
+    ? maisonEquipmentCompleteness(maison.numero, equipment.types, equipment.items)
+    : null;
   const closingRef = useRef(false);
   const travelStartedRef = useRef(false);
 
@@ -517,6 +540,37 @@ export default function VillageHouseDoorModal({
                 ) : null}
               </dl>
 
+              {equipmentState && equipmentTypes.length > 0 ? (
+                <button
+                  type="button"
+                  className="village-house-door-modal-equip"
+                  onClick={onEquipmentClick}
+                  disabled={!interactive || !onEquipmentClick}
+                  tabIndex={interactive ? 0 : -1}
+                  title="Voir le détail — équipements"
+                >
+                  <span className="village-house-door-modal-equip-head">
+                    Équipements
+                    <em>{equipmentState.complete ? 'Complet' : 'Incomplet'}</em>
+                  </span>
+                  <span className="village-house-door-modal-equip-list">
+                    {equipmentTypes.map((type) => {
+                      const present = !equipmentState.missing.includes(type.name);
+                      return (
+                        <span
+                          key={type.id}
+                          className={present ? 'is-on' : 'is-off'}
+                          title={present ? `${type.name} présent` : `${type.name} absent`}
+                        >
+                          <VillageEquipmentIcon typeId={type.id} name={type.name} size={14} />
+                          <span>{type.name}</span>
+                        </span>
+                      );
+                    })}
+                  </span>
+                </button>
+              ) : null}
+
               {!occupied && assignAction ? (
                 <button
                   type="button"
@@ -552,11 +606,12 @@ export default function VillageHouseDoorModal({
                 <ul className="village-house-door-modal-room-list">
                   {sortedFamily.map((member, idx) => (
                     <li key={`${member.nom}-${idx}`}>
-                      <div className="village-house-door-modal-room-member">
-                        <strong>{formatDisplayName(member.nom)}</strong>
-                        <span>{memberRoleLabel(member.statut)}</span>
-                      </div>
-                      <span className="village-house-door-modal-room-age">
+                      <span className="village-house-door-modal-room-name">
+                        {formatDisplayName(member.nom)}
+                      </span>
+                      <span className="village-house-door-modal-room-meta">
+                        {memberRoleLabel(member.statut)}
+                        {' · '}
                         {formatAge(member.age)}
                       </span>
                     </li>

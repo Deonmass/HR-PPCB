@@ -518,6 +518,10 @@ function buildYearMonthly(data: GuestHouseStoreData, year: number): GuestHouseMo
   return points;
 }
 
+export async function getGuestHouseStore(): Promise<GuestHouseStoreData> {
+  return readStore();
+}
+
 export async function getGuestHouseBundle(): Promise<
   GuestHouseStoreData & {
     dashboard: GuestHouseDashboard;
@@ -907,6 +911,164 @@ async function resolveGuestLodging(
   );
   if (conflict) throw new Error('Cette chambre / cet hôtel est déjà réservé(e) sur cette période');
   return { roomId: nextRoomId, maisonNumero: undefined };
+}
+
+function normalizeLodgingKey(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '');
+}
+
+export function resolveGuestLodgingFromLabel(
+  data: GuestHouseStoreData,
+  label: string,
+): { roomId?: string; maisonNumero?: string } {
+  const raw = str(label);
+  if (!raw) throw new Error('Chambre requise');
+  const maisonMatch = raw.match(/^maison\s+(.+)$/i);
+  if (maisonMatch) {
+    return { maisonNumero: maisonMatch[1].trim() };
+  }
+  const key = normalizeLodgingKey(raw);
+  const room = data.rooms.find((item) => {
+    const candidates = [
+      roomDisplayName(item),
+      item.roomNumber,
+      item.roomName,
+      item.hotelName,
+      item.templateLabel,
+      `${item.roomNumber} ${item.roomName}`,
+    ];
+    return candidates.some((candidate) => normalizeLodgingKey(candidate || '') === key);
+  });
+  if (room) return { roomId: room.id };
+  throw new Error(`Chambre introuvable : ${raw}`);
+}
+
+export type GuestHouseDataImportInput = {
+  line: number;
+  numero?: string;
+  personName: string;
+  motif: string;
+  departement?: string;
+  matricule?: string;
+  chambre: string;
+  startDate: string;
+  startSlot?: GuestStaySlot | '';
+  endDate: string;
+  endSlot?: GuestStaySlot | '';
+  notes?: string;
+};
+
+export async function importGuestHouseDataRows(
+  rows: GuestHouseDataImportInput[],
+): Promise<{ created: number; updated: number; errors: string[] }> {
+  const data = await readStore();
+  let created = 0;
+  let updated = 0;
+  const errors: string[] = [];
+  const today = localTodayIso();
+  const slotNow = guestStaySlotAt();
+
+  for (const row of rows) {
+    try {
+      const personName = str(row.personName);
+      const motif = str(row.motif) || '—';
+      const startDate = str(row.startDate);
+      const endDate = str(row.endDate) || startDate;
+      if (!personName) throw new Error('Nom requis');
+      if (!parseIsoDate(startDate) || !parseIsoDate(endDate)) throw new Error('Dates invalides');
+      const startSlot = row.startSlot ? normalizeGuestStaySlot(row.startSlot, 'matin') : 'matin';
+      const endSlot = row.endSlot ? normalizeGuestStaySlot(row.endSlot, 'soir') : 'soir';
+      if (!isStayOrderValid(startDate, startSlot, endDate, endSlot)) {
+        throw new Error('La sortie doit être au même moment ou après l\'entrée');
+      }
+      const lodgingHint = resolveGuestLodgingFromLabel(data, row.chambre);
+      const existing = str(row.numero)
+        ? data.reservations.find((item) => item.numero.toLowerCase() === str(row.numero).toLowerCase())
+        : undefined;
+      const ended = stayHasEnded(
+        { startDate, endDate, startSlot, endSlot },
+        today,
+        slotNow,
+      );
+      let lodging: { roomId?: string; maisonNumero?: string };
+      if (ended) {
+        if (lodgingHint.maisonNumero) {
+          lodging = { maisonNumero: lodgingHint.maisonNumero };
+        } else if (lodgingHint.roomId && data.rooms.some((room) => room.id === lodgingHint.roomId)) {
+          lodging = { roomId: lodgingHint.roomId };
+        } else {
+          throw new Error('Chambre / hôtel introuvable');
+        }
+      } else {
+        lodging = await resolveGuestLodging(
+          data,
+          { startDate, endDate, startSlot, endSlot },
+          lodgingHint.roomId,
+          lodgingHint.maisonNumero,
+          existing?.id,
+        );
+      }
+      const now = new Date().toISOString();
+      if (existing) {
+        const next: GuestReservation = {
+          ...existing,
+          personName,
+          matricule: str(row.matricule) || undefined,
+          isAgent: Boolean(str(row.matricule) || existing.isAgent),
+          motif,
+          departement: str(row.departement) || existing.departement,
+          startDate,
+          startSlot,
+          endDate,
+          endSlot,
+          roomId: lodging.roomId,
+          maisonNumero: lodging.maisonNumero,
+          notes: str(row.notes) || undefined,
+          status: existing.status === 'pending' ? 'confirmed' : existing.status,
+          updatedAt: now,
+        };
+        const index = data.reservations.findIndex((item) => item.id === existing.id);
+        data.reservations[index] = next;
+        upsertStayPassage(data, next, now);
+        updated += 1;
+      } else {
+        const reservation: GuestReservation = {
+          id: randomUUID(),
+          numero: str(row.numero) || nextNumero(data.nextReservationSeq),
+          createdAt: now,
+          personName,
+          matricule: str(row.matricule) || undefined,
+          isAgent: Boolean(str(row.matricule)),
+          motif,
+          departement: str(row.departement) || undefined,
+          startDate,
+          startSlot,
+          endDate,
+          endSlot,
+          roomId: lodging.roomId,
+          maisonNumero: lodging.maisonNumero,
+          status: 'confirmed',
+          notes: str(row.notes) || undefined,
+          source: 'data-import',
+          updatedAt: now,
+        };
+        if (!str(row.numero)) data.nextReservationSeq += 1;
+        data.reservations.unshift(reservation);
+        upsertStayPassage(data, reservation, now);
+        created += 1;
+      }
+    } catch (err) {
+      errors.push(`Ligne ${row.line} : ${err instanceof Error ? err.message : 'Import impossible'}`);
+    }
+  }
+
+  if (created || updated) await writeStore(data);
+  return { created, updated, errors };
 }
 
 function upsertStayPassage(

@@ -32,6 +32,7 @@ export const DURABLE_VILLAGE_AFFECTATION_HISTORY_KEY = 'data/village/affectation
 export const DURABLE_VILLAGE_AFFECTATION_SUGGESTIONS_KEY = 'data/village/affectation-suggestions.json';
 export const DURABLE_VILLAGE_PRESENTATION_KEY = 'data/village/presentation.json';
 export const DURABLE_VILLAGE_ELIGIBILITE_KEY = 'data/village/eligibilite.json';
+export const DURABLE_VILLAGE_EQUIPEMENTS_KEY = 'data/village/equipements.json';
 export const DURABLE_FACTURES_SUIVI_KEY = 'data/factures-fournisseurs/factures.json';
 export const DURABLE_FOURNISSEURS_KEY = 'data/factures-fournisseurs/fournisseurs.json';
 export const DURABLE_PROJECTS_KEY = 'data/projects/projects.json';
