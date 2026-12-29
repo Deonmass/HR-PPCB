@@ -60,6 +60,8 @@ export interface GuestReservation {
   matricule?: string;
   isAgent: boolean;
   motif: string;
+  /** Département (agent) ou organisme / société (externe). */
+  departement?: string;
   startDate: string;
   /** Créneau d'entrée. Absent = matin (jour entier pour l'historique). */
   startSlot?: import('./guest-stay-slot').GuestStaySlot;
@@ -135,11 +137,13 @@ export interface GuestReservationInput {
   matricule?: string;
   isAgent?: boolean;
   motif: string;
+  departement?: string;
   startDate: string;
   startSlot?: import('./guest-stay-slot').GuestStaySlot;
   endDate: string;
   endSlot?: import('./guest-stay-slot').GuestStaySlot;
   roomId?: string;
+  maisonNumero?: string;
   notes?: string;
   company?: string;
   mission?: string;

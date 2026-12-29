@@ -104,3 +104,10 @@ export function stayHasEnded(item: GuestStayBounds, date: string, slot: GuestSta
   const slots = effectiveStaySlots(item);
   return stayBoundRank(date, slot) > stayBoundRank(item.endDate, slots.endSlot);
 }
+
+/** Le séjour a déjà commencé à ce jour / créneau. */
+export function stayHasStarted(item: GuestStayBounds, date: string, slot: GuestStaySlot): boolean {
+  if (!item.startDate) return false;
+  const slots = effectiveStaySlots(item);
+  return stayBoundRank(date, slot) >= stayBoundRank(item.startDate, slots.startSlot);
+}

@@ -23293,6 +23293,32 @@ html:not([data-theme='light']) .guest-house-floorplan-roof {
 }
 
 /* ââ Reservation drawer form ââââââââââââââââââââââââââââââââ */
+.modal-overlay.guest-house-data-overlay {
+  z-index: 2900;
+}
+
+.guest-house-data-modal {
+  width: min(720px, 96vw);
+  max-width: min(720px, 96vw);
+  background: var(--panel, #111116);
+}
+
+.guest-house-data-modal .modal-header,
+.guest-house-data-modal .modal-footer {
+  background: var(--panel, #111116);
+}
+
+.guest-house-data-modal .modal-body {
+  padding: 1rem 1.15rem 1.15rem;
+}
+
+html[data-theme='light'] .guest-house-data-modal,
+html[data-theme='light'] .guest-house-data-modal .modal-header,
+html[data-theme='light'] .guest-house-data-modal .modal-footer,
+html[data-theme='light'] .guest-house-data-modal .modal-body {
+  background: #fff;
+}
+
 .guest-house-res-form {
   display: flex;
   flex-direction: column;
@@ -24059,9 +24085,20 @@ html:not([data-theme='light']) .guest-house-res-toggle button.is-active {
 }
 
 .guest-house-status-pill.is-confirmed,
-.guest-house-status-pill.is-completed {
+.guest-house-status-pill.is-completed,
+.guest-house-status-pill.is-en-cours {
   background: color-mix(in srgb, #22c55e 18%, transparent);
   color: #15803d;
+}
+
+.guest-house-status-pill.is-en-reservation {
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  color: #b45309;
+}
+
+.guest-house-status-pill.is-termine {
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+  color: var(--muted);
 }
 
 .guest-house-status-pill.is-rejected,
@@ -24457,6 +24494,39 @@ html:not([data-theme='light']) .guest-house-room-card.is-reserved {
 .guest-house-table-occupations td:nth-child(6) { width: 10%; }
 .guest-house-table-occupations th:nth-child(7),
 .guest-house-table-occupations td:nth-child(7) { width: 11%; }
+
+/* Données : Ref | Nom | Dép. | Chambre | Entrée | Sortie | Nbr jrs | Statut */
+.guest-house-table-data {
+  min-width: 980px;
+}
+.guest-house-table-data th:nth-child(1),
+.guest-house-table-data td:nth-child(1) { width: 12%; }
+.guest-house-table-data th:nth-child(2),
+.guest-house-table-data td:nth-child(2) { width: 20%; }
+.guest-house-table-data th:nth-child(3),
+.guest-house-table-data td:nth-child(3) { width: 11%; }
+.guest-house-table-data th:nth-child(4),
+.guest-house-table-data td:nth-child(4) { width: 12%; }
+.guest-house-table-data th:nth-child(5),
+.guest-house-table-data td:nth-child(5) { width: 11%; }
+.guest-house-table-data th:nth-child(6),
+.guest-house-table-data td:nth-child(6) { width: 11%; }
+.guest-house-table-data th:nth-child(7),
+.guest-house-table-data td:nth-child(7) { width: 13%; }
+.guest-house-table-data th:nth-child(8),
+.guest-house-table-data td:nth-child(8) { width: 10%; }
+
+.guest-house-stay-bound {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.guest-house-stay-bound .text-muted {
+  font-size: 0.68rem;
+}
 
 .guest-house-serial-cell {
   font-variant-numeric: tabular-nums;
@@ -25227,10 +25297,24 @@ html[data-theme='dark'] .guest-house-status-pill {
 
 html:not([data-theme='light']) .guest-house-status-pill.is-confirmed,
 html:not([data-theme='light']) .guest-house-status-pill.is-completed,
+html:not([data-theme='light']) .guest-house-status-pill.is-en-cours,
 html[data-theme='dark'] .guest-house-status-pill.is-confirmed,
-html[data-theme='dark'] .guest-house-status-pill.is-completed {
+html[data-theme='dark'] .guest-house-status-pill.is-completed,
+html[data-theme='dark'] .guest-house-status-pill.is-en-cours {
   background: rgba(34, 197, 94, 0.18);
   color: #86efac;
+}
+
+html:not([data-theme='light']) .guest-house-status-pill.is-en-reservation,
+html[data-theme='dark'] .guest-house-status-pill.is-en-reservation {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+html:not([data-theme='light']) .guest-house-status-pill.is-termine,
+html[data-theme='dark'] .guest-house-status-pill.is-termine {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
 }
 
 html:not([data-theme='light']) .guest-house-status-pill.is-rejected,

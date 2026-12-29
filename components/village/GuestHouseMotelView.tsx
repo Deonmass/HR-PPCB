@@ -334,7 +334,7 @@ function buildRoomMenuItems(opts: {
   if (canEdit && linkedReservation && onEditReservation) {
     items.push({
       id: 'edit-reservation',
-      label: 'Modifier la réservation',
+      label: 'Modifier la donnée',
       icon: 'edit',
       onClick: () => onEditReservation(linkedReservation),
     });
@@ -654,10 +654,10 @@ export default function GuestHouseMotelView({
                         type="button"
                         className="btn btn-primary btn-sm btn-with-icon"
                         onClick={() => onCreateReservation()}
-                        title="Nouvelle réservation"
+                        title="Nouvelle donnée"
                       >
                         <IconPlus size={13} />
-                        Réservation
+                        Donnée
                       </button>
                     ) : null}
                   </div>
@@ -905,10 +905,10 @@ export default function GuestHouseMotelView({
                       type="button"
                       className="btn btn-primary btn-sm btn-with-icon"
                       onClick={() => onCreateReservation()}
-                      title="Nouvelle réservation"
+                      title="Nouvelle donnée"
                     >
                       <IconPlus size={13} />
-                      Réservation
+                      Donnée
                     </button>
                   ) : null}
                   {canCreate && isKimpese && onCreateKimpeseHotel ? (
@@ -1021,7 +1021,7 @@ export default function GuestHouseMotelView({
                               if (canEdit && linkedReservation && onEditReservation) {
                                 actions.push({
                                   id: 'edit-reservation',
-                                  label: 'Modifier la réservation',
+                                  label: 'Modifier la donnée',
                                   icon: 'edit',
                                   onClick: () => {
                                     closeUnitDoor();
@@ -1066,7 +1066,7 @@ export default function GuestHouseMotelView({
                                   ...(linkedReservation
                                     ? [
                                         {
-                                          label: 'Réservation',
+                                          label: 'Réf.',
                                           value: linkedReservation.numero,
                                         },
                                         {

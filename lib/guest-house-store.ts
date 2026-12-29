@@ -188,6 +188,7 @@ function normalizeReservation(raw: Partial<GuestReservation>): GuestReservation 
     matricule: str(raw.matricule) || undefined,
     isAgent: Boolean(raw.isAgent || str(raw.matricule)),
     motif: str(raw.motif) || '—',
+    departement: str(raw.departement) || undefined,
     startDate,
     startSlot: raw.startSlot ? normalizeGuestStaySlot(raw.startSlot, 'matin') : undefined,
     endDate,
@@ -850,6 +851,100 @@ export async function deleteGuestRoom(id: string): Promise<boolean> {
   return true;
 }
 
+function lodgingOccupies(item: GuestReservation): boolean {
+  return item.status === 'confirmed' || item.status === 'pending' || item.status === 'completed';
+}
+
+async function resolveGuestLodging(
+  data: GuestHouseStoreData,
+  stay: {
+    startDate: string;
+    endDate: string;
+    startSlot?: GuestStaySlot | null;
+    endSlot?: GuestStaySlot | null;
+  },
+  roomId?: string,
+  maisonNumero?: string,
+  excludeId?: string,
+): Promise<{ roomId?: string; maisonNumero?: string }> {
+  const nextMaison = str(maisonNumero) || undefined;
+  const nextRoomId = nextMaison ? undefined : (str(roomId) || undefined);
+  if (!nextRoomId && !nextMaison) {
+    throw new Error('Attribuez une chambre, un hôtel Kimpese ou une maison vide');
+  }
+
+  if (nextMaison) {
+    const empty = await listEmptyMaisonsForGuestHouse(data, {
+      startDate: stay.startDate,
+      endDate: stay.endDate,
+      startSlot: stay.startSlot,
+      endSlot: stay.endSlot,
+      excludeReservationId: excludeId,
+    });
+    const maison = empty.find(
+      (m) => m.numero.trim().toLowerCase() === nextMaison.toLowerCase(),
+    );
+    if (!maison) {
+      throw new Error(
+        'Maison introuvable, déjà occupée (affectation permanente), ou pleine (max 5 personnes)',
+      );
+    }
+    if (maison.guestLodgers >= GUEST_HOUSE_MAISON_CAPACITY) {
+      throw new Error(`Maison pleine (max ${GUEST_HOUSE_MAISON_CAPACITY} personnes)`);
+    }
+    return { roomId: undefined, maisonNumero: nextMaison };
+  }
+
+  const roomExists = data.rooms.some((room) => room.id === nextRoomId);
+  if (!roomExists) throw new Error('Chambre / hôtel introuvable');
+  const conflict = data.reservations.some(
+    (item) =>
+      item.id !== excludeId
+      && lodgingOccupies(item)
+      && item.status !== 'completed'
+      && item.roomId === nextRoomId
+      && staysOverlap(item, stay),
+  );
+  if (conflict) throw new Error('Cette chambre / cet hôtel est déjà réservé(e) sur cette période');
+  return { roomId: nextRoomId, maisonNumero: undefined };
+}
+
+function upsertStayPassage(
+  data: GuestHouseStoreData,
+  reservation: GuestReservation,
+  now: string,
+): void {
+  if (!reservation.roomId && !reservation.maisonNumero) return;
+  const existingPassage = data.passages.find((p) => p.reservationId === reservation.id);
+  if (!existingPassage) {
+    data.passages.unshift({
+      id: randomUUID(),
+      roomId: reservation.roomId || '',
+      maisonNumero: reservation.maisonNumero,
+      reservationId: reservation.id,
+      numero: reservation.numero,
+      personName: reservation.personName,
+      matricule: reservation.matricule,
+      motif: reservation.motif,
+      startDate: reservation.startDate,
+      startSlot: reservation.startSlot,
+      endDate: reservation.endDate,
+      endSlot: reservation.endSlot,
+      checkedInAt: now,
+    });
+    return;
+  }
+  existingPassage.roomId = reservation.roomId || '';
+  existingPassage.maisonNumero = reservation.maisonNumero;
+  existingPassage.personName = reservation.personName;
+  existingPassage.matricule = reservation.matricule;
+  existingPassage.motif = reservation.motif;
+  existingPassage.startDate = reservation.startDate;
+  existingPassage.startSlot = reservation.startSlot;
+  existingPassage.endDate = reservation.endDate;
+  existingPassage.endSlot = reservation.endSlot;
+}
+
 export async function createGuestReservation(input: GuestReservationInput): Promise<GuestReservation> {
   const personName = str(input.personName);
   const motif = str(input.motif);
@@ -865,6 +960,12 @@ export async function createGuestReservation(input: GuestReservationInput): Prom
   }
 
   const data = await readStore();
+  const lodging = await resolveGuestLodging(
+    data,
+    { startDate, endDate, startSlot, endSlot },
+    input.roomId,
+    input.maisonNumero,
+  );
   const now = new Date().toISOString();
   const reservation: GuestReservation = {
     id: randomUUID(),
@@ -874,12 +975,14 @@ export async function createGuestReservation(input: GuestReservationInput): Prom
     matricule: str(input.matricule) || undefined,
     isAgent: Boolean(input.isAgent || str(input.matricule)),
     motif,
+    departement: str(input.departement) || str(input.company) || undefined,
     startDate,
     startSlot,
     endDate,
     endSlot,
-    roomId: str(input.roomId) || undefined,
-    status: 'pending',
+    roomId: lodging.roomId,
+    maisonNumero: lodging.maisonNumero,
+    status: 'confirmed',
     notes: str(input.notes) || undefined,
     company: str(input.company) || undefined,
     mission: str(input.mission) || undefined,
@@ -892,6 +995,7 @@ export async function createGuestReservation(input: GuestReservationInput): Prom
   };
   data.nextReservationSeq += 1;
   data.reservations.unshift(reservation);
+  upsertStayPassage(data, reservation, now);
   await writeStore(data);
   return reservation;
 }
@@ -921,17 +1025,18 @@ export async function updateGuestReservation(
   if (index < 0) throw new Error('Réservation introuvable');
   const current = data.reservations[index];
 
-  // Réservation confirmée avec chambre : vérifier les conflits sur la nouvelle période.
-  if (current.status === 'confirmed' && current.roomId) {
-    const conflict = data.reservations.some(
-      (item) =>
-        item.id !== id
-        && item.status === 'confirmed'
-        && item.roomId === current.roomId
-        && staysOverlap(item, { startDate, endDate, startSlot: orderStart, endSlot: orderEnd }),
-    );
-    if (conflict) throw new Error('Cette chambre / cet hôtel est déjà réservé(e) sur cette période');
-  }
+  const nextStartSlot = startSlot ?? current.startSlot;
+  const nextEndSlot = endSlot ?? current.endSlot;
+  const lodgingProvided = input.roomId !== undefined || input.maisonNumero !== undefined;
+  const lodging = lodgingProvided || current.roomId || current.maisonNumero
+    ? await resolveGuestLodging(
+        data,
+        { startDate, endDate, startSlot: orderStart, endSlot: orderEnd },
+        lodgingProvided ? input.roomId : current.roomId,
+        lodgingProvided ? input.maisonNumero : current.maisonNumero,
+        id,
+      )
+    : { roomId: current.roomId, maisonNumero: current.maisonNumero };
 
   const now = new Date().toISOString();
   const updated: GuestReservation = {
@@ -940,10 +1045,14 @@ export async function updateGuestReservation(
     matricule: str(input.matricule) || undefined,
     isAgent: Boolean(input.isAgent || str(input.matricule)),
     motif,
+    departement: str(input.departement) || str(input.company) || current.departement,
     startDate,
-    startSlot: startSlot ?? current.startSlot,
+    startSlot: nextStartSlot,
     endDate,
-    endSlot: endSlot ?? current.endSlot,
+    endSlot: nextEndSlot,
+    roomId: lodging.roomId,
+    maisonNumero: lodging.maisonNumero,
+    status: current.status === 'pending' ? 'confirmed' : current.status,
     notes: str(input.notes) || undefined,
     company: str(input.company) || undefined,
     mission: str(input.mission) || undefined,
@@ -952,18 +1061,7 @@ export async function updateGuestReservation(
     updatedAt: now,
   };
   data.reservations[index] = updated;
-
-  // Synchronise le passage lié (identité / dates).
-  const passage = data.passages.find((p) => p.reservationId === id);
-  if (passage) {
-    passage.personName = updated.personName;
-    passage.matricule = updated.matricule;
-    passage.motif = updated.motif;
-    passage.startDate = updated.startDate;
-    passage.startSlot = updated.startSlot;
-    passage.endDate = updated.endDate;
-    passage.endSlot = updated.endSlot;
-  }
+  upsertStayPassage(data, updated, now);
 
   await writeStore(data);
   return updated;

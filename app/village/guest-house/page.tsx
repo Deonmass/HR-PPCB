@@ -27,11 +27,13 @@ import type {
 import {
   GUEST_STAY_SLOT_LABELS,
   GUEST_STAY_SLOTS,
+  effectiveStaySlots,
   guestStaySlotAt,
   isStayOrderValid,
   localTodayIso,
   stayCoversMoment,
   stayHasEnded,
+  stayHasStarted,
   staysOverlap,
   type GuestStaySlot,
 } from '@/lib/guest-stay-slot';
@@ -43,7 +45,7 @@ import {
 } from '@/lib/guest-house-types';
 import type { Employee } from '@/lib/types';
 import { formatRate, ratioToRate } from '@/lib/format-rate';
-import { confirmAction, confirmDelete, showError, showSuccess } from '@/lib/swal';
+import { confirmDelete, showError, showSuccess } from '@/lib/swal';
 import {
   buildColumnFilterValues,
   countActiveColumnFilters,
@@ -51,22 +53,32 @@ import {
 } from '@/lib/table-column-filters';
 
 type Tab = 'dashboard' | 'reservations' | 'rooms';
-type DrawerKind = 'room' | 'reservation' | 'confirm' | 'history';
+type DrawerKind = 'room' | 'reservation' | 'history';
 type KpiModal = 'rooms' | 'occupied' | 'empty' | 'pending' | 'kimpese' | 'occupancy' | null;
-type ReservationsPane = 'reservations' | 'occupations';
-type ValidatedSubTab = 'approved' | 'rejected';
+type StayDisplayStatus = 'en-cours' | 'en-reservation' | 'termine';
 
-type PendingFilterKey = 'numero' | 'personne' | 'motif' | 'periode' | 'jours';
-type ValidatedFilterKey = 'numero' | 'personne' | 'chambre' | 'periode' | 'nbrJours' | 'restant';
+type DataFilterKey =
+  | 'numero'
+  | 'personne'
+  | 'departement'
+  | 'chambre'
+  | 'entree'
+  | 'sortie'
+  | 'nbrJours'
+  | 'statut';
 type KimpeseFilterKey = 'numero' | 'personne' | 'hotel' | 'periode' | 'restant';
 type EndingFilterKey = 'numero' | 'personne' | 'chambre' | 'lieu' | 'fin' | 'jours';
 type FutureFilterKey = 'numero' | 'personne' | 'chambre' | 'debut' | 'fin' | 'statut';
 
-const EMPTY_PENDING: Record<PendingFilterKey, string[]> = {
-  numero: [], personne: [], motif: [], periode: [], jours: [],
-};
-const EMPTY_VALIDATED: Record<ValidatedFilterKey, string[]> = {
-  numero: [], personne: [], chambre: [], periode: [], nbrJours: [], restant: [],
+const EMPTY_DATA: Record<DataFilterKey, string[]> = {
+  numero: [],
+  personne: [],
+  departement: [],
+  chambre: [],
+  entree: [],
+  sortie: [],
+  nbrJours: [],
+  statut: [],
 };
 const EMPTY_KIMPESE: Record<KimpeseFilterKey, string[]> = {
   numero: [], personne: [], hotel: [], periode: [], restant: [],
@@ -209,23 +221,6 @@ function IconPlus({ size = 14 }: { size?: number }) {
   );
 }
 
-function IconCheck({ size = 14 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} {...iconProps}>
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
-function IconX({ size = 14 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} {...iconProps}>
-      <line x1="18" y1="6" x2="6" y2="18" />
-      <line x1="6" y1="6" x2="18" y2="18" />
-    </svg>
-  );
-}
-
 function IconChevron({ size = 14 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} {...iconProps}>
@@ -327,7 +322,72 @@ function stayDayCount(startDate: string, endDate: string): number {
 function formatStayPoint(date: string, slot?: GuestStaySlot | null): string {
   const label = formatDate(date);
   if (!slot) return label;
-  return `${label} ${GUEST_STAY_SLOT_LABELS[slot]}`;
+  return `${label} · ${GUEST_STAY_SLOT_LABELS[slot]}`;
+}
+
+function formatStayBound(
+  date: string,
+  slot: GuestStaySlot | null | undefined,
+  fallback: GuestStaySlot,
+): string {
+  return formatStayPoint(date, slot || fallback);
+}
+
+function StayBoundCell({
+  date,
+  slot,
+  fallback,
+}: {
+  date: string;
+  slot?: GuestStaySlot | null;
+  fallback: GuestStaySlot;
+}) {
+  const resolved = slot || fallback;
+  return (
+    <div className="guest-house-stay-bound">
+      <span>{formatDate(date)}</span>
+      <span className="text-muted">{GUEST_STAY_SLOT_LABELS[resolved]}</span>
+    </div>
+  );
+}
+
+function isListedStay(item: GuestReservation): boolean {
+  return item.status !== 'rejected' && item.status !== 'cancelled';
+}
+
+function stayDisplayStatus(
+  item: GuestReservation,
+  today: string,
+  slot: GuestStaySlot,
+): StayDisplayStatus {
+  if (stayHasEnded(item, today, slot)) return 'termine';
+  if (!stayHasStarted(item, today, slot)) return 'en-reservation';
+  return 'en-cours';
+}
+
+function stayDisplayStatusLabel(status: StayDisplayStatus): string {
+  switch (status) {
+    case 'en-cours': return 'En cours';
+    case 'en-reservation': return 'En réservation';
+    case 'termine': return 'Terminé';
+    default: return status;
+  }
+}
+
+function formatNbrJoursRestants(
+  item: GuestReservation,
+  today: string,
+  slot: GuestStaySlot,
+): string {
+  const total = stayDayCount(item.startDate, item.endDate);
+  const status = stayDisplayStatus(item, today, slot);
+  if (status === 'termine') return `${total} j (0 restant)`;
+  if (status === 'en-reservation') {
+    return `${total} j (${total} restant${total > 1 ? 's' : ''})`;
+  }
+  const left = Math.max(0, remainingDays(item.endDate));
+  if (left <= 0) return `${total} j (aujourd’hui)`;
+  return `${total} j (${left} restant${left > 1 ? 's' : ''})`;
 }
 
 function formatStayRange(item: {
@@ -341,7 +401,12 @@ function formatStayRange(item: {
 
 function roomConflictDuring(
   roomId: string,
-  stay: GuestReservation,
+  stay: {
+    startDate: string;
+    endDate: string;
+    startSlot?: GuestStaySlot | null;
+    endSlot?: GuestStaySlot | null;
+  },
   items: GuestReservation[],
   excludeId?: string,
 ): GuestReservation | null {
@@ -458,13 +523,35 @@ function dateMonthKey(value: string): string {
 
 function statusLabel(status: GuestReservation['status']): string {
   switch (status) {
-    case 'pending': return 'En attente';
-    case 'confirmed': return 'Approuvé';
+    case 'pending': return 'En réservation';
+    case 'confirmed': return 'En cours';
     case 'rejected': return 'Rejeté';
     case 'cancelled': return 'Annulé';
     case 'completed': return 'Terminé';
     default: return status;
   }
+}
+
+function reservationDepLabel(
+  item: GuestReservation,
+  employeesByMatricule: Map<string, Employee>,
+): string {
+  const stored = (item.departement || '').trim();
+  if (stored) return stored;
+  const matricule = (item.matricule || '').trim();
+  if (matricule) {
+    const employee = employeesByMatricule.get(matricule);
+    const dep = (employee?.departement || '').trim();
+    if (dep) return dep;
+  }
+  const company = (item.company || '').trim();
+  if (company) return company;
+  return '—';
+}
+
+function reservationPersonLabel(item: GuestReservation): string {
+  const motif = personMotifSubtitle(item.motif);
+  return motif ? `${item.personName} — ${motif}` : item.personName;
 }
 
 function ReservationRow({
@@ -502,22 +589,31 @@ function ReservationRow({
 function ReservationDetailBody({
   item,
   roomsById,
+  employeesByMatricule,
+  today,
+  slot,
 }: {
   item: GuestReservation;
   roomsById: Map<string, GuestRoom>;
+  employeesByMatricule: Map<string, Employee>;
+  today: string;
+  slot: GuestStaySlot;
 }) {
   const room = item.roomId ? roomsById.get(item.roomId) : undefined;
   const lieu = room?.building ?? (item.maisonNumero ? 'Village' : '—');
   const logement = lodgingLabel(item, roomsById);
+  const slots = effectiveStaySlots(item);
+  const displayStatus = stayDisplayStatus(item, today, slot);
   const rows: Array<{ label: string; value: string; wide?: boolean }> = [
     { label: 'Personne', value: item.personName || '—', wide: true },
     ...(item.isAgent && item.matricule ? [{ label: 'Matricule', value: item.matricule }] : []),
-    { label: 'Motif', value: item.motif?.trim() || '—', wide: true },
-    { label: 'Logement', value: logement },
+    { label: 'Description', value: item.motif?.trim() || '—', wide: true },
+    { label: 'Dép.', value: reservationDepLabel(item, employeesByMatricule) },
+    { label: 'Chambre', value: logement },
     { label: 'Lieu', value: room && isKimpeseRoom(room) ? `${lieu} · hôtel externe` : lieu },
-    { label: 'Arrivée', value: formatStayPoint(item.startDate, item.startSlot) },
-    { label: 'Départ', value: formatStayPoint(item.endDate, item.endSlot) },
-    { label: 'Jours restants', value: formatDaysLeftDisplay(item.endDate) },
+    { label: 'Entrée', value: formatStayBound(item.startDate, item.startSlot, slots.startSlot) },
+    { label: 'Sortie', value: formatStayBound(item.endDate, item.endSlot, slots.endSlot) },
+    { label: 'Nbr jrs', value: formatNbrJoursRestants(item, today, slot) },
     ...(item.company ? [{ label: 'Société', value: item.company, wide: true }] : []),
     ...(item.mission ? [{ label: 'Mission', value: item.mission, wide: true }] : []),
     ...(item.phone ? [{ label: 'Téléphone', value: item.phone }] : []),
@@ -527,9 +623,11 @@ function ReservationDetailBody({
   return (
     <div className="guest-house-detail">
       <div className="guest-house-detail-head">
-        <span className={`guest-house-status-pill is-${item.status}`}>{statusLabel(item.status)}</span>
+        <span className={`guest-house-status-pill is-${displayStatus}`}>
+          {stayDisplayStatusLabel(displayStatus)}
+        </span>
         <span className={`guest-house-days-left${remainingDays(item.endDate) <= 2 ? ' is-critical' : ''}`}>
-          {formatDaysLeftDisplay(item.endDate)}
+          {formatNbrJoursRestants(item, today, slot)}
         </span>
       </div>
       <dl className="guest-house-detail-list">
@@ -603,7 +701,6 @@ export default function VillageGuestHousePage() {
     y: number;
     item: GuestReservation;
   } | null>(null);
-  const [confirmTarget, setConfirmTarget] = useState<GuestReservation | null>(null);
   const [historyRoom, setHistoryRoom] = useState<GuestRoom | null>(null);
   /** Expanded month keys (YYYY-MM) in the Historique drawer. */
   const [historyOpenMonths, setHistoryOpenMonths] = useState<string[]>([]);
@@ -611,8 +708,6 @@ export default function VillageGuestHousePage() {
   const [detailId, setDetailId] = useState<string | null>(null);
   /** Month key for the occupation-by-room modal (may differ from page filter). */
   const [occupancyDetailMonth, setOccupancyDetailMonth] = useState(currentMonthKey);
-  const [reservationsPane, setReservationsPane] = useState<ReservationsPane>('reservations');
-  const [validatedSubTab, setValidatedSubTab] = useState<ValidatedSubTab>('approved');
   /** Shared month filter for lists, dashboard KPIs, occupancy, and export. */
   const [viewMonth, setViewMonth] = useState(currentMonthKey);
   /** Jour et créneau locaux : une sortie matin libère la chambre dès midi. */
@@ -627,10 +722,8 @@ export default function VillageGuestHousePage() {
     }, 30_000);
     return () => window.clearInterval(id);
   }, []);
-  const [pendingColFilters, setPendingColFilters] =
-    useState<Record<PendingFilterKey, string[]>>(EMPTY_PENDING);
-  const [validatedColFilters, setValidatedColFilters] =
-    useState<Record<ValidatedFilterKey, string[]>>(EMPTY_VALIDATED);
+  const [dataColFilters, setDataColFilters] =
+    useState<Record<DataFilterKey, string[]>>(EMPTY_DATA);
   const [kimpeseColFilters, setKimpeseColFilters] =
     useState<Record<KimpeseFilterKey, string[]>>(EMPTY_KIMPESE);
   const [endingColFilters, setEndingColFilters] =
@@ -652,6 +745,7 @@ export default function VillageGuestHousePage() {
     matricule: '',
     isAgent: true,
     motif: '',
+    departement: '',
     startDate: '',
     startSlot: 'midi' as GuestStaySlot,
     endDate: '',
@@ -664,8 +758,6 @@ export default function VillageGuestHousePage() {
     roomId: '',
     maisonNumero: '',
   });
-  const [confirmRoomId, setConfirmRoomId] = useState('');
-  const [confirmMaisonNumero, setConfirmMaisonNumero] = useState('');
   const [saving, setSaving] = useState(false);
   /** Réservation dont une action (rejet / suppression) est en cours — pour le spinner de ligne. */
   const [rowBusyId, setRowBusyId] = useState<string | null>(null);
@@ -673,6 +765,10 @@ export default function VillageGuestHousePage() {
   const roomsById = useMemo(
     () => new Map(rooms.map((room) => [room.id, room])),
     [rooms],
+  );
+  const employeesByMatricule = useMemo(
+    () => new Map(employees.map((employee) => [employee.matricule, employee])),
+    [employees],
   );
 
   const load = useCallback(async (isRefresh = false) => {
@@ -717,113 +813,74 @@ export default function VillageGuestHousePage() {
     void load();
   }, [load]);
 
-  const pendingAll = useMemo(
-    () => reservations.filter((item) => item.status === 'pending'),
-    [reservations],
-  );
   const monthReservations = useMemo(
     () => reservations.filter((item) => overlapsMonth(item.startDate, item.endDate, viewMonth)),
     [reservations, viewMonth],
   );
+  const listedMonthReservations = useMemo(
+    () => monthReservations.filter(isListedStay),
+    [monthReservations],
+  );
   const pending = useMemo(
-    () => monthReservations.filter((item) => item.status === 'pending'),
-    [monthReservations],
-  );
-  const approved = useMemo(
-    () => monthReservations.filter((item) => item.status === 'confirmed' || item.status === 'completed'),
-    [monthReservations],
-  );
-  const rejected = useMemo(
-    () => monthReservations.filter((item) => item.status === 'rejected' || item.status === 'cancelled'),
-    [monthReservations],
-  );
-  const validatedList = validatedSubTab === 'approved' ? approved : rejected;
-
-  const pendingPeriod = (item: GuestReservation) => formatStayRange(item);
-
-  const pendingMotif = (item: GuestReservation) =>
-    IMPORT_MOTIF_RE.test(item.motif.trim()) ? '—' : (item.motif || '—');
-
-  const pendingFilterValues = useMemo(
-    () =>
-      buildColumnFilterValues(pending, {
-        numero: (item) => item.numero,
-        personne: (item) => item.personName,
-        motif: (item) => pendingMotif(item),
-        periode: (item) => pendingPeriod(item),
-        jours: (item) => `${remainingDays(item.endDate)} j`,
-      }),
-    [pending],
+    () => listedMonthReservations.filter((item) => (
+      stayDisplayStatus(item, presence.today, presence.slot) === 'en-reservation'
+    )),
+    [listedMonthReservations, presence],
   );
 
-  const filteredPending = useMemo(
-    () =>
-      pending.filter(
-        (item) =>
-          matchesColumnFilter(pendingColFilters.numero, item.numero) &&
-          matchesColumnFilter(pendingColFilters.personne, item.personName) &&
-          matchesColumnFilter(pendingColFilters.motif, pendingMotif(item)) &&
-          matchesColumnFilter(pendingColFilters.periode, pendingPeriod(item)) &&
-          matchesColumnFilter(pendingColFilters.jours, `${remainingDays(item.endDate)} j`),
-      ),
-    [pending, pendingColFilters],
-  );
-
-  const pendingActiveCount = useMemo(
-    () => countActiveColumnFilters(pendingColFilters),
-    [pendingColFilters],
-  );
-
-  const setPendingColFilter = (key: PendingFilterKey) => (next: string[]) => {
-    setPendingColFilters((prev) => ({ ...prev, [key]: next }));
+  const dataEntree = (item: GuestReservation) => {
+    const slots = effectiveStaySlots(item);
+    return formatStayBound(item.startDate, item.startSlot, slots.startSlot);
   };
-
-  const validatedChambre = (item: GuestReservation) => {
-    if (!item.roomId) return '—';
-    const room = roomsById.get(item.roomId);
-    return room ? roomDisplayName(room) : '—';
+  const dataSortie = (item: GuestReservation) => {
+    const slots = effectiveStaySlots(item);
+    return formatStayBound(item.endDate, item.endSlot, slots.endSlot);
   };
+  const dataChambre = (item: GuestReservation) => lodgingLabel(item, roomsById);
+  const dataDep = (item: GuestReservation) => reservationDepLabel(item, employeesByMatricule);
+  const dataNbrJours = (item: GuestReservation) =>
+    formatNbrJoursRestants(item, presence.today, presence.slot);
+  const dataStatut = (item: GuestReservation) =>
+    stayDisplayStatusLabel(stayDisplayStatus(item, presence.today, presence.slot));
 
-  const validatedFilterValues = useMemo(
+  const dataFilterValues = useMemo(
     () =>
-      buildColumnFilterValues(validatedList, {
+      buildColumnFilterValues(listedMonthReservations, {
         numero: (item) => item.numero,
-        personne: (item) => item.personName,
-        chambre: (item) => validatedChambre(item),
-        periode: (item) => pendingPeriod(item),
-        nbrJours: (item) => formatTempsEcoule(item.startDate, item.endDate),
-        restant: (item) => formatTempsRestant(item.startDate, item.endDate),
+        personne: (item) => reservationPersonLabel(item),
+        departement: (item) => dataDep(item),
+        chambre: (item) => dataChambre(item),
+        entree: (item) => dataEntree(item),
+        sortie: (item) => dataSortie(item),
+        nbrJours: (item) => dataNbrJours(item),
+        statut: (item) => dataStatut(item),
       }),
-    [validatedList, roomsById],
+    [listedMonthReservations, roomsById, employeesByMatricule, presence],
   );
 
-  const filteredValidated = useMemo(
+  const filteredData = useMemo(
     () =>
-      validatedList.filter(
+      listedMonthReservations.filter(
         (item) =>
-          matchesColumnFilter(validatedColFilters.numero, item.numero) &&
-          matchesColumnFilter(validatedColFilters.personne, item.personName) &&
-          matchesColumnFilter(validatedColFilters.chambre, validatedChambre(item)) &&
-          matchesColumnFilter(validatedColFilters.periode, pendingPeriod(item)) &&
-          matchesColumnFilter(
-            validatedColFilters.nbrJours,
-            formatTempsEcoule(item.startDate, item.endDate),
-          ) &&
-          matchesColumnFilter(
-            validatedColFilters.restant,
-            formatTempsRestant(item.startDate, item.endDate),
-          ),
+          matchesColumnFilter(dataColFilters.numero, item.numero) &&
+          matchesColumnFilter(dataColFilters.personne, reservationPersonLabel(item)) &&
+          matchesColumnFilter(dataColFilters.departement, dataDep(item)) &&
+          matchesColumnFilter(dataColFilters.chambre, dataChambre(item)) &&
+          matchesColumnFilter(dataColFilters.entree, dataEntree(item)) &&
+          matchesColumnFilter(dataColFilters.sortie, dataSortie(item)) &&
+          matchesColumnFilter(dataColFilters.nbrJours, dataNbrJours(item)) &&
+          matchesColumnFilter(dataColFilters.statut, dataStatut(item)),
       ),
-    [validatedList, validatedColFilters, roomsById],
+    [listedMonthReservations, dataColFilters, roomsById, employeesByMatricule, presence],
   );
 
-  const validatedActiveCount = useMemo(
-    () => countActiveColumnFilters(validatedColFilters),
-    [validatedColFilters],
+  const dataActiveCount = useMemo(
+    () => countActiveColumnFilters(dataColFilters),
+    [dataColFilters],
   );
 
-  const setValidatedColFilter = (key: ValidatedFilterKey) => (next: string[]) => {
-    setValidatedColFilters((prev) => ({ ...prev, [key]: next }));
+  const setDataColFilter = (key: DataFilterKey) => (next: string[]) => {
+    setDataColFilters((prev) => ({ ...prev, [key]: next }));
   };
 
   const roomOccupancy = useMemo(() => {
@@ -1134,9 +1191,14 @@ export default function VillageGuestHousePage() {
         chambre: (item) => `${item.roomNumber}${item.isKimpese ? ' · K' : ''}`,
         debut: (item) => formatDate(item.startDate),
         fin: (item) => formatDate(item.endDate),
-        statut: (item) => statusLabel(item.status),
+        statut: (item) => {
+          const full = reservations.find((row) => row.id === item.id);
+          return full
+            ? stayDisplayStatusLabel(stayDisplayStatus(full, presence.today, presence.slot))
+            : statusLabel(item.status);
+        },
       }),
-    [monthDashboard.futureReservations],
+    [monthDashboard.futureReservations, reservations, presence],
   );
 
   const filteredFuture = useMemo(
@@ -1151,9 +1213,17 @@ export default function VillageGuestHousePage() {
           ) &&
           matchesColumnFilter(futureColFilters.debut, formatDate(item.startDate)) &&
           matchesColumnFilter(futureColFilters.fin, formatDate(item.endDate)) &&
-          matchesColumnFilter(futureColFilters.statut, statusLabel(item.status)),
+          matchesColumnFilter(
+            futureColFilters.statut,
+            (() => {
+              const full = reservations.find((row) => row.id === item.id);
+              return full
+                ? stayDisplayStatusLabel(stayDisplayStatus(full, presence.today, presence.slot))
+                : statusLabel(item.status);
+            })(),
+          ),
       ),
-    [monthDashboard.futureReservations, futureColFilters],
+    [monthDashboard.futureReservations, futureColFilters, reservations, presence],
   );
 
   const futureActiveCount = useMemo(
@@ -1217,6 +1287,7 @@ export default function VillageGuestHousePage() {
       matricule: '',
       isAgent: true,
       motif: '',
+      departement: '',
       startDate: '',
       startSlot: 'midi' as GuestStaySlot,
       endDate: '',
@@ -1240,6 +1311,9 @@ export default function VillageGuestHousePage() {
       matricule: item.matricule || '',
       isAgent: Boolean(item.isAgent || item.matricule),
       motif: item.motif === '—' ? '' : item.motif,
+      departement: reservationDepLabel(item, employeesByMatricule) === '—'
+        ? ''
+        : reservationDepLabel(item, employeesByMatricule),
       startDate: item.startDate,
       startSlot: item.startSlot || 'matin',
       endDate: item.endDate,
@@ -1255,30 +1329,42 @@ export default function VillageGuestHousePage() {
     setDrawer('reservation');
   };
 
-  const openConfirm = (reservation: GuestReservation) => {
-    setConfirmTarget(reservation);
-    setConfirmRoomId(reservation.roomId || '');
-    setConfirmMaisonNumero(reservation.maisonNumero || '');
-    setDrawer('confirm');
-  };
+  const formStay = useMemo(() => ({
+    id: editingReservation?.id || '',
+    startDate: reservationForm.startDate,
+    endDate: reservationForm.endDate,
+    startSlot: reservationForm.startSlot,
+    endSlot: reservationForm.endSlot,
+    roomId: reservationForm.roomId,
+    maisonNumero: reservationForm.maisonNumero,
+    status: 'confirmed' as const,
+    personName: reservationForm.personName,
+    numero: editingReservation?.numero || '',
+    createdAt: '',
+    isAgent: reservationForm.isAgent,
+    motif: reservationForm.motif,
+    updatedAt: '',
+  }), [editingReservation, reservationForm]);
 
-  const confirmMaisonOptions = useMemo(() => {
-    if (!confirmTarget) return [] as Array<{
-      numero: string;
-      typeMaison: string;
-      taille: string;
-      lodgers: number;
-      remaining: number;
-    }>;
+  const formMaisonOptions = useMemo(() => {
+    if (!reservationForm.startDate || !reservationForm.endDate) {
+      return [] as Array<{
+        numero: string;
+        typeMaison: string;
+        taille: string;
+        lodgers: number;
+        remaining: number;
+      }>;
+    }
     return emptyMaisons
       .map((maison) => {
         const key = maison.numero.trim().toLowerCase();
         const lodgers = reservations.filter((item) => {
-          if (item.id === confirmTarget.id) return false;
-          if (item.status !== 'confirmed' && item.status !== 'completed') return false;
+          if (editingReservation && item.id === editingReservation.id) return false;
+          if (!isListedStay(item)) return false;
           if (!item.maisonNumero) return false;
           if (item.maisonNumero.trim().toLowerCase() !== key) return false;
-          return staysOverlap(confirmTarget, item);
+          return staysOverlap(formStay, item);
         }).length;
         return {
           ...maison,
@@ -1288,31 +1374,26 @@ export default function VillageGuestHousePage() {
       })
       .filter((m) => m.remaining > 0 && m.numero)
       .sort((a, b) => a.numero.localeCompare(b.numero, 'fr', { numeric: true }));
-  }, [confirmTarget, emptyMaisons, reservations]);
+  }, [reservationForm.startDate, reservationForm.endDate, emptyMaisons, reservations, editingReservation, formStay]);
 
-  const confirmRoomOptions = useMemo(() => {
-    if (!confirmTarget) {
-      return {
-        freeOnsite: [] as GuestRoom[],
-        busyOnsite: [] as Array<{ room: GuestRoom; conflict: GuestReservation }>,
-        kimpese: [] as GuestRoom[],
-        freeCount: 0,
-      };
-    }
+  const formRoomOptions = useMemo(() => {
     const freeOnsite: GuestRoom[] = [];
     const busyOnsite: Array<{ room: GuestRoom; conflict: GuestReservation }> = [];
     const kimpese: GuestRoom[] = [];
+    const canCheck = Boolean(reservationForm.startDate && reservationForm.endDate);
     for (const room of rooms) {
       if (isKimpeseRoom(room)) {
         kimpese.push(room);
         continue;
       }
-      const conflict = roomConflictDuring(
-        room.id,
-        confirmTarget,
-        reservations,
-        confirmTarget.id,
-      );
+      const conflict = canCheck
+        ? roomConflictDuring(
+            room.id,
+            formStay,
+            reservations,
+            editingReservation?.id,
+          )
+        : null;
       if (conflict) busyOnsite.push({ room, conflict });
       else freeOnsite.push(room);
     }
@@ -1323,57 +1404,37 @@ export default function VillageGuestHousePage() {
     busyOnsite.sort((a, b) => byBuilding(a.room, b.room));
     kimpese.sort((a, b) => roomDisplayName(a).localeCompare(roomDisplayName(b), 'fr'));
     return { freeOnsite, busyOnsite, kimpese, freeCount: freeOnsite.length };
-  }, [confirmTarget, rooms, reservations]);
+  }, [reservationForm.startDate, reservationForm.endDate, rooms, reservations, editingReservation, formStay]);
 
-  const confirmSelectedRoom = useMemo(
-    () => (confirmRoomId ? rooms.find((room) => room.id === confirmRoomId) ?? null : null),
-    [confirmRoomId, rooms],
-  );
-
-  const confirmSelectedMaison = useMemo(
-    () =>
-      confirmMaisonNumero
-        ? confirmMaisonOptions.find((m) => m.numero === confirmMaisonNumero) ?? null
-        : null,
-    [confirmMaisonNumero, confirmMaisonOptions],
-  );
-
-  const confirmSelectedBusy = useMemo(() => {
-    if (!confirmTarget || !confirmRoomId || !confirmSelectedRoom || isKimpeseRoom(confirmSelectedRoom)) {
-      return null;
-    }
-    return roomConflictDuring(
-      confirmRoomId,
-      confirmTarget,
-      reservations,
-      confirmTarget.id,
-    );
-  }, [confirmTarget, confirmRoomId, confirmSelectedRoom, reservations]);
-
-  const confirmLodgingValue = confirmMaisonNumero
-    ? `maison:${confirmMaisonNumero}`
-    : confirmRoomId
-      ? `room:${confirmRoomId}`
+  const formLodgingValue = reservationForm.maisonNumero
+    ? `maison:${reservationForm.maisonNumero}`
+    : reservationForm.roomId
+      ? `room:${reservationForm.roomId}`
       : '';
 
-  const setConfirmLodging = (value: string) => {
+  const setFormLodging = (value: string) => {
     if (value.startsWith('maison:')) {
-      setConfirmMaisonNumero(value.slice('maison:'.length));
-      setConfirmRoomId('');
+      setReservationForm((prev) => ({
+        ...prev,
+        maisonNumero: value.slice('maison:'.length),
+        roomId: '',
+      }));
       return;
     }
     if (value.startsWith('room:')) {
-      setConfirmRoomId(value.slice('room:'.length));
-      setConfirmMaisonNumero('');
+      setReservationForm((prev) => ({
+        ...prev,
+        roomId: value.slice('room:'.length),
+        maisonNumero: '',
+      }));
       return;
     }
-    setConfirmRoomId('');
-    setConfirmMaisonNumero('');
+    setReservationForm((prev) => ({ ...prev, roomId: '', maisonNumero: '' }));
   };
 
   const saveRoom = async () => {
     setSaving(true);
-    const returnToConfirm = Boolean(confirmTarget);
+    const returnToReservation = drawer === 'reservation';
     try {
       const res = await fetch('/api/village/guest-house', {
         method: 'POST',
@@ -1392,9 +1453,9 @@ export default function VillageGuestHousePage() {
       setDrawer(null);
       await showSuccess(editingRoom ? 'Chambre mise à jour' : 'Chambre créée');
       void load(true);
-      if (returnToConfirm) {
-        if (json.id) setConfirmRoomId(json.id);
-        setDrawer('confirm');
+      if (json.id && returnToReservation) {
+        setReservationForm((prev) => ({ ...prev, roomId: json.id, maisonNumero: '' }));
+        setDrawer('reservation');
       }
     } catch (err) {
       await showError(err instanceof Error ? err.message : 'Enregistrement impossible (réseau)');
@@ -1413,6 +1474,10 @@ export default function VillageGuestHousePage() {
       await showError('La sortie doit être au même moment ou après l\'entrée (matin, midi, soir).');
       return;
     }
+    if (!reservationForm.roomId && !reservationForm.maisonNumero) {
+      await showError('Choisissez une chambre, un hôtel ou une maison.');
+      return;
+    }
     setSaving(true);
     try {
       const res = await fetch('/api/village/guest-house', {
@@ -1422,13 +1487,8 @@ export default function VillageGuestHousePage() {
           entity: 'reservation',
           ...(editingReservation ? { action: 'update', id: editingReservation.id } : {}),
           ...reservationForm,
-          // À la création : proposition déjà ciblée sur la chambre / maison du plan
-          ...(editingReservation
-            ? {}
-            : {
-                roomId: reservationForm.maisonNumero ? '' : (reservationForm.roomId || undefined),
-                maisonNumero: reservationForm.maisonNumero || undefined,
-              }),
+          roomId: reservationForm.maisonNumero ? '' : (reservationForm.roomId || undefined),
+          maisonNumero: reservationForm.maisonNumero || undefined,
         }),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
@@ -1441,7 +1501,7 @@ export default function VillageGuestHousePage() {
       }
       setDrawer(null);
       setEditingReservation(null);
-      await showSuccess(editingReservation ? 'Réservation mise à jour' : 'Réservation créée');
+      await showSuccess(editingReservation ? 'Donnée mise à jour' : 'Donnée enregistrée');
       setTab('reservations');
       void load(true);
     } catch (err) {
@@ -1451,109 +1511,9 @@ export default function VillageGuestHousePage() {
     }
   };
 
-  const setStatus = async (
-    reservation: GuestReservation,
-    status: 'confirmed' | 'rejected' | 'cancelled',
-    roomId?: string,
-    maisonNumero?: string,
-  ) => {
-    setSaving(true);
-    setRowBusyId(reservation.id);
-    try {
-      const res = await fetch('/api/village/guest-house', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          entity: 'reservation',
-          action: 'status',
-          id: reservation.id,
-          status,
-          roomId: maisonNumero ? '' : roomId,
-          maisonNumero: maisonNumero || '',
-        }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) {
-        await showError(json.error || `Action impossible (HTTP ${res.status})`);
-        return;
-      }
-      setDrawer(null);
-      setConfirmTarget(null);
-      setConfirmRoomId('');
-      setConfirmMaisonNumero('');
-      await showSuccess(
-        status === 'confirmed' ? 'Réservation confirmée' : status === 'rejected' ? 'Réservation refusée' : 'Réservation annulée',
-      );
-      void load(true);
-    } catch (err) {
-      await showError(err instanceof Error ? err.message : 'Action impossible (réseau)');
-    } finally {
-      setSaving(false);
-      setRowBusyId(null);
-    }
-  };
-
-  const clearProposalDisplay = async (item: GuestReservation) => {
-    if (rowBusyId) return;
-    if (item.status !== 'pending') return;
-    if (!(await confirmAction(
-      'Retirer de l’affichage ?',
-      `${item.numero} — ${item.personName}. La chambre / maison redevient vide à l’écran ; la réservation reste en attente.`,
-      'Retirer l’affichage',
-    ))) {
-      return;
-    }
-    // Toujours masquer du placement provisoire local
-    setHiddenProposalIds((prev) => (
-      prev.includes(item.id) ? prev : [...prev, item.id]
-    ));
-    // S’il y a une attribution stockée, la retirer sans changer le statut
-    if (item.roomId || item.maisonNumero) {
-      setSaving(true);
-      setRowBusyId(item.id);
-      try {
-        const res = await fetch('/api/village/guest-house', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            entity: 'reservation',
-            action: 'clear-lodging',
-            id: item.id,
-          }),
-        });
-        const json = (await res.json().catch(() => ({}))) as { error?: string };
-        if (!res.ok) {
-          await showError(json.error || `Action impossible (HTTP ${res.status})`);
-          return;
-        }
-        await showSuccess('Affichage retiré — réservation toujours en attente');
-        void load(true);
-      } catch (err) {
-        await showError(err instanceof Error ? err.message : 'Action impossible (réseau)');
-      } finally {
-        setSaving(false);
-        setRowBusyId(null);
-      }
-      return;
-    }
-    await showSuccess('Affichage retiré — réservation toujours en attente');
-  };
-
-  const cancelReservation = async (item: GuestReservation) => {
-    if (rowBusyId) return;
-    if (!(await confirmAction(
-      'Annuler cette réservation ?',
-      `${item.numero} — ${item.personName}. La réservation sera annulée.`,
-      'Annuler la réservation',
-    ))) {
-      return;
-    }
-    await setStatus(item, 'cancelled', '');
-  };
-
   const removeReservation = async (item: GuestReservation) => {
     if (rowBusyId) return;
-    if (!(await confirmDelete('Supprimer cette réservation ?', `${item.numero} — ${item.personName}`))) {
+    if (!(await confirmDelete('Supprimer cette donnée ?', `${item.numero} — ${item.personName}`))) {
       return;
     }
     setRowBusyId(item.id);
@@ -1568,7 +1528,7 @@ export default function VillageGuestHousePage() {
         await showError(json.error || `Suppression impossible (HTTP ${res.status})`);
         return;
       }
-      await showSuccess('Réservation supprimée');
+      await showSuccess('Donnée supprimée');
       void load(true);
     } catch (err) {
       await showError(err instanceof Error ? err.message : 'Suppression impossible (réseau)');
@@ -1577,29 +1537,9 @@ export default function VillageGuestHousePage() {
     }
   };
 
-  /** Menu contextuel (clic droit) des réservations — modifier / supprimer. */
+  /** Menu contextuel (clic droit) des données — modifier / supprimer. */
   const reservationMenuItems = (item: GuestReservation): ContextMenuItem[] => {
     const items: ContextMenuItem[] = [];
-    if (canEdit && item.status === 'pending') {
-      items.push({
-        id: 'clear-proposal',
-        label: 'Annuler la proposition',
-        icon: 'cancel',
-        onClick: () => void clearProposalDisplay(item),
-      });
-      items.push({
-        id: 'validate',
-        label: 'Valider la réservation',
-        icon: 'permissions',
-        onClick: () => openConfirm(item),
-      });
-      items.push({
-        id: 'cancel-reservation',
-        label: 'Annuler la réservation',
-        icon: 'toggle',
-        onClick: () => void cancelReservation(item),
-      });
-    }
     if (canEdit) {
       items.push({
         id: 'edit',
@@ -1680,6 +1620,23 @@ export default function VillageGuestHousePage() {
       prev.length === 0 ? [roomPassagesByMonth[0].key] : prev
     ));
   }, [drawer, historyRoom, roomPassagesByMonth]);
+
+  useEffect(() => {
+    if (drawer !== 'reservation') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (document.body.classList.contains('swal2-shown')) return;
+      setDrawer(null);
+      setEditingReservation(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [drawer]);
 
   const roomsGrouped = useMemo(() => {
     const { today, slot } = presence;
@@ -1852,7 +1809,7 @@ export default function VillageGuestHousePage() {
         room: lodgingLabel(item, roomsById),
         start: formatDate(item.startDate),
         end: formatDate(item.endDate),
-        status: statusLabel(item.status),
+        status: stayDisplayStatusLabel(stayDisplayStatus(item, presence.today, presence.slot)),
       },
     });
     const mapRoom = (room: GuestRoom): DashboardListRow => ({
@@ -1914,7 +1871,7 @@ export default function VillageGuestHousePage() {
       };
     }
     return {
-      title: `Réservations en attente — ${monthLabelFr(viewMonth)}`,
+      title: `En réservation — ${monthLabelFr(viewMonth)}`,
       columns: reservationColumns,
       rows: pending.map(mapReservation),
     };
@@ -1954,8 +1911,10 @@ export default function VillageGuestHousePage() {
                     onClick={() => setTab('reservations')}
                   >
                     <IconCalendar size={13} />
-                    Réservation
-                    {pendingAll.length > 0 && <span className="employees-tab-count">{pendingAll.length}</span>}
+                    Donnée
+                    {listedMonthReservations.length > 0 && (
+                      <span className="employees-tab-count">{listedMonthReservations.length}</span>
+                    )}
                   </button>
                   <button
                     type="button"
@@ -2053,7 +2012,7 @@ export default function VillageGuestHousePage() {
                   onClick={() => setKpiModal('pending')}
                 >
                   <div className="guest-house-kpi-text">
-                    <div className="card-label">En attente</div>
+                    <div className="card-label">En réservation</div>
                     <div className="card-value">{monthDashboard.pendingReservations}</div>
                   </div>
                   <span className="guest-house-kpi-icon"><IconClock /></span>
@@ -2300,10 +2259,10 @@ export default function VillageGuestHousePage() {
                 </div>
 
                 <div className="panel panel-padded guest-house-alerts guest-house-future-panel">
-                  <h3>Réservations mois futurs</h3>
+                  <h3>Données mois futurs</h3>
                   {monthDashboard.futureReservations.length === 0 ? (
                     <div className="guest-house-panel-empty">
-                      <p className="text-muted">Aucune réservation après {monthLabelFr(viewMonth)}.</p>
+                      <p className="text-muted">Aucune donnée après {monthLabelFr(viewMonth)}.</p>
                     </div>
                   ) : (
                     <>
@@ -2387,9 +2346,17 @@ export default function VillageGuestHousePage() {
                               <td>{formatDate(item.startDate)}</td>
                               <td>{formatDate(item.endDate)}</td>
                               <td className="guest-house-rest-td">
-                                <span className={`guest-house-status-pill is-${item.status}`}>
-                                  {statusLabel(item.status)}
-                                </span>
+                                {(() => {
+                                  const full = reservations.find((row) => row.id === item.id);
+                                  const display = full
+                                    ? stayDisplayStatus(full, presence.today, presence.slot)
+                                    : 'en-reservation';
+                                  return (
+                                    <span className={`guest-house-status-pill is-${display}`}>
+                                      {stayDisplayStatusLabel(display)}
+                                    </span>
+                                  );
+                                })()}
                               </td>
                             </ReservationRow>
                           ))}
@@ -2407,60 +2374,20 @@ export default function VillageGuestHousePage() {
             <div className="guest-house-reservations-layout">
               <div className="panel panel-padded guest-house-panel-fill">
                 <div className="guest-house-section-head guest-house-reservations-head">
-                  <div className="tabs guest-house-subtabs guest-house-pane-tabs">
-                    <button
-                      type="button"
-                      className={`guest-house-subtab${reservationsPane === 'reservations' ? ' active' : ''}`}
-                      onClick={() => setReservationsPane('reservations')}
-                    >
-                      Réservations
-                      {pending.length > 0 && <span className="employees-tab-count">{pending.length}</span>}
-                    </button>
-                    <button
-                      type="button"
-                      className={`guest-house-subtab${reservationsPane === 'occupations' ? ' active' : ''}`}
-                      onClick={() => setReservationsPane('occupations')}
-                    >
-                      Occupations
-                      {approved.length > 0 && <span className="employees-tab-count">{approved.length}</span>}
-                    </button>
+                  <div>
+                    <h3>Données</h3>
+                    <p className="text-muted">
+                      {listedMonthReservations.length} séjour(s) · {monthLabelFr(viewMonth)}
+                    </p>
                   </div>
                   <div className="guest-house-reservations-head-actions">
-                    {reservationsPane === 'occupations' && (
-                      <div className="guest-house-validated-tools">
-                        <div className="tabs guest-house-subtabs">
-                          <button
-                            type="button"
-                            className={`guest-house-subtab${validatedSubTab === 'approved' ? ' active' : ''}`}
-                            onClick={() => setValidatedSubTab('approved')}
-                          >
-                            Approuvé ({approved.length})
-                          </button>
-                          <button
-                            type="button"
-                            className={`guest-house-subtab${validatedSubTab === 'rejected' ? ' active' : ''}`}
-                            onClick={() => setValidatedSubTab('rejected')}
-                          >
-                            Rejeté ({rejected.length})
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          className="guest-house-occupancy-badge"
-                          onClick={() => openOccupancyModal(viewMonth)}
-                          title="Voir l’occupation par chambre"
-                        >
-                          Occupation <strong>{formatRate(monthDashboard.occupancyRate)}</strong>
-                        </button>
-                      </div>
-                    )}
-                    {reservationsPane === 'reservations' && canCreate && (
+                    {canCreate && (
                       <button
                         type="button"
                         className="btn btn-primary btn-sm guest-house-icon-btn"
                         onClick={() => openReservationCreate()}
-                        title="Nouvelle réservation"
-                        aria-label="Nouvelle réservation"
+                        title="Nouvelle donnée"
+                        aria-label="Nouvelle donnée"
                       >
                         <IconPlus size={16} />
                       </button>
@@ -2469,262 +2396,148 @@ export default function VillageGuestHousePage() {
                 </div>
 
                 <div className="guest-house-panel-body">
-                {reservationsPane === 'reservations' ? (
-                  pending.length === 0 ? (
-                    <div className="guest-house-panel-empty">
-                      <p className="text-muted">Aucune réservation en attente.</p>
-                    </div>
-                  ) : (
-                    <>
-                      {pendingActiveCount > 0 ? (
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          style={{ marginBottom: '0.5rem' }}
-                          onClick={() => setPendingColFilters(EMPTY_PENDING)}
-                        >
-                          Effacer les filtres ({pendingActiveCount})
-                        </button>
-                      ) : null}
-                      <div className="table-wrap guest-house-panel-scroll">
-                        <table className="data-table guest-house-compact-table guest-house-table-pending">
-                          <thead>
-                            <tr>
-                              <th title="N° de série">#</th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Réf."
-                                  values={pendingFilterValues.numero}
-                                  selected={pendingColFilters.numero}
-                                  onChange={setPendingColFilter('numero')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Personne"
-                                  values={pendingFilterValues.personne}
-                                  selected={pendingColFilters.personne}
-                                  onChange={setPendingColFilter('personne')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Motif"
-                                  values={pendingFilterValues.motif}
-                                  selected={pendingColFilters.motif}
-                                  onChange={setPendingColFilter('motif')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Période"
-                                  values={pendingFilterValues.periode}
-                                  selected={pendingColFilters.periode}
-                                  onChange={setPendingColFilter('periode')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Jours"
-                                  values={pendingFilterValues.jours}
-                                  selected={pendingColFilters.jours}
-                                  onChange={setPendingColFilter('jours')}
-                                />
-                              </th>
-                              {(canEdit || canDelete) && <th>Actions</th>}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {filteredPending.map((item, index) => {
-                              const days = remainingDays(item.endDate);
-                              const motifCol = IMPORT_MOTIF_RE.test(item.motif.trim()) ? '—' : (item.motif || '—');
-                              const busy = rowBusyId === item.id;
-                              return (
-                                <ReservationRow
-                                  key={item.id}
-                                  personName={item.personName}
-                                  className={busy ? 'guest-house-row-busy' : undefined}
-                                  onOpen={() => setDetailId(item.id)}
-                                  onContextMenu={(event) => openReservationContextMenu(event, item)}
-                                >
-                                  <td className="guest-house-serial-cell">{index + 1}</td>
-                                  <td className="guest-house-ref-td">
-                                    {busy ? <span className="btn-spinner" aria-hidden="true" /> : item.numero}
-                                  </td>
-                                  <td className="guest-house-person-td">
-                                    <div className="guest-house-person-cell">
-                                      <strong>{item.personName}</strong>
-                                      {item.isAgent && item.matricule && (
-                                        <span className="text-muted">Agent · {item.matricule}</span>
-                                      )}
-                                    </div>
-                                  </td>
-                                  <td className="guest-house-motif-td">{motifCol}</td>
-                                  <td className="guest-house-period-cell">
-                                    {formatStayRange(item)}
-                                  </td>
-                                  <td className="guest-house-rest-td">
-                                    <span className={`guest-house-days-left${days <= 2 ? ' is-critical' : ''}`}>
-                                      {days} j
-                                    </span>
-                                  </td>
-                                  {(canEdit || canDelete) && (
-                                    <td className="guest-house-actions-td" onClick={(event) => event.stopPropagation()}>
-                                      <div className="guest-house-row-actions">
-                                        {canEdit && (
-                                          <>
-                                            <button
-                                              type="button"
-                                              className="btn btn-primary btn-sm btn-with-icon"
-                                              disabled={busy}
-                                              onClick={() => openConfirm(item)}
-                                            >
-                                              <IconCheck size={13} />
-                                              OK
-                                            </button>
-                                            <button
-                                              type="button"
-                                              className="btn btn-ghost btn-sm btn-with-icon"
-                                              disabled={busy}
-                                              onClick={() => void setStatus(item, 'rejected')}
-                                            >
-                                              {busy && saving
-                                                ? <span className="btn-spinner" aria-hidden="true" />
-                                                : <IconX size={13} />}
-                                              Non
-                                            </button>
-                                          </>
-                                        )}
-                                      </div>
-                                    </td>
-                                  )}
-                                </ReservationRow>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
-                    </>
-                  )
+                {listedMonthReservations.length === 0 ? (
+                  <div className="guest-house-panel-empty">
+                    <p className="text-muted">Aucune donnée sur cette période.</p>
+                  </div>
                 ) : (
-                  validatedList.length === 0 ? (
-                    <div className="guest-house-panel-empty">
-                      <p className="text-muted">
-                        {validatedSubTab === 'approved' ? 'Aucune réservation approuvée.' : 'Aucune réservation rejetée.'}
-                      </p>
+                  <>
+                    {dataActiveCount > 0 ? (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        style={{ marginBottom: '0.5rem' }}
+                        onClick={() => setDataColFilters(EMPTY_DATA)}
+                      >
+                        Effacer les filtres ({dataActiveCount})
+                      </button>
+                    ) : null}
+                    <div className="table-wrap guest-house-panel-scroll">
+                      <table className="data-table guest-house-compact-table guest-house-table-data">
+                        <thead>
+                          <tr>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Ref"
+                                values={dataFilterValues.numero}
+                                selected={dataColFilters.numero}
+                                onChange={setDataColFilter('numero')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Nom et description"
+                                values={dataFilterValues.personne}
+                                selected={dataColFilters.personne}
+                                onChange={setDataColFilter('personne')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Dép."
+                                values={dataFilterValues.departement}
+                                selected={dataColFilters.departement}
+                                onChange={setDataColFilter('departement')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Chambre"
+                                values={dataFilterValues.chambre}
+                                selected={dataColFilters.chambre}
+                                onChange={setDataColFilter('chambre')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Entrée"
+                                values={dataFilterValues.entree}
+                                selected={dataColFilters.entree}
+                                onChange={setDataColFilter('entree')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Sortie"
+                                values={dataFilterValues.sortie}
+                                selected={dataColFilters.sortie}
+                                onChange={setDataColFilter('sortie')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Nbr jrs"
+                                values={dataFilterValues.nbrJours}
+                                selected={dataColFilters.nbrJours}
+                                onChange={setDataColFilter('nbrJours')}
+                              />
+                            </th>
+                            <th className="th-filter">
+                              <TableHeaderFilter
+                                label="Statut"
+                                values={dataFilterValues.statut}
+                                selected={dataColFilters.statut}
+                                onChange={setDataColFilter('statut')}
+                              />
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {filteredData.map((item) => {
+                            const motifSub = personMotifSubtitle(item.motif);
+                            const display = stayDisplayStatus(item, presence.today, presence.slot);
+                            const daysLeft = remainingDays(item.endDate);
+                            const busy = rowBusyId === item.id;
+                            return (
+                              <ReservationRow
+                                key={item.id}
+                                personName={item.personName}
+                                className={busy ? 'guest-house-row-busy' : undefined}
+                                onOpen={() => setDetailId(item.id)}
+                                onContextMenu={(event) => openReservationContextMenu(event, item)}
+                              >
+                                <td className="guest-house-ref-td">
+                                  {busy ? <span className="btn-spinner" aria-hidden="true" /> : item.numero}
+                                </td>
+                                <td className="guest-house-person-td">
+                                  <div className="guest-house-person-cell">
+                                    <strong>{item.personName}</strong>
+                                    {motifSub && <span className="text-muted">{motifSub}</span>}
+                                  </div>
+                                </td>
+                                <td>{dataDep(item)}</td>
+                                <td>{dataChambre(item)}</td>
+                                <td className="guest-house-period-cell">
+                                  <StayBoundCell
+                                    date={item.startDate}
+                                    slot={item.startSlot}
+                                    fallback="matin"
+                                  />
+                                </td>
+                                <td className="guest-house-period-cell">
+                                  <StayBoundCell
+                                    date={item.endDate}
+                                    slot={item.endSlot}
+                                    fallback="soir"
+                                  />
+                                </td>
+                                <td className="guest-house-rest-td">
+                                  <span className={`guest-house-time-chip${display === 'en-cours' && daysLeft <= 2 && daysLeft >= 0 ? ' is-critical' : ''}`}>
+                                    {dataNbrJours(item)}
+                                  </span>
+                                </td>
+                                <td>
+                                  <span className={`guest-house-status-pill is-${display}`}>
+                                    {stayDisplayStatusLabel(display)}
+                                  </span>
+                                </td>
+                              </ReservationRow>
+                            );
+                          })}
+                        </tbody>
+                      </table>
                     </div>
-                  ) : (
-                    <>
-                      {validatedActiveCount > 0 ? (
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          style={{ marginBottom: '0.5rem' }}
-                          onClick={() => setValidatedColFilters(EMPTY_VALIDATED)}
-                        >
-                          Effacer les filtres ({validatedActiveCount})
-                        </button>
-                      ) : null}
-                      <div className="table-wrap guest-house-panel-scroll">
-                        <table className="data-table guest-house-compact-table guest-house-table-occupations">
-                          <thead>
-                            <tr>
-                              <th title="N° de série">#</th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Réf."
-                                  values={validatedFilterValues.numero}
-                                  selected={validatedColFilters.numero}
-                                  onChange={setValidatedColFilter('numero')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Personne"
-                                  values={validatedFilterValues.personne}
-                                  selected={validatedColFilters.personne}
-                                  onChange={setValidatedColFilter('personne')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Chambre"
-                                  values={validatedFilterValues.chambre}
-                                  selected={validatedColFilters.chambre}
-                                  onChange={setValidatedColFilter('chambre')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Période"
-                                  values={validatedFilterValues.periode}
-                                  selected={validatedColFilters.periode}
-                                  onChange={setValidatedColFilter('periode')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Nbr Jours"
-                                  values={validatedFilterValues.nbrJours}
-                                  selected={validatedColFilters.nbrJours}
-                                  onChange={setValidatedColFilter('nbrJours')}
-                                />
-                              </th>
-                              <th className="th-filter">
-                                <TableHeaderFilter
-                                  label="Restant"
-                                  values={validatedFilterValues.restant}
-                                  selected={validatedColFilters.restant}
-                                  onChange={setValidatedColFilter('restant')}
-                                />
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {filteredValidated.map((item, index) => {
-                              const motifSub = personMotifSubtitle(item.motif);
-                              const daysLeft = remainingDays(item.endDate);
-                              const busy = rowBusyId === item.id;
-                              return (
-                                <ReservationRow
-                                  key={item.id}
-                                  personName={item.personName}
-                                  className={busy ? 'guest-house-row-busy' : undefined}
-                                  onOpen={() => setDetailId(item.id)}
-                                  onContextMenu={(event) => openReservationContextMenu(event, item)}
-                                >
-                                  <td className="guest-house-serial-cell">{index + 1}</td>
-                                  <td className="guest-house-ref-td">
-                                    {busy ? <span className="btn-spinner" aria-hidden="true" /> : item.numero}
-                                  </td>
-                                  <td className="guest-house-person-td">
-                                    <div className="guest-house-person-cell">
-                                      <strong>{item.personName}</strong>
-                                      {motifSub && <span className="text-muted">{motifSub}</span>}
-                                    </div>
-                                  </td>
-                                  <td>{lodgingLabel(item, roomsById)}</td>
-                                  <td className="guest-house-period-cell">
-                                    {formatStayRange(item)}
-                                  </td>
-                                  <td>
-                                    <span className="guest-house-time-chip">
-                                      {formatTempsEcoule(item.startDate, item.endDate)}
-                                    </span>
-                                  </td>
-                                  <td className="guest-house-rest-td">
-                                    <span className={`guest-house-time-chip${daysLeft <= 2 && daysLeft >= 0 ? ' is-critical' : ''}`}>
-                                      {formatTempsRestant(item.startDate, item.endDate)}
-                                    </span>
-                                  </td>
-                                </ReservationRow>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
-                    </>
-                  )
+                  </>
                 )}
                 </div>
               </div>
@@ -2744,9 +2557,6 @@ export default function VillageGuestHousePage() {
               onEditReservation={openReservationEdit}
               onDeleteRoom={(room) => { void removeRoom(room); }}
               onHistory={openHistory}
-              onClearProposal={(item) => { void clearProposalDisplay(item); }}
-              onValidateReservation={(item) => openConfirm(item)}
-              onCancelReservation={(item) => { void cancelReservation(item); }}
               onCreateKimpeseHotel={() => openRoomCreate('kimpese')}
             />
           )}
@@ -2767,19 +2577,6 @@ export default function VillageGuestHousePage() {
           onClose={() => setDetailId(null)}
           footer={detailReservation && canEdit ? (
             <div className="guest-house-res-form-footer">
-              {detailReservation.status === 'pending' && (
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => {
-                    const item = detailReservation;
-                    setDetailId(null);
-                    void setStatus(item, 'rejected');
-                  }}
-                >
-                  Rejeter
-                </button>
-              )}
               <button
                 type="button"
                 className="btn btn-outline"
@@ -2791,24 +2588,17 @@ export default function VillageGuestHousePage() {
               >
                 Modifier
               </button>
-              {detailReservation.status === 'pending' && (
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => {
-                    const item = detailReservation;
-                    setDetailId(null);
-                    openConfirm(item);
-                  }}
-                >
-                  Valider
-                </button>
-              )}
             </div>
           ) : undefined}
         >
           {detailReservation && (
-            <ReservationDetailBody item={detailReservation} roomsById={roomsById} />
+            <ReservationDetailBody
+              item={detailReservation}
+              roomsById={roomsById}
+              employeesByMatricule={employeesByMatricule}
+              today={presence.today}
+              slot={presence.slot}
+            />
           )}
         </SideDrawer>
 
@@ -2923,273 +2713,312 @@ export default function VillageGuestHousePage() {
           </div>
         </SideDrawer>
 
-        <SideDrawer
-          open={drawer === 'reservation'}
-          title={editingReservation ? `Modifier ${editingReservation.numero}` : 'Nouvelle réservation'}
-          width={440}
-          onClose={() => {
-            setDrawer(null);
-            setEditingReservation(null);
-          }}
-          footer={(
-            <div className="guest-house-res-form-footer">
-              <button
-                type="button"
-                className="btn btn-outline"
-                disabled={saving}
-                onClick={() => {
-                  setDrawer(null);
-                  setEditingReservation(null);
-                }}
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary btn-with-icon"
-                disabled={saving}
-                onClick={() => void saveReservation()}
-              >
-                {saving ? <span className="btn-spinner" aria-hidden="true" /> : null}
-                {saving
-                  ? (editingReservation ? 'Enregistrement…' : 'Création…')
-                  : (editingReservation ? 'Enregistrer' : 'Créer la réservation')}
-              </button>
+        {drawer === 'reservation' ? (
+          <div
+            className="modal-overlay open guest-house-data-overlay"
+            onClick={() => {
+              if (saving) return;
+              setDrawer(null);
+              setEditingReservation(null);
+            }}
+            role="presentation"
+          >
+            <div
+              className="modal modal-lg modal-form guest-house-data-modal"
+              onClick={(event) => event.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="gh-data-modal-title"
+            >
+              <div className="modal-header">
+                <h3 id="gh-data-modal-title">
+                  {editingReservation ? `Modifier ${editingReservation.numero}` : 'Nouvelle donnée'}
+                </h3>
+                <button
+                  type="button"
+                  className="modal-close"
+                  disabled={saving}
+                  onClick={() => {
+                    setDrawer(null);
+                    setEditingReservation(null);
+                  }}
+                  aria-label="Fermer"
+                >
+                  ×
+                </button>
+              </div>
+              <div className="modal-body">
+                <div className="guest-house-res-form">
+                  <section className="guest-house-res-section">
+                    <div className="guest-house-res-section-head">
+                      <h4>Identité</h4>
+                      <p>Qui séjourne à la guest house</p>
+                    </div>
+
+                    <div
+                      className={`guest-house-res-toggle${reservationForm.isAgent ? ' is-on' : ''}`}
+                      role="group"
+                      aria-label="Type de personne"
+                    >
+                      <button
+                        type="button"
+                        className={!reservationForm.isAgent ? 'is-active' : undefined}
+                        onClick={() => setReservationForm((prev) => ({
+                          ...prev,
+                          isAgent: false,
+                          matricule: '',
+                        }))}
+                      >
+                        Externe
+                      </button>
+                      <button
+                        type="button"
+                        className={reservationForm.isAgent ? 'is-active' : undefined}
+                        onClick={() => setReservationForm((prev) => ({ ...prev, isAgent: true }))}
+                      >
+                        Agent PPC
+                      </button>
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="gh-person">
+                        {reservationForm.isAgent ? 'Agent' : 'Personne'}
+                      </label>
+                      {reservationForm.isAgent ? (
+                        <EmployeeSuggestInput
+                          id="gh-person"
+                          employees={employees}
+                          value={reservationForm.personName}
+                          onChange={(value) => setReservationForm((prev) => ({ ...prev, personName: value }))}
+                          onEmployeeSelect={(employee) => setReservationForm((prev) => ({
+                            ...prev,
+                            personName: employee.nom,
+                            matricule: employee.matricule,
+                            isAgent: true,
+                            departement: employee.departement || prev.departement,
+                          }))}
+                          placeholder="Rechercher un agent…"
+                          required
+                        />
+                      ) : (
+                        <input
+                          id="gh-person"
+                          value={reservationForm.personName}
+                          onChange={(e) => setReservationForm((prev) => ({ ...prev, personName: e.target.value }))}
+                          placeholder="Nom complet"
+                          required
+                        />
+                      )}
+                    </div>
+
+                    {reservationForm.isAgent ? (
+                      <div className="form-group">
+                        <label htmlFor="gh-matricule">Matricule</label>
+                        <input
+                          id="gh-matricule"
+                          value={reservationForm.matricule}
+                          readOnly
+                          placeholder="Sélectionnez un agent"
+                        />
+                      </div>
+                    ) : null}
+
+                    <div className="form-group">
+                      <label htmlFor="gh-motif">Description</label>
+                      <input
+                        id="gh-motif"
+                        value={reservationForm.motif}
+                        onChange={(e) => setReservationForm((prev) => ({ ...prev, motif: e.target.value }))}
+                        placeholder="Ex. mission, formation…"
+                        required
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="gh-departement">Dép.</label>
+                      <input
+                        id="gh-departement"
+                        value={reservationForm.departement}
+                        onChange={(e) => setReservationForm((prev) => ({ ...prev, departement: e.target.value }))}
+                        placeholder="Département ou organisme"
+                      />
+                    </div>
+                  </section>
+
+                  <section className="guest-house-res-section">
+                    <div className="guest-house-res-section-head">
+                      <h4>Séjour</h4>
+                      <p>Période d’occupation de la chambre</p>
+                    </div>
+
+                    <div className="guest-house-res-grid-2">
+                      <div className="form-group">
+                        <label htmlFor="gh-start">Date d&apos;entrée</label>
+                        <input
+                          id="gh-start"
+                          type="date"
+                          value={reservationForm.startDate}
+                          onChange={(e) => setReservationForm((prev) => ({ ...prev, startDate: e.target.value }))}
+                          required
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="gh-end">Date de sortie</label>
+                        <input
+                          id="gh-end"
+                          type="date"
+                          value={reservationForm.endDate}
+                          onChange={(e) => setReservationForm((prev) => ({ ...prev, endDate: e.target.value }))}
+                          required
+                        />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="gh-start-slot">Heure d&apos;entrée</label>
+                        <select
+                          id="gh-start-slot"
+                          value={reservationForm.startSlot}
+                          onChange={(e) => setReservationForm((prev) => ({
+                            ...prev,
+                            startSlot: e.target.value as GuestStaySlot,
+                          }))}
+                        >
+                          {GUEST_STAY_SLOTS.map((slot) => (
+                            <option key={slot} value={slot}>{GUEST_STAY_SLOT_LABELS[slot]}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="gh-end-slot">Heure de sortie</label>
+                        <select
+                          id="gh-end-slot"
+                          value={reservationForm.endSlot}
+                          onChange={(e) => setReservationForm((prev) => ({
+                            ...prev,
+                            endSlot: e.target.value as GuestStaySlot,
+                          }))}
+                        >
+                          {GUEST_STAY_SLOTS.map((slot) => (
+                            <option key={slot} value={slot}>{GUEST_STAY_SLOT_LABELS[slot]}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <p className="guest-house-res-stay-hint">
+                      Une sortie le matin libère la chambre pour une entrée à midi ou le soir, le même jour.
+                    </p>
+
+                    {reservationForm.startDate && reservationForm.endDate ? (
+                      <div className="guest-house-res-stay-hint">
+                        Séjour : {formatStayRange(reservationForm)}
+                        {' · '}
+                        {stayDayCount(reservationForm.startDate, reservationForm.endDate)} jour(s)
+                      </div>
+                    ) : null}
+
+                    <div className="form-group">
+                      <label htmlFor="gh-lodging">Chambre</label>
+                      <select
+                        id="gh-lodging"
+                        className="guest-house-confirm-select"
+                        value={formLodgingValue}
+                        onChange={(e) => setFormLodging(e.target.value)}
+                        required
+                      >
+                        <option value="">Sélectionner…</option>
+                        {formRoomOptions.freeOnsite.length > 0 ? (
+                          <optgroup label="Disponibles — Guest House">
+                            {formRoomOptions.freeOnsite.map((room) => (
+                              <option key={room.id} value={`room:${room.id}`}>
+                                {roomDisplayName(room)}
+                                {room.characteristics ? ` · ${room.characteristics}` : ''}
+                                {` · ${room.building}`}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ) : null}
+                        {formMaisonOptions.length > 0 ? (
+                          <optgroup label={`Maisons vides (max ${GUEST_HOUSE_MAISON_CAPACITY} pers.)`}>
+                            {formMaisonOptions.map((maison) => (
+                              <option key={maison.numero} value={`maison:${maison.numero}`}>
+                                Maison {maison.numero}
+                                {maison.typeMaison ? ` · ${maison.typeMaison}` : ''}
+                                {` · ${maison.lodgers}/${GUEST_HOUSE_MAISON_CAPACITY}`}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ) : null}
+                        {formRoomOptions.busyOnsite.length > 0 ? (
+                          <optgroup label="Occupées sur la période">
+                            {formRoomOptions.busyOnsite.map(({ room, conflict }) => (
+                              <option
+                                key={room.id}
+                                value={`room:${room.id}`}
+                                disabled={room.id !== reservationForm.roomId}
+                              >
+                                {roomDisplayName(room)} — {conflict.personName}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ) : null}
+                        <optgroup label="Hôtels Kimpese (overflow)">
+                          {formRoomOptions.kimpese.length === 0 ? (
+                            <option value="" disabled>
+                              Aucun hôtel enregistré
+                            </option>
+                          ) : (
+                            formRoomOptions.kimpese.map((room) => (
+                              <option key={room.id} value={`room:${room.id}`}>
+                                {roomDisplayName(room)}
+                              </option>
+                            ))
+                          )}
+                        </optgroup>
+                      </select>
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="gh-notes">Notes</label>
+                      <textarea
+                        id="gh-notes"
+                        rows={2}
+                        value={reservationForm.notes}
+                        onChange={(e) => setReservationForm((prev) => ({ ...prev, notes: e.target.value }))}
+                        placeholder="Informations utiles pour l’accueil…"
+                      />
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div className="modal-footer">
+                <div className="guest-house-res-form-footer">
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    disabled={saving}
+                    onClick={() => {
+                      setDrawer(null);
+                      setEditingReservation(null);
+                    }}
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-with-icon"
+                    disabled={saving}
+                    onClick={() => void saveReservation()}
+                  >
+                    {saving ? <span className="btn-spinner" aria-hidden="true" /> : null}
+                    {saving
+                      ? (editingReservation ? 'Enregistrement…' : 'Création…')
+                      : 'Enregistrer'}
+                  </button>
+                </div>
+              </div>
             </div>
-          )}
-        >
-          <div className="guest-house-res-form">
-            <section className="guest-house-res-section">
-              <div className="guest-house-res-section-head">
-                <h4>Identité</h4>
-                <p>Qui séjourne à la guest house</p>
-              </div>
-
-              <div
-                className={`guest-house-res-toggle${reservationForm.isAgent ? ' is-on' : ''}`}
-                role="group"
-                aria-label="Type de personne"
-              >
-                <button
-                  type="button"
-                  className={!reservationForm.isAgent ? 'is-active' : undefined}
-                  onClick={() => setReservationForm((prev) => ({
-                    ...prev,
-                    isAgent: false,
-                    matricule: '',
-                  }))}
-                >
-                  Externe
-                </button>
-                <button
-                  type="button"
-                  className={reservationForm.isAgent ? 'is-active' : undefined}
-                  onClick={() => setReservationForm((prev) => ({ ...prev, isAgent: true }))}
-                >
-                  Agent PPC
-                </button>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="gh-person">
-                  {reservationForm.isAgent ? 'Agent' : 'Personne'}
-                </label>
-                {reservationForm.isAgent ? (
-                  <EmployeeSuggestInput
-                    id="gh-person"
-                    employees={employees}
-                    value={reservationForm.personName}
-                    onChange={(value) => setReservationForm((prev) => ({ ...prev, personName: value }))}
-                    onEmployeeSelect={(employee) => setReservationForm((prev) => ({
-                      ...prev,
-                      personName: employee.nom,
-                      matricule: employee.matricule,
-                      isAgent: true,
-                    }))}
-                    placeholder="Rechercher un agent…"
-                    required
-                  />
-                ) : (
-                  <input
-                    id="gh-person"
-                    value={reservationForm.personName}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, personName: e.target.value }))}
-                    placeholder="Nom complet"
-                    required
-                  />
-                )}
-              </div>
-
-              {reservationForm.isAgent ? (
-                <div className="form-group">
-                  <label htmlFor="gh-matricule">Matricule</label>
-                  <input
-                    id="gh-matricule"
-                    value={reservationForm.matricule}
-                    readOnly
-                    placeholder="Sélectionnez un agent"
-                  />
-                </div>
-              ) : null}
-
-              <div className="form-group">
-                <label htmlFor="gh-motif">Motif</label>
-                <input
-                  id="gh-motif"
-                  value={reservationForm.motif}
-                  onChange={(e) => setReservationForm((prev) => ({ ...prev, motif: e.target.value }))}
-                  placeholder="Ex. mission, formation…"
-                  required
-                />
-              </div>
-            </section>
-
-            <section className="guest-house-res-section">
-              <div className="guest-house-res-section-head">
-                <h4>Séjour</h4>
-                <p>Période d’occupation de la chambre</p>
-              </div>
-
-              <div className="guest-house-res-grid-2">
-                <div className="form-group">
-                  <label htmlFor="gh-start">Date d&apos;entrée</label>
-                  <input
-                    id="gh-start"
-                    type="date"
-                    value={reservationForm.startDate}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, startDate: e.target.value }))}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="gh-end">Date de sortie</label>
-                  <input
-                    id="gh-end"
-                    type="date"
-                    value={reservationForm.endDate}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, endDate: e.target.value }))}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="gh-start-slot">Heure d&apos;entrée</label>
-                  <select
-                    id="gh-start-slot"
-                    value={reservationForm.startSlot}
-                    onChange={(e) => setReservationForm((prev) => ({
-                      ...prev,
-                      startSlot: e.target.value as GuestStaySlot,
-                    }))}
-                  >
-                    {GUEST_STAY_SLOTS.map((slot) => (
-                      <option key={slot} value={slot}>{GUEST_STAY_SLOT_LABELS[slot]}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label htmlFor="gh-end-slot">Heure de sortie</label>
-                  <select
-                    id="gh-end-slot"
-                    value={reservationForm.endSlot}
-                    onChange={(e) => setReservationForm((prev) => ({
-                      ...prev,
-                      endSlot: e.target.value as GuestStaySlot,
-                    }))}
-                  >
-                    {GUEST_STAY_SLOTS.map((slot) => (
-                      <option key={slot} value={slot}>{GUEST_STAY_SLOT_LABELS[slot]}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <p className="guest-house-res-stay-hint">
-                Une sortie le matin libère la chambre pour une entrée à midi ou le soir, le même jour.
-              </p>
-
-              {reservationForm.startDate && reservationForm.endDate ? (
-                <div className="guest-house-res-stay-hint">
-                  Séjour : {formatStayRange(reservationForm)}
-                  {' · '}
-                  {stayDayCount(reservationForm.startDate, reservationForm.endDate)} jour(s)
-                </div>
-              ) : null}
-
-              {!editingReservation && (reservationForm.roomId || reservationForm.maisonNumero) ? (
-                <div className="guest-house-res-stay-hint is-lodging">
-                  Proposition sur{' '}
-                  <strong>
-                    {reservationForm.maisonNumero
-                      ? `Maison ${reservationForm.maisonNumero}`
-                      : (() => {
-                          const room = roomsById.get(reservationForm.roomId);
-                          return room ? roomDisplayName(room) : 'chambre sélectionnée';
-                        })()}
-                  </strong>
-                </div>
-              ) : null}
-
-              <div className="form-group">
-                <label htmlFor="gh-notes">Notes</label>
-                <textarea
-                  id="gh-notes"
-                  rows={2}
-                  value={reservationForm.notes}
-                  onChange={(e) => setReservationForm((prev) => ({ ...prev, notes: e.target.value }))}
-                  placeholder="Informations utiles pour l’accueil…"
-                />
-              </div>
-            </section>
-
-            <section className="guest-house-res-section">
-              <div className="guest-house-res-section-head">
-                <h4>Contexte & contact</h4>
-                <p>Optionnel — organisme et coordonnées</p>
-              </div>
-
-              <div className="guest-house-res-grid-2">
-                <div className="form-group">
-                  <label htmlFor="gh-company">Société / organisme</label>
-                  <input
-                    id="gh-company"
-                    value={reservationForm.company}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, company: e.target.value }))}
-                  />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="gh-mission">Mission</label>
-                  <input
-                    id="gh-mission"
-                    value={reservationForm.mission}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, mission: e.target.value }))}
-                  />
-                </div>
-              </div>
-
-              <div className="guest-house-res-grid-2">
-                <div className="form-group">
-                  <label htmlFor="gh-phone">Téléphone</label>
-                  <input
-                    id="gh-phone"
-                    value={reservationForm.phone}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, phone: e.target.value }))}
-                    placeholder="+243…"
-                  />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="gh-email">Email</label>
-                  <input
-                    id="gh-email"
-                    type="email"
-                    value={reservationForm.email}
-                    onChange={(e) => setReservationForm((prev) => ({ ...prev, email: e.target.value }))}
-                    placeholder="nom@domaine.com"
-                  />
-                </div>
-              </div>
-            </section>
           </div>
-        </SideDrawer>
+        ) : null}
 
         {resContextMenu && (
           <RowContextMenu
@@ -3200,209 +3029,6 @@ export default function VillageGuestHousePage() {
           />
         )}
 
-        <SideDrawer
-          open={drawer === 'confirm' && Boolean(confirmTarget)}
-          title="Confirmer la réservation"
-          width={460}
-          onClose={() => {
-            setDrawer(null);
-            setConfirmTarget(null);
-          }}
-          footer={
-            confirmTarget ? (
-              <div className="guest-house-confirm-footer">
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  disabled={saving}
-                  onClick={() => {
-                    setDrawer(null);
-                    setConfirmTarget(null);
-                  }}
-                >
-                  Annuler
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-with-icon"
-                  disabled={
-                    saving
-                    || (!confirmRoomId && !confirmMaisonNumero)
-                    || Boolean(confirmSelectedBusy)
-                  }
-                  title={
-                    confirmSelectedBusy
-                      ? 'Cette chambre est déjà occupée sur la période'
-                      : !confirmRoomId && !confirmMaisonNumero
-                        ? 'Choisissez une chambre, un hôtel ou une maison vide'
-                        : undefined
-                  }
-                  onClick={() =>
-                    void setStatus(
-                      confirmTarget,
-                      'confirmed',
-                      confirmRoomId || undefined,
-                      confirmMaisonNumero || undefined,
-                    )
-                  }
-                >
-                  {saving ? <span className="btn-spinner" aria-hidden="true" /> : <IconCheck size={14} />}
-                  {saving ? 'Confirmation…' : 'Confirmer'}
-                </button>
-              </div>
-            ) : null
-          }
-        >
-          {confirmTarget && (
-            <div className="guest-house-confirm-form">
-              <section className="guest-house-confirm-summary">
-                <div className="guest-house-confirm-summary-top">
-                  <span className="guest-house-confirm-ref">{confirmTarget.numero}</span>
-                  <span className="guest-house-confirm-nights">
-                    {stayDayCount(confirmTarget.startDate, confirmTarget.endDate)} j
-                  </span>
-                </div>
-                <h4 className="guest-house-confirm-name">{confirmTarget.personName}</h4>
-                <p className="guest-house-confirm-dates">
-                  {formatStayRange(confirmTarget)}
-                </p>
-                {(confirmTarget.motif && confirmTarget.motif !== '—') || confirmTarget.company ? (
-                  <p className="guest-house-confirm-meta">
-                    {[confirmTarget.motif !== '—' ? confirmTarget.motif : '', confirmTarget.company]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </p>
-                ) : null}
-              </section>
-
-              <section className="guest-house-res-section">
-                <div className="guest-house-res-section-head">
-                  <h4>Attribution logement</h4>
-                  <p>
-                    {confirmRoomOptions.freeCount > 0
-                      ? `${confirmRoomOptions.freeCount} chambre(s) libre(s)`
-                      : 'Aucune chambre Guest House libre'}
-                    {confirmMaisonOptions.length > 0
-                      ? ` · ${confirmMaisonOptions.length} maison(s) vide(s) (max ${GUEST_HOUSE_MAISON_CAPACITY} pers.)`
-                      : ''}
-                  </p>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="gh-confirm-room">Chambre, hôtel ou maison</label>
-                  <select
-                    id="gh-confirm-room"
-                    className="guest-house-confirm-select"
-                    value={confirmLodgingValue}
-                    onChange={(e) => setConfirmLodging(e.target.value)}
-                    required
-                  >
-                    <option value="">Sélectionner…</option>
-                    {confirmRoomOptions.freeOnsite.length > 0 ? (
-                      <optgroup label="Disponibles — Guest House">
-                        {confirmRoomOptions.freeOnsite.map((room) => (
-                          <option key={room.id} value={`room:${room.id}`}>
-                            {roomDisplayName(room)}
-                            {room.characteristics ? ` · ${room.characteristics}` : ''}
-                            {` · ${room.building}`}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ) : null}
-                    {confirmMaisonOptions.length > 0 ? (
-                      <optgroup label={`Maisons vides (max ${GUEST_HOUSE_MAISON_CAPACITY} pers.)`}>
-                        {confirmMaisonOptions.map((maison) => (
-                          <option key={maison.numero} value={`maison:${maison.numero}`}>
-                            Maison {maison.numero}
-                            {maison.typeMaison ? ` · ${maison.typeMaison}` : ''}
-                            {` · ${maison.lodgers}/${GUEST_HOUSE_MAISON_CAPACITY}`}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ) : null}
-                    {confirmRoomOptions.busyOnsite.length > 0 ? (
-                      <optgroup label="Occupées sur la période">
-                        {confirmRoomOptions.busyOnsite.map(({ room, conflict }) => (
-                          <option key={room.id} value={`room:${room.id}`} disabled>
-                            {roomDisplayName(room)} — {conflict.personName}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ) : null}
-                    <optgroup label="Hôtels Kimpese (overflow)">
-                      {confirmRoomOptions.kimpese.length === 0 ? (
-                        <option value="" disabled>
-                          Aucun hôtel enregistré
-                        </option>
-                      ) : (
-                        confirmRoomOptions.kimpese.map((room) => (
-                          <option key={room.id} value={`room:${room.id}`}>
-                            {roomDisplayName(room)}
-                          </option>
-                        ))
-                      )}
-                    </optgroup>
-                  </select>
-                </div>
-
-                {confirmSelectedMaison ? (
-                  <div className="guest-house-confirm-choice is-maison">
-                    <strong>Maison {confirmSelectedMaison.numero}</strong>
-                    <span>
-                      Maison vide · {confirmSelectedMaison.lodgers + 1}/{GUEST_HOUSE_MAISON_CAPACITY}{' '}
-                      personne(s) sur la période
-                      {confirmSelectedMaison.typeMaison
-                        ? ` · ${confirmSelectedMaison.typeMaison}`
-                        : ''}
-                    </span>
-                  </div>
-                ) : null}
-
-                {confirmSelectedRoom ? (
-                  <div
-                    className={`guest-house-confirm-choice${
-                      isKimpeseRoom(confirmSelectedRoom) ? ' is-kimpese' : ''
-                    }${confirmSelectedBusy ? ' is-busy' : ''}`}
-                  >
-                    <strong>{roomDisplayName(confirmSelectedRoom)}</strong>
-                    <span>
-                      {isKimpeseRoom(confirmSelectedRoom)
-                        ? 'Hôtel Kimpese · overflow'
-                        : confirmSelectedBusy
-                          ? `Occupée par ${confirmSelectedBusy.personName}`
-                          : `${confirmSelectedRoom.building} · disponible`}
-                      {confirmSelectedRoom.characteristics
-                        ? ` · ${confirmSelectedRoom.characteristics}`
-                        : ''}
-                    </span>
-                  </div>
-                ) : null}
-
-                {confirmSelectedBusy ? (
-                  <p className="guest-house-confirm-warn" role="alert">
-                    Cette chambre est déjà attribuée sur ces dates. Choisissez une chambre libre, une
-                    maison vide ou un hôtel Kimpese.
-                  </p>
-                ) : null}
-
-                <div className="guest-house-confirm-hint">
-                  <p>
-                    Maisons vides : jusqu’à {GUEST_HOUSE_MAISON_CAPACITY} personnes. Sinon hôtel
-                    Kimpese (créez l’entrée si besoin).
-                  </p>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm"
-                    disabled={saving}
-                    onClick={() => openRoomCreate('kimpese')}
-                  >
-                    + Hôtel Kimpese
-                  </button>
-                </div>
-              </section>
-            </div>
-          )}
-        </SideDrawer>
 
         <SideDrawer
           open={drawer === 'history' && Boolean(historyRoom)}
