@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002665",
+      "at": "2026-12-29T14:56:23.494Z",
+      "userId": "admin",
+      "userName": "Administrateur",
+      "userEmail": "admin",
+      "module": "village.maisons",
+      "moduleLabel": "Village — Maisons",
+      "action": "update",
+      "actionLabel": "Modification",
+      "summary": "Équipement maison 11",
+      "details": "Équipement maison 11",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002664",
       "at": "2026-12-29T11:28:46.714Z",
       "userId": "admin",
@@ -2129864,5 +2129879,5 @@
       }
     }
   ],
-  "nextSeq": 2665
+  "nextSeq": 2666
 }
