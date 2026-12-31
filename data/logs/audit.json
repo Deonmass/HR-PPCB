@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "log-002694",
+      "at": "2026-12-31T18:02:22.307Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 1 facture(s)",
+      "details": "Création lot de 1 facture(s)",
+      "after": [
+        {
+          "id": "fac-2208",
+          "date": "31/12/2026",
+          "societe": "Vivi Palace",
+          "facture": "Facture n° FC/CD02001552/1-466/ 2026",
+          "montant": 2030,
+          "echeance": "",
+          "pr": "11216358",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002693",
       "at": "2026-12-31T17:58:39.313Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2130879,5 +2130915,5 @@
       }
     }
   ],
-  "nextSeq": 2694
+  "nextSeq": 2695
 }
