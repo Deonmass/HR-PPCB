@@ -16111,7 +16111,26 @@
       "commentaire": "Au PR — en attente du PO.",
       "statut": "unpaid",
       "statutLabel": "unpaid"
+    },
+    {
+      "id": "fac-2209",
+      "date": "31/12/2026",
+      "societe": "Vivi Palace",
+      "facture": "Facture n° FC/CD02001552/1-467/2026",
+      "montant": 2192.4,
+      "echeance": "",
+      "pr": "11216361",
+      "datePr": "",
+      "po": "",
+      "datePo": "",
+      "grn": "",
+      "dateGrn": "",
+      "payment": "",
+      "datePym": "",
+      "commentaire": "Au PR — en attente du PO.",
+      "statut": "unpaid",
+      "statutLabel": "unpaid"
     }
   ],
-  "nextFactureSeq": 2209
+  "nextFactureSeq": 2210
 }
