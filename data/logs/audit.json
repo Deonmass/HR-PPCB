@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002691",
+      "at": "2026-12-31T16:13:33.295Z",
+      "userId": "gd.mwankana@capitalhrsolutions.net",
+      "userName": "Guy daniel",
+      "userEmail": "gd.mwankana@capitalhrsolutions.net",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion gd.mwankana@capitalhrsolutions.net",
+      "details": "Connexion de Guy daniel (gd.mwankana@capitalhrsolutions.net)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002690",
       "at": "2026-12-31T14:27:23.665Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2130813,5 +2130828,5 @@
       }
     }
   ],
-  "nextSeq": 2691
+  "nextSeq": 2692
 }
