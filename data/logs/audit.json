@@ -1,6 +1,80 @@
 {
   "entries": [
     {
+      "id": "log-002698",
+      "at": "2026-12-31T18:52:31.927Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 3 facture(s)",
+      "details": "Création lot de 3 facture(s)",
+      "after": [
+        {
+          "id": "fac-2212",
+          "date": "31/12/2026",
+          "societe": "Vivi Palace",
+          "facture": "Facture n° FC/CD02001552/1-470/2026 - FACTURE N° 073/2026",
+          "montant": 2030,
+          "echeance": "",
+          "pr": "11216365",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        },
+        {
+          "id": "fac-2213",
+          "date": "31/12/2026",
+          "societe": "Vivi Palace",
+          "facture": "Facture n° FC/CD02001552/1-471/2026 - FACTURE N° 074/2026",
+          "montant": 2030,
+          "echeance": "",
+          "pr": "11216365",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        },
+        {
+          "id": "fac-2214",
+          "date": "31/12/2026",
+          "societe": "Vivi Palace",
+          "facture": "Facture n° FC/CD02001552/1-472/2026 - FACTURE N° 075/2026",
+          "montant": 2030,
+          "echeance": "",
+          "pr": "11216365",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002697",
       "at": "2026-12-31T18:40:29.732Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2131023,5 +2131097,5 @@
       }
     }
   ],
-  "nextSeq": 2698
+  "nextSeq": 2699
 }
