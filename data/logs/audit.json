@@ -1,6 +1,61 @@
 {
   "entries": [
     {
+      "id": "log-002678",
+      "at": "2026-12-31T07:11:29.407Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "update",
+      "actionLabel": "Modification",
+      "entityType": "facture.suivi",
+      "entityId": "fac-2189",
+      "summary": "Modification facture Facture n° FC/CD02002360/1-171/2026",
+      "details": "Modification facture Facture n° FC/CD02002360/1-171/2026",
+      "before": {
+        "id": "fac-2189",
+        "date": "11/12/2026",
+        "societe": "Capital HR",
+        "facture": "Facture n° FC/CD02002360/1-171/2026",
+        "montant": 97038.43,
+        "echeance": "",
+        "pr": "11214924",
+        "datePr": "",
+        "po": "",
+        "datePo": "",
+        "grn": "",
+        "dateGrn": "",
+        "payment": "",
+        "datePym": "",
+        "commentaire": "Au PR — en attente du PO.",
+        "statut": "unpaid",
+        "statutLabel": "unpaid"
+      },
+      "after": {
+        "id": "fac-2189",
+        "date": "11/12/2026",
+        "societe": "Capital HR",
+        "facture": "Facture n° FC/CD02002360/1-171/2026",
+        "montant": 97038.43,
+        "echeance": "",
+        "pr": "11214924",
+        "datePr": "",
+        "po": "4500842434",
+        "datePo": "31/12/2026",
+        "grn": "",
+        "dateGrn": "",
+        "payment": "",
+        "datePym": "",
+        "commentaire": "Au PO — en attente de paiement.",
+        "statut": "unpaid",
+        "statutLabel": "unpaid"
+      },
+      "undoable": true,
+      "undone": false
+    },
+    {
       "id": "log-002677",
       "at": "2026-12-31T07:10:14.744Z",
       "userId": "Serge.Muakasa@ppcdrc.cd",
@@ -2130268,5 +2130323,5 @@
       }
     }
   ],
-  "nextSeq": 2678
+  "nextSeq": 2679
 }
