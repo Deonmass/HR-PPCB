@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "id": "log-002674",
+      "at": "2026-12-31T06:54:48.301Z",
+      "userId": "Kiesse.Banguli@ppcdrc.cd",
+      "userName": "Kiesse Banguli",
+      "userEmail": "Kiesse.Banguli@ppcdrc.cd",
+      "module": "auth",
+      "moduleLabel": "Authentification",
+      "action": "login",
+      "actionLabel": "Connexion",
+      "summary": "Connexion Kiesse.Banguli@ppcdrc.cd",
+      "details": "Connexion de Kiesse Banguli (Kiesse.Banguli@ppcdrc.cd)",
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002673",
       "at": "2026-12-30T17:14:58.922Z",
       "userId": "admin",
@@ -2130088,5 +2130103,5 @@
       }
     }
   ],
-  "nextSeq": 2674
+  "nextSeq": 2675
 }
