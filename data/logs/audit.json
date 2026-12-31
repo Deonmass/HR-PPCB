@@ -1,6 +1,42 @@
 {
   "entries": [
     {
+      "id": "log-002692",
+      "at": "2026-12-31T16:25:11.049Z",
+      "userId": "Serge.Muakasa@ppcdrc.cd",
+      "userName": "Serge Muakasa",
+      "userEmail": "Serge.Muakasa@ppcdrc.cd",
+      "module": "factures-suivi",
+      "moduleLabel": "Factures suivi",
+      "action": "create",
+      "actionLabel": "Création",
+      "summary": "Création lot de 1 facture(s)",
+      "details": "Création lot de 1 facture(s)",
+      "after": [
+        {
+          "id": "fac-2207",
+          "date": "31/12/2026",
+          "societe": "Capital HR",
+          "facture": "Facture n° FC/CD02002360/1-193/ 2026",
+          "montant": 32302.3,
+          "echeance": "",
+          "pr": "11216356",
+          "datePr": "",
+          "po": "",
+          "datePo": "",
+          "grn": "",
+          "dateGrn": "",
+          "payment": "",
+          "datePym": "",
+          "commentaire": "Au PR — en attente du PO.",
+          "statut": "unpaid",
+          "statutLabel": "unpaid"
+        }
+      ],
+      "undoable": false,
+      "undone": false
+    },
+    {
       "id": "log-002691",
       "at": "2026-12-31T16:13:33.295Z",
       "userId": "gd.mwankana@capitalhrsolutions.net",
@@ -2130828,5 +2130864,5 @@
       }
     }
   ],
-  "nextSeq": 2692
+  "nextSeq": 2693
 }
